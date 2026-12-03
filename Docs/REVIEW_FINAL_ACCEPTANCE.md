@@ -181,3 +181,7 @@ r4 的引擎虚拟输入验收及已标明范围的画面检查通过。尚未�
 - [可公开的实际画面与移动预览](Media/ReviewR4/README.md)；完整测试材料仍在D盘。
 
 发布包冻结后仅整理了文档、公开画面、打包/启动脚本，以及验收源文件行末空白；未修改游戏逻辑、场景或运行资产。包内173项运行文件仍与r4验收源逐字节相同。
+
+独立试玩目录另做了一次打包后 Office 冒烟：PID 18408、exit 0、同DLL，手稿、日志、设置返回和移动流程通过；主检查点及备份前后均为 `605669B07EBCF649664BE5D276B0B0D9F66C7AD3AC4470AE2525B304AB888F00`，默认设置文件仍未创建。记录：[packaged-smoke.json](D:/UNITY/SecondPersonUnity/Evidence/ReviewCompletion/FinalDelivery/packaged-smoke.json)。这是同包额外的隔离引擎输入检查，仍不作为实体键盘证明。
+
+GitHub 交付审阅：[PR #1](https://github.com/slashzyc/Game/pull/1)。源码、文档与精选实际画面均在仓库；Windows ZIP保存在本机D盘供分享。
