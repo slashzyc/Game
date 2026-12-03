@@ -21,19 +21,21 @@ public static class PolishProjectionText
         if (!renderer) throw new InvalidOperationException("Projection renderer missing.");
         float previousCharacterSize = text.characterSize;
         string previousText = text.text;
-        text.characterSize = .05f;
+        text.characterSize = .05f; text.fontStyle = FontStyle.Bold; text.lineSpacing = .75f;
         text.text = ChapterFlow.ProjectionFitSample;
-        text.font.RequestCharactersInTexture(text.text, text.fontSize, FontStyle.Normal);
+        text.font.RequestCharactersInTexture(text.text, text.fontSize, FontStyle.Bold);
         Vector3 sampleBounds = renderer.localBounds.size;
         if (sampleBounds.x <= 0 || sampleBounds.y <= 0) throw new InvalidOperationException("Projection sample has no measurable glyph bounds.");
         float fit = Mathf.Min(2.56f / sampleBounds.x, 1.42f / sampleBounds.y);
         text.characterSize *= Mathf.Min(fit, 1);
         text.text = ChapterFlow.ProjectionPendingText;
-        text.font.RequestCharactersInTexture(text.text, text.fontSize, FontStyle.Normal);
+        text.font.RequestCharactersInTexture(text.text, text.fontSize, FontStyle.Bold);
+        if (renderer.sharedMaterial && renderer.sharedMaterial.shader && renderer.sharedMaterial.shader.name.Contains("WorldText"))
+        { renderer.sharedMaterial.mainTexture = text.font.material.mainTexture; EditorUtility.SetDirty(renderer.sharedMaterial); }
         if (PrefabUtility.IsPartOfPrefabInstance(text)) PrefabUtility.RecordPrefabInstancePropertyModifications(text);
         EditorUtility.SetDirty(text);
         return new { name = text.name, previousCharacterSize, characterSize = text.characterSize, previousText, text = text.text,
-            fitSample = ChapterFlow.ProjectionFitSample, sampleBounds = sampleBounds.ToString("F5"), fontSize = text.fontSize,
+            fitSample = ChapterFlow.ProjectionFitSample, sampleBounds = sampleBounds.ToString("F5"), fontSize = text.fontSize, fontStyle = text.fontStyle.ToString(), lineSpacing = text.lineSpacing,
             worldPosition = text.transform.position.ToString("F4"), localScale = text.transform.localScale.ToString("F4") };
     }
     public static object Run()
@@ -63,7 +65,7 @@ public static class PolishProjectionText
         finally { PrefabUtility.UnloadPrefabContents(prefab); }
         AssetDatabase.SaveAssets();
         var result = new { scene = sceneResult, prefab = prefabResult, backups = folder,
-            scope = "Only existing projection TextMesh text/characterSize changed. Transform, font, material, signing, actors and report data preserved." };
+            scope = "Only existing projection TextMesh text, characterSize, bold style and lineSpacing changed. Transform, font asset, signing, actors and report data preserved." };
         string evidence = Path.Combine(folder, "projection-migration.json");
         File.WriteAllText(evidence, JsonConvert.SerializeObject(result, Formatting.Indented));
         return new { result, evidence };

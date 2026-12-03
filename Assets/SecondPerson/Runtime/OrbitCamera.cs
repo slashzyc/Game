@@ -5,8 +5,9 @@ namespace SecondPerson.UnityRuntime
     public sealed class OrbitCamera : MonoBehaviour
     {
         public Transform player,shotTarget;
-        public float yaw=15f,pitch=12f,sensitivity=.09f,distance=3.15f;
-        public float pivotHeight=1.30f,shoulderOffset=.35f;
+        public float yaw=15f,pitch=20f,sensitivity=.09f,distance=3.05f;
+        public float pivotHeight=1.42f,shoulderOffset=1.0f;
+        public float defaultPitch=20f;
         public LayerMask obstructionMask=1;
         public bool cinematic;
         public Vector3 cinematicPosition,cinematicLookAt;
@@ -71,10 +72,24 @@ namespace SecondPerson.UnityRuntime
         public void Look(Vector2 delta)
         {
             // Mouse delta is accumulated per frame already; dt would make sensitivity frame-rate dependent.
-            yaw=Mathf.Repeat(yaw+delta.x*sensitivity,360);
-            pitch=Mathf.Clamp(pitch-delta.y*sensitivity,-18,48);
+            float gain=sensitivity*GamePreferences.LookSensitivity;
+            yaw=Mathf.Repeat(yaw+delta.x*gain,360);
+            pitch=Mathf.Clamp(pitch+delta.y*gain*(GamePreferences.InvertLookY?1:-1),-18,48);
         }
-        public void ResetView(){snap=true;cinematic=false;smoothVelocity=Vector3.zero;shoulderSide=1;shoulderSwitchCooldown=0;}
+        // Returning from a menu or a cinematic preserves the player's chosen view.
+        public void ResetView(){snap=true;cinematic=false;smoothVelocity=Vector3.zero;}
+        public void RecenterView()
+        {
+            if(player)
+            {
+                var motor=player.GetComponent<PlayerMotor>();
+                Transform heading=motor&&motor.visual?motor.visual:player;
+                yaw=heading.eulerAngles.y;
+            }
+            pitch=Mathf.Clamp(defaultPitch,-18,48);
+            shoulderSide=1;shoulderSwitchCooldown=.45f;
+            ResetView();
+        }
         float Radius()
         {
             if(!output)output=Camera.main;if(!output)return collisionRadius;
@@ -102,7 +117,7 @@ namespace SecondPerson.UnityRuntime
             Vector3 pivot=player.position+Vector3.up*pivotHeight;
             Quaternion rotation=Quaternion.Euler(pitch,yaw,0);
             Vector3 wanted=pivot+rotation*new Vector3(shoulderSide*shoulderOffset,.08f,-distance);
-            Vector3 look=pivot+rotation*Vector3.forward*.65f;
+            Vector3 look=pivot+rotation*(Vector3.forward*.65f+Vector3.right*(shoulderSide*shoulderOffset*.65f));
             if(cinematic){wanted=cinematicPosition;look=cinematicLookAt;pivot=look;}
             float radius=Radius();bool wantedBlocked;
             wanted=Resolve(pivot,wanted,radius,out wantedBlocked);

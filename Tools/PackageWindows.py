@@ -27,7 +27,8 @@ $env:TMP=$env:TEMP
 $evidence=Join-Path $gameRoot 'Evidence'
 New-Item -ItemType Directory -Force -Path $env:TEMP,$evidence|Out-Null
 $log=Join-Path $evidence ('player-'+[DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss')+'.log')
-$playerArgs=@('-logFile',('"'+$log+'"'),'-screen-width','1920','-screen-height','1080','-screen-fullscreen',$(if($Windowed){'0'}else{'1'}))
+$playerArgs=@('-logFile',('"'+$log+'"'))
+if($Windowed){$playerArgs+=@('-screen-fullscreen','0')}
 Start-Process -FilePath (Join-Path $gameRoot 'SecondPerson.exe') -WorkingDirectory $gameRoot -ArgumentList $playerArgs
 '''
 (out/'StartGame.ps1').write_text(launcher,encoding='utf-8-sig')

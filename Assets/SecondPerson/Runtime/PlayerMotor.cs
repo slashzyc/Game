@@ -8,6 +8,9 @@ namespace SecondPerson.UnityRuntime
         public Animator animator;
         public float walkSpeed=1.4f, fastSpeed=1.8f, turnSpeed=420f;
         public LayerMask groundMask=1;
+        [Header("Visual ground fit")]
+        [Tooltip("Offsets only the visual model to compensate for CharacterController skin clearance. Collision and saved world positions are unchanged.")]
+        [Range(-.1f,.1f)] public float visualGroundOffset=-.025f;
         [Header("Grounded locomotion")]
         public float acceleration=3.8f,deceleration=5.6f,turnSmoothTime=.12f;
         public float gravity=9.81f,terminalSpeed=25f,groundStickSpeed=2.5f;
@@ -32,7 +35,16 @@ namespace SecondPerson.UnityRuntime
         {
             controller=GetComponent<CharacterController>();configuredStepOffset=Mathf.Clamp(controller.stepOffset,0,.22f);
             controller.minMoveDistance=0;SafePosition=transform.position;
-            if(animator)animator.applyRootMotion=false;
+            // The imported shoes rest near model Y=0; the capsule stops above the floor by its skin width.
+            // Fit the child visual once, before shoe calibration. Never offset the controller root.
+            if(visual && visual!=transform)visual.localPosition+=Vector3.up*visualGroundOffset;
+            if(animator)
+            {
+                animator.applyRootMotion=false;
+                var support=animator.GetComponent<TurnFootSupport>();
+                if(!support) support=animator.gameObject.AddComponent<TurnFootSupport>();
+                support.Bind(this);
+            }
         }
         bool Ground(out RaycastHit hit)
         {

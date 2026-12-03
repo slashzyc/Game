@@ -26,7 +26,7 @@ namespace SecondPerson.UnityRuntime
         public Vector3 safeMax = new Vector3(3.7f, 0.3f, 3.2f);
         public InputPhase Phase { get; private set; }
         public ChapterModel Model { get; private set; }
-        InputAction move, look, interact, journal, pause, fast;
+        InputAction move, look, interact, journal, pause, fast, resetView;
         Interactable nearest;
         bool openingComplete;
         bool automaticContact;
@@ -48,9 +48,11 @@ namespace SecondPerson.UnityRuntime
             journal = input.FindAction("Explore/Journal", true);
             pause = input.FindAction("Common/Pause", true);
             fast = input.FindAction("Explore/Fast", true);
+            resetView = input.FindAction("Explore/ResetView", true);
             input.Enable();
-            automaticContact = PlayerPrefs.GetInt("accessibility.contact", 0) == 1;
-            largeText = PlayerPrefs.GetInt("accessibility.largeText", 0) == 1;
+            automaticContact = GamePreferences.AutomaticContact;
+            largeText = GamePreferences.LargeText;
+            GamePreferences.ApplySavedDisplay();
             view.SetLargeText(largeText);
             view.ResetInspection = inspection.ResetView;
             view.Clicked = delegate { sound.Play(sound.confirm); };
@@ -78,6 +80,7 @@ namespace SecondPerson.UnityRuntime
         void Update()
         {
             if (Model == null) return;
+            if (HandleCheckpointRecoveryInput()) return;
             if (chapter && chapter.workbench && chapter.workbench.IsOpen)
             { player.Tick(Vector2.zero, orbit.yaw, false, false); return; }
             if (Phase == InputPhase.Ending)
@@ -100,12 +103,16 @@ namespace SecondPerson.UnityRuntime
             Vector2 moveValue = move.ReadValue<Vector2>();
             if (waitForNeutralInput && moveValue.sqrMagnitude < 0.001f && !interact.IsPressed() && !journal.IsPressed() && !pause.IsPressed()) waitForNeutralInput = false;
             bool exploring = Phase == InputPhase.Explore && !waitForNeutralInput;
-            if (exploring && Time.frameCount > ignoreLookUntilFrame) orbit.Look(look.ReadValue<Vector2>());
+            if (exploring && Time.frameCount > ignoreLookUntilFrame)
+            {
+                if (resetView.WasPressedThisFrame()) orbit.RecenterView();
+                else orbit.Look(look.ReadValue<Vector2>());
+            }
             if (Phase != InputPhase.Action) player.Tick(moveValue, orbit.yaw, fast.IsPressed(), exploring);
             if (exploring)
             {
                 nearest = FindNearest();
-                view.SetPrompt(nearest ? nearest.title : "");
+                view.SetInteractionTarget(nearest, outputCamera);
                 if (nearest && interact.WasPressedThisFrame()) OpenObject(nearest);
             }
             view.SetResearchState(Model.State.TimeSlots, Model.State.Samples, Model.State.Evidence.Count, CurrentObjective());
@@ -150,6 +157,7 @@ namespace SecondPerson.UnityRuntime
             Cursor.visible = !exploring;
             Time.timeScale = phase == InputPhase.Pause || (phase == InputPhase.Settings && settingsReturnPhase == InputPhase.Pause) ? 0 : 1;
             view.SetPrompt("");
+            view.SetInteractionTarget(null, outputCamera);
             if (phase != InputPhase.Action)
                 player.SetPose(phase == InputPhase.Inspect || phase == InputPhase.Journal ? "Inspect" : phase == InputPhase.Experiment ? "Terminal" : "Locomotion");
             SetConversationPose(before, phase);
@@ -183,7 +191,7 @@ namespace SecondPerson.UnityRuntime
             openingPage = 0;
             player.Teleport(spawnPoint);
             if (player.visual) player.visual.rotation = Quaternion.identity;
-            orbit.yaw = 15; orbit.pitch = 12;
+            orbit.yaw = 15; orbit.pitch = orbit.defaultPitch;
             if (chapter && chapter.officeSpawn)
             {
                 orbit.yaw = chapter.officeSpawn.eulerAngles.y;
@@ -405,7 +413,7 @@ namespace SecondPerson.UnityRuntime
             CancelContact();
             inspection.Close();
             SetPhase(InputPhase.Pause);
-            view.Present("暂停", "签字之前", "WASD 移动  ·  鼠标视角  ·  Shift 快走\nE 交互  ·  Tab 日志  ·  Esc 返回或暂停\n\n查看模型时在模型区域拖动旋转，滚轮缩放。");
+            view.Present("暂停", "签字之前", "WASD 移动  ·  鼠标视角  ·  Shift 快走\nE 交互  ·  Tab 日志  ·  Esc 返回或暂停\nR 或鼠标中键重置视角\n\n查看模型时在模型区域拖动旋转，滚轮缩放。");
             view.Option("继续", Resume);
             view.Option("保存检查点", delegate { Save(true); });
             if (CheckpointStore.Exists) view.Option("读取检查点", Load);
@@ -413,36 +421,9 @@ namespace SecondPerson.UnityRuntime
             view.Option("返回标题", StartMenu, style: ChoiceStyle.Back);
         }
 
-        void Settings()
-        {
-            if (Phase != InputPhase.Settings) settingsReturnPhase = Phase;
-            inspection.Close();
-            SetPhase(InputPhase.Settings);
-            view.Present("操作与设置", "按照自己的节奏", "WASD 移动 · 鼠标视角 · E 交互\nTab 日志 · Esc 暂停或返回\n阅读与思考不限时，设置自动保存。");
-            view.Option("接触动作：" + (automaticContact ? "自动完成" : "完整动作"), delegate
-            {
-                automaticContact = !automaticContact; PlayerPrefs.SetInt("accessibility.contact", automaticContact ? 1 : 0); Settings();
-            });
-            view.Option("文字：" + (largeText ? "大号" : "标准"), delegate
-            {
-                largeText = !largeText; PlayerPrefs.SetInt("accessibility.largeText", largeText ? 1 : 0); view.SetLargeText(largeText); if (chapter && chapter.workbench) chapter.workbench.SetLargeText(largeText); Settings();
-            });
-            LowResolutionWorld quality = outputCamera ? outputCamera.GetComponent<LowResolutionWorld>() : null;
-            if (quality) view.Option("世界画面：" + LowResolutionWorld.QualityName(quality.Mode), delegate { quality.SetQuality((quality.Mode + 1) % 3); Settings(); });
-            view.Option("音量：" + (sound.MasterVolume < .05f ? "静音" : sound.MasterVolume < .8f ? "中" : "正常"), delegate
-            { float volume = sound.MasterVolume < .05f ? .6f : sound.MasterVolume < .8f ? 1f : 0f; sound.SetVolume(volume, .6f); Settings(); });
-            view.Option("显示：1920 × 1080 窗口", delegate { Screen.SetResolution(1920, 1080, FullScreenMode.Windowed); });
-            view.Option("显示：1280 × 720 窗口", delegate { Screen.SetResolution(1280, 720, FullScreenMode.Windowed); });
-            view.Option("阴影：" + (QualitySettings.shadows == ShadowQuality.Disable ? "关闭" : "开启"), delegate
-            { QualitySettings.shadows = QualitySettings.shadows == ShadowQuality.Disable ? ShadowQuality.All : ShadowQuality.Disable; Settings(); });
-            view.Option("返回", BackFromSettings, style: ChoiceStyle.Back);
-        }
+        void Settings() { SettingsV2(); }
 
-        void BackFromSettings()
-        {
-            PlayerPrefs.Save();
-            if (settingsReturnPhase == InputPhase.Pause) Pause(); else StartMenu();
-        }
+        void BackFromSettings() { BackFromSettingsV2(); }
 
         void Save(bool notify)
         {
@@ -463,7 +444,8 @@ namespace SecondPerson.UnityRuntime
         {
             try
             {
-                Checkpoint checkpoint = CheckpointStore.Read();
+                Checkpoint checkpoint = ReadCheckpointOrOfferRecovery();
+                if (checkpoint == null) return;
                 ChapterModel restored = new ChapterModel(checkpoint.State);
                 CancelContact();
                 inspection.Close();

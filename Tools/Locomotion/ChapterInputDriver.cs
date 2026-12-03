@@ -29,9 +29,10 @@ public static class ChapterInputDriver
  static object Sample(LabSession s)
  {
   var a=s.player.animator;var selected=EventSystem.current?EventSystem.current.currentSelectedGameObject:null;
+  var support=a?a.GetComponent<TurnFootSupport>():null;
   var left=a&&a.isHuman?a.GetBoneTransform(HumanBodyBones.LeftFoot):null;var right=a&&a.isHuman?a.GetBoneTransform(HumanBodyBones.RightFoot):null;
   return new{frame=Time.frameCount,time=Time.realtimeSinceStartup,dt=Time.deltaTime,phase=s.Phase.ToString(),position=Point(s.player.transform.position),velocity=Point(s.player.ActualVelocity),
-   actualSpeed=s.player.ActualPlanarSpeed,grounded=s.player.IsGrounded,turnRate=s.player.TurnRate,turningInPlace=s.player.TurningInPlace,visualYaw=s.player.visual?s.player.visual.eulerAngles.y:0,
+   supportCalibrated=support&&support.Calibrated,leftSupport=support?support.LeftSupportWeight:0,rightSupport=support?support.RightSupportWeight:0,actualSpeed=s.player.ActualPlanarSpeed,grounded=s.player.IsGrounded,turnRate=s.player.TurnRate,turningInPlace=s.player.TurningInPlace,visualYaw=s.player.visual?s.player.visual.eulerAngles.y:0,
    move=s.input.FindAction("Explore/Move").ReadValue<Vector2>().ToString(),animationSpeed=a?a.GetFloat("Speed"):0,animationTime=a?a.GetCurrentAnimatorStateInfo(0).normalizedTime:0,
    leftFoot=left?Point(left.position):null,rightFoot=right?Point(right.position):null,cameraPosition=Point(s.outputCamera.transform.position),cameraYaw=s.orbit.yaw,cameraPitch=s.orbit.pitch,
    cameraDistance=s.orbit.ResolvedDistance,cameraObstructed=s.orbit.Obstructed,localActorHidden=s.orbit.LocalActorHidden,shoulderSide=s.orbit.ShoulderSide,collisionFlags=s.player.GetComponent<CharacterController>().collisionFlags.ToString(),selected=selected?selected.name:null};

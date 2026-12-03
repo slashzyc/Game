@@ -1,0 +1,38 @@
+{
+  "build": "review-20261203-r4",
+  "dllSha256": "0342A0D7BD5ACF1351DC70E0F5E2C4A99B3B79C6007E7BD800E0F9F47E7B7B29",
+  "images": "Unaltered Windows Player normal gameplay captures.",
+  "video": "405 original whole frames, 41.6729 s, approximately 10 Hz samples with actual intervals; silent review preview, not FPS/performance evidence.",
+  "files": [
+    {
+      "file": "office-720-low.png",
+      "source": "Builds/ReviewRelease/review-20261203-r4/Evidence/Acceptance/acceptance-r4-final-quality/20261203-100742-802-Quality/office-1280x720-50.png",
+      "sha256": "c504275fc36e2ae50b66c1e41f64cecd61bfdf25adbf6fa17c0284afb06ba7ce",
+      "bytes": 531911
+    },
+    {
+      "file": "office-1080-native.png",
+      "source": "Builds/ReviewRelease/review-20261203-r4/Evidence/Acceptance/acceptance-r4-final-quality/20261203-100742-802-Quality/office-1920x1080-100.png",
+      "sha256": "214e26c4f393fe26e1f4529d5b196875c8341df00da06731840315bdfbd43c5a",
+      "bytes": 1469609
+    },
+    {
+      "file": "projection-720-low.png",
+      "source": "Builds/ReviewRelease/review-20261203-r4/Evidence/Acceptance/acceptance-r4-final-a/20261203-101026-735-A/0025-A-projection-1280-low.png",
+      "sha256": "bd8618c6230f773005c74e6035e21a323b30ea44d650b90ce7e75cdb60be5312",
+      "bytes": 563568
+    },
+    {
+      "file": "signature-1080-native.png",
+      "source": "Builds/ReviewRelease/review-20261203-r4/Evidence/Acceptance/acceptance-r4-final-a/20261203-101026-735-A/ContactFrames/contact-20261203-101220-652.png",
+      "sha256": "7abdcb24260e04128dae36139cee4d8c009d71221264700dcdcc97a6bfcfa3d9",
+      "bytes": 1781202
+    },
+    {
+      "file": "motion-review.mp4",
+      "source": "Evidence/ReviewCompletion/FinalDelivery/Motion/chapter-motion-r4-final.mp4",
+      "sha256": "a0ca139c693e8097c4b4f42beef41f1969174679428d292348d0d4d881e641c3",
+      "bytes": 9865143
+    }
+  ]
+}

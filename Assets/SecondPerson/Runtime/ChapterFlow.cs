@@ -72,17 +72,17 @@ namespace SecondPerson.UnityRuntime
         }
         // One fixed seven-line slide; the complete report remains available at the review terminal.
         public const string ProjectionPendingText = "会议报告尚未提交\n主张与责任待确认\n核对支持材料\n说明适用限制\n在投影终端整理草案";
-        public const string ProjectionFitSample = "报告第 999999 版\n主张：已有验证范围的结果可靠\n理论推导由系统提供\n支持材料：8 份\n适用限制：8 份\n责任：核查实证，披露委托\n完整内容请到评审终端查阅";
+        public const string ProjectionFitSample = "报告第999999版\n主张：已验证范围可靠\n推导：由系统提供\n支持：8份\n限制：8份\n责任：实证核查·委托披露\n全文：评审终端";
         public static string ProjectionSummary(ChapterModel model)
         {
             ReportDraft draft = model.State.Draft;
             string claim;
             switch (draft.Claim)
             {
-                case ClaimScope.VerifiedResult: claim = "主张：已有验证范围的结果可靠\n理论推导由系统提供"; break;
-                case ClaimScope.LimitedRange: claim = "主张：仅签署本轮重复验证\n所支持的有限范围"; break;
-                case ClaimScope.UniversalTheory: claim = "主张：本人独立证明完整理论\n声称适用于全部条件"; break;
-                default: claim = "主张：保存证据与具体保留意见\n延后个人署名"; break;
+                case ClaimScope.VerifiedResult: claim = "主张：已验证范围可靠\n推导：由系统提供"; break;
+                case ClaimScope.LimitedRange: claim = "主张：仅本轮验证范围\n依据：校准后重复实验"; break;
+                case ClaimScope.UniversalTheory: claim = "主张：独立证明理论\n范围：声称全部条件"; break;
+                default: claim = "主张：明确保留意见\n决定：延后个人署名"; break;
             }
             int support = 0, limitations = 0;
             foreach (EvidencePlacement placement in draft.Placements)
@@ -93,15 +93,15 @@ namespace SecondPerson.UnityRuntime
             string responsibility;
             switch (draft.Responsibility)
             {
-                case "verified_delegation": responsibility = "核查实证，披露委托"; break;
-                case "limited_verification": responsibility = "仅承担本轮验证范围"; break;
-                case "reserve": responsibility = "保存材料，延后署名"; break;
-                case "complete_theory": responsibility = "声称独立证明全部理论"; break;
+                case "verified_delegation": responsibility = "实证核查·委托披露"; break;
+                case "limited_verification": responsibility = "仅限本轮范围"; break;
+                case "reserve": responsibility = "保存原始材料"; break;
+                case "complete_theory": responsibility = "独立证明理论"; break;
                 default: responsibility = "尚未选择"; break;
             }
-            return "报告第 " + model.State.ReportRevision + " 版\n" + claim
-                + "\n支持材料：" + support + " 份\n适用限制：" + limitations + " 份"
-                + "\n责任：" + responsibility + "\n完整内容请到评审终端查阅";
+            return "报告第" + model.State.ReportRevision + "版\n" + claim
+                + "\n支持：" + support + "份\n限制：" + limitations + "份"
+                + "\n责任：" + responsibility + "\n全文：评审终端";
         }
         static string Wrap(string value, int width)
         {

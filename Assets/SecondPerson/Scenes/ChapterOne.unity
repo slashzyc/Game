@@ -20,9 +20,9 @@ RenderSettings:
   m_FogDensity: 0.01
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
-  m_AmbientSkyColor: {r: 0.43, g: 0.48, b: 0.49, a: 1}
-  m_AmbientEquatorColor: {r: 0.29, g: 0.34, b: 0.35, a: 1}
-  m_AmbientGroundColor: {r: 0.16, g: 0.17, b: 0.17, a: 1}
+  m_AmbientSkyColor: {r: 0.4, g: 0.46, b: 0.5, a: 1}
+  m_AmbientEquatorColor: {r: 0.26, g: 0.3, b: 0.32, a: 1}
+  m_AmbientGroundColor: {r: 0.13, g: 0.15, b: 0.16, a: 1}
   m_AmbientIntensity: 1
   m_AmbientMode: 1
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
@@ -954,7 +954,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4131947990042627795, guid: 80a99da6375bcf94e9cf87086e2c683f, type: 3}
       propertyPath: m_CharacterSize
-      value: 0.014593198
+      value: 0.018573163
       objectReference: {fileID: 0}
     - target: {fileID: 4384390044782001874, guid: 80a99da6375bcf94e9cf87086e2c683f, type: 3}
       propertyPath: m_Name
