@@ -17,7 +17,7 @@ using SecondPerson.UnityRuntime;
 
 internal static class AcceptanceReportDriver
 {
-    
+
     static LabSession session;
     static ReportWorkbench board;
     static string evidenceDirectory;

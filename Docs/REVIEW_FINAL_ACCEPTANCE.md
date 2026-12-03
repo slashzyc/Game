@@ -179,3 +179,5 @@ r4 的引擎虚拟输入验收及已标明范围的画面检查通过。尚未�
 - 包生成后，本机独立试玩目录额外复制了原Windows的主检查点和备份；两份源与目标哈希一致，分享ZIP保持原哈希。这是本机续玩准备，未把私存放入ZIP或Git。记录：[local-save-carryover.json](D:/UNITY/SecondPersonUnity/Evidence/ReviewCompletion/FinalDelivery/local-save-carryover.json)。
 - 旧 `Builds/Windows` 及旧诊断进程因桌面控制受阻仍保持原样。新程序使用独立版本目录，避免替换被占用文件。完成修改的源码、工具、文档和精选游戏画面提交到 `codex/chapter1-review-completion`；原始用户资料和完整证据目录不上传。
 - [可公开的实际画面与移动预览](Media/ReviewR4/README.md)；完整测试材料仍在D盘。
+
+发布包冻结后仅整理了文档、公开画面、打包/启动脚本，以及验收源文件行末空白；未修改游戏逻辑、场景或运行资产。包内173项运行文件仍与r4验收源逐字节相同。

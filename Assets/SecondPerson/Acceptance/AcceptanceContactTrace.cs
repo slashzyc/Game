@@ -29,5 +29,3 @@ internal static class AcceptanceContactTrace {
   await click;return new{fingerEvidenceScope="World positions of named humanoid finger joints and wrist-to-finger / proximal-to-distal directions. Distal bones are joints, not measured fingertip contact; signed vertical gap uses the target world Y. This trace does not certify visible paper contact.",minimumHandDistance=minimum,peakImage,peakFrame,sensor=s.Model.State.SensorLocation.ToString(),calibrated=s.Model.State.Calibrated,powerOn=s.Model.State.PowerOn,slots=s.Model.State.TimeSlots,samples=s.Model.State.Samples,experimentCount=s.Model.State.Experiments.Count,outcome=s.Model.State.Outcome.ToString(),outcomeEvents=s.Model.State.Events.Count(e=>e.Id=="chapter_outcome"),phase=s.Phase.ToString(),toast=s.view.toast.text,points};
  }
 }
-
-

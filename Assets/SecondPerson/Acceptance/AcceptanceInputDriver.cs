@@ -71,7 +71,7 @@ internal static class AcceptanceInputDriver
  {
   AcceptanceRun.RequireEnabled();var s=Session();var args=string.IsNullOrWhiteSpace(arguments)?new JObject():JObject.Parse(arguments);
   if(operation=="snapshot")return Snapshot(s);
-  
+
   var samples=new List<object>();var steps=new List<object>();var actionEvents=new List<object>();
   Action step=()=>steps.Add(new{frame=Time.frameCount,time=Time.realtimeSinceStartup,position=Point(s.player.transform.position)});
   Action<InputAction.CallbackContext> trace=c=>{if(c.performed)actionEvents.Add(new{frame=Time.frameCount,action=c.action.name,control=c.control?.path,deviceId=c.control?.device.deviceId,deviceName=c.control?.device.name});};
@@ -79,8 +79,8 @@ internal static class AcceptanceInputDriver
   string outcome="completed";object before=Snapshot(s);
   try
   {
-   
-   
+
+
    switch(operation)
    {
     case "key":case "hold":
@@ -162,6 +162,3 @@ internal static class AcceptanceInputDriver
   }
  }
 }
-
-
-
