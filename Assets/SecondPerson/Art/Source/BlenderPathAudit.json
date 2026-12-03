@@ -1,0 +1,68 @@
+[
+  {
+    "source": "LabApparatus.blend",
+    "external_images": 3,
+    "relative_paths": true,
+    "all_images_resolved_in_project": true
+  },
+  {
+    "source": "SensorS17.blend",
+    "external_images": 2,
+    "relative_paths": true,
+    "all_images_resolved_in_project": true
+  },
+  {
+    "source": "CalibrationStation.blend",
+    "external_images": 3,
+    "relative_paths": true,
+    "all_images_resolved_in_project": true
+  },
+  {
+    "source": "Workbench.blend",
+    "external_images": 4,
+    "relative_paths": true,
+    "all_images_resolved_in_project": true
+  },
+  {
+    "source": "TaskLamp.blend",
+    "external_images": 2,
+    "relative_paths": true,
+    "all_images_resolved_in_project": true
+  },
+  {
+    "source": "PowerCabinet.blend",
+    "external_images": 3,
+    "relative_paths": true,
+    "all_images_resolved_in_project": true
+  },
+  {
+    "source": "SampleCabinet.blend",
+    "external_images": 3,
+    "relative_paths": true,
+    "all_images_resolved_in_project": true
+  },
+  {
+    "source": "ReturnContainer.blend",
+    "external_images": 3,
+    "relative_paths": true,
+    "all_images_resolved_in_project": true
+  },
+  {
+    "source": "LinZhiyuan.blend",
+    "external_images": 14,
+    "relative_paths": true,
+    "all_images_resolved_in_project": true
+  },
+  {
+    "source": "Assistant.blend",
+    "external_images": 13,
+    "relative_paths": true,
+    "all_images_resolved_in_project": true
+  },
+  {
+    "source": "LaboratoryAssembly.blend",
+    "external_images": 54,
+    "relative_paths": true,
+    "all_images_resolved_in_project": true
+  }
+]

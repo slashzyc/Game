@@ -1,0 +1,52 @@
+# Unity generated caches and local preferences
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]serSettings/
+/[Bb]uilds/
+/.vs/
+/.vscode/
+*.csproj
+*.sln
+*.slnx
+*.user
+*.pidb
+*.booproj
+*.unityproj
+
+# Player data, private references, raw local validation output
+/UserData/
+/Reference/
+/Evidence/
+*.log
+*.tmp
+*.bak
+*.blend[0-9]
+__pycache__/
+*.pyc
+
+# Rebuildable test output and historical repair backups
+/Tools/**/bin/
+/Tools/**/obj/
+/Tools/Art/BeforeChapterFinal/
+/Tools/Art/BeforeUnitFix/
+/Tools/Art/ContactFixBackups/
+/Tools/Art/SceneBackups/
+/Tools/Art/UnitFixed/
+
+# Machine credentials never belong in the game repository
+.env
+.env.*
+*.pfx
+*.p12
+*.pem
+*.key
+*.ulf
+*.lic
+# Reproducible local reports and machine-specific historical installer
+/Tools/Art/FBXVisibilityAudit.json
+/Tools/DomainTests/latest-results.txt
+/Tools/ChapterFlowTests/latest-results.txt
+/Tools/PortablePathsTests/latest-results.txt
+/Tools/InstallUnityDTemp.cmd

@@ -1,0 +1,39 @@
+{
+  "name": "ConferenceTable",
+  "source_axes": "Z up / front -Y",
+  "bounds_min": [
+    -1.5,
+    -0.6000000238418579,
+    0.003999998793005943
+  ],
+  "bounds_max": [
+    1.5,
+    0.6000000238418579,
+    0.8159999847412109
+  ],
+  "dimensions": [
+    3.0,
+    1.2000000476837158,
+    0.811999985948205
+  ],
+  "renderer_count": 5,
+  "triangles": 4748,
+  "materials": [
+    "CH_Oak.001",
+    "SP_Aluminium.002",
+    "SP_BrushedSteel.002",
+    "SP_Powdercoat.002",
+    "SP_Rubber.002"
+  ],
+  "license": "Original geometry and original CH texture maps, project-owned.",
+  "final_import_bounds_min_blender": [
+    -1.5,
+    -0.5999999642372131,
+    -2.5362442812593144e-08
+  ],
+  "final_import_bounds_max_blender": [
+    1.5,
+    0.6000000834465027,
+    0.8119999766349792
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "ProjectionScreen",
+  "source_axes": "Z up / front -Y",
+  "bounds_min": [
+    -1.4700002670288086,
+    -0.035999998450279236,
+    0.6139998435974121
+  ],
+  "bounds_max": [
+    1.4700000286102295,
+    0.17000000178813934,
+    2.385999917984009
+  ],
+  "dimensions": [
+    2.940000295639038,
+    0.20600000023841858,
+    1.7720000743865967
+  ],
+  "renderer_count": 4,
+  "triangles": 3620,
+  "materials": [
+    "SP_Aluminium.006",
+    "SP_Paper.003",
+    "SP_Powdercoat.006",
+    "SP_Rubber.006"
+  ],
+  "license": "Original geometry and original CH texture maps, project-owned.",
+  "final_import_bounds_min_blender": [
+    -1.4700007438659668,
+    -0.035999950021505356,
+    0.6139995455741882
+  ],
+  "final_import_bounds_max_blender": [
+    1.4700000286102295,
+    0.17000018060207367,
+    2.386000394821167
+  ]
+}

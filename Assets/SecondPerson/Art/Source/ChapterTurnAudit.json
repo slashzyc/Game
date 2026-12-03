@@ -1,0 +1,50 @@
+[
+  {
+    "name": "LinZhiyuan",
+    "walk_keyframes_unchanged": true,
+    "walk_signature": "01abc0f5d5d428f0d15666cd34772fa12ca1837285acfd9a60b10c6b90d3197d",
+    "turn_seconds": 1.2,
+    "turn_foot_vertical_excursion_m": {
+      "Left": 0.044828832149505615,
+      "Right": 0.04499173164367676
+    },
+    "root_yaw_animation": false,
+    "note": "Small alternating turn steps; Unity player rotation controls world heading. Requires actual motion review."
+  },
+  {
+    "name": "Assistant",
+    "walk_keyframes_unchanged": true,
+    "walk_signature": "47bbb08e2e672532b9c51d7d6176b3a67039155197ab1f7dccc5774d9e801db4",
+    "turn_seconds": 1.2,
+    "turn_foot_vertical_excursion_m": {
+      "Left": 0.044828809797763824,
+      "Right": 0.04499167948961258
+    },
+    "root_yaw_animation": false,
+    "note": "Small alternating turn steps; Unity player rotation controls world heading. Requires actual motion review."
+  },
+  {
+    "name": "Director",
+    "walk_keyframes_unchanged": true,
+    "walk_signature": "2556e1f96654286d97cf74de443dcaa7fe1351b7e4f6f3869c332e53b8e1a87a",
+    "turn_seconds": 1.2,
+    "turn_foot_vertical_excursion_m": {
+      "Left": 0.04482892155647278,
+      "Right": 0.04499182105064392
+    },
+    "root_yaw_animation": false,
+    "note": "Small alternating turn steps; Unity player rotation controls world heading. Requires actual motion review."
+  },
+  {
+    "name": "Reviewer",
+    "walk_keyframes_unchanged": true,
+    "walk_signature": "3de4ee7ac97204f96040d81aa875b867c467fa27d1c54a3378b998a7555e69ac",
+    "turn_seconds": 1.2,
+    "turn_foot_vertical_excursion_m": {
+      "Left": 0.04482881724834442,
+      "Right": 0.04499161243438721
+    },
+    "root_yaw_animation": false,
+    "note": "Small alternating turn steps; Unity player rotation controls world heading. Requires actual motion review."
+  }
+]

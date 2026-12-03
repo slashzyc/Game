@@ -1,0 +1,45 @@
+{
+  "reason": "Blender image directly drives Base Color. The unused Principled default must not be multiplied into the Unity texture.",
+  "textured_bodies": [
+    {
+      "name": "LinZhiyuan_Body.body",
+      "texture": "middleage_lightskinned_male_diffuse2.png",
+      "unity_tint": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Assistant_Body.body",
+      "texture": "young_lightskinned_female_diffuse3.png",
+      "unity_tint": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Director_Body.body",
+      "texture": "old_lightskinned_male_diffuse2.png",
+      "unity_tint": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Reviewer_Body.body",
+      "texture": "middleage_lightskinned_female_diffuse2.png",
+      "unity_tint": [
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

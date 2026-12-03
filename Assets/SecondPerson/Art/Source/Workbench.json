@@ -1,0 +1,18 @@
+{
+  "name": "Workbench",
+  "objects": 87,
+  "vertices": 14236,
+  "triangles": 23592,
+  "source_axes": "Z up; front -Y",
+  "fbx_axes": "-Z forward / Y up",
+  "final_import_bounds_min_blender": [
+    -0.8999999761581421,
+    -0.3899999260902405,
+    -3.0897041369826184e-08
+  ],
+  "final_import_bounds_max_blender": [
+    0.8999999761581421,
+    0.39000004529953003,
+    1.2825000286102295
+  ]
+}

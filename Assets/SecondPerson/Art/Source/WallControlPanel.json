@@ -1,0 +1,40 @@
+{
+  "name": "WallControlPanel",
+  "source_axes": "Z up / front -Y",
+  "bounds_min": [
+    -0.17000000178813934,
+    -0.07730001956224442,
+    0.0
+  ],
+  "bounds_max": [
+    0.17000000178813934,
+    0.032499998807907104,
+    0.46000000834465027
+  ],
+  "dimensions": [
+    0.3400000035762787,
+    0.10980001837015152,
+    0.46000000834465027
+  ],
+  "renderer_count": 6,
+  "triangles": 7620,
+  "materials": [
+    "SP_Aluminium.009",
+    "SP_Cyan.004",
+    "SP_Powdercoat.008",
+    "SP_Red.002",
+    "SP_Rubber.009",
+    "SP_Screen.001"
+  ],
+  "license": "Original geometry and original CH texture maps, project-owned.",
+  "final_import_bounds_min_blender": [
+    -0.17000000178813934,
+    -0.07729995250701904,
+    -1.374061753267597e-09
+  ],
+  "final_import_bounds_max_blender": [
+    0.17000000178813934,
+    0.03250003233551979,
+    0.46000000834465027
+  ]
+}

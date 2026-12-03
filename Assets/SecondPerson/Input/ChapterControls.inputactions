@@ -1,0 +1,186 @@
+{
+  "name": "ChapterControls",
+  "maps": [
+    {
+      "name": "Explore",
+      "id": "6af769e7-58ef-56a7-bad9-eaba1f8367fb",
+      "actions": [
+        {
+          "name": "Move",
+          "type": "Value",
+          "id": "5dec6a72-e8ba-55ee-bc87-d601fdb03cc3",
+          "expectedControlType": "Vector2",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": true
+        },
+        {
+          "name": "Look",
+          "type": "Value",
+          "id": "2be7d1c2-1ba5-5414-81ac-81b7184d9918",
+          "expectedControlType": "Vector2",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": true
+        },
+        {
+          "name": "Interact",
+          "type": "Button",
+          "id": "dc40890f-4ce1-5273-9f23-409001a7c9ef",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Journal",
+          "type": "Button",
+          "id": "a2121b8c-f7f6-5f2a-be37-1e64588184c0",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Fast",
+          "type": "Button",
+          "id": "7bbcbddf-0da6-5ed6-9b8e-379b9401f79d",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        }
+      ],
+      "bindings": [
+        {
+          "name": "WASD",
+          "id": "fb49d4aa-98a5-56c3-af77-d39d693470ae",
+          "path": "2DVector",
+          "interactions": "",
+          "processors": "",
+          "groups": "KeyboardMouse",
+          "action": "Move",
+          "isComposite": true,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "up",
+          "id": "33ea2bf7-f7e3-5dcb-94e5-ebbd2971d0de",
+          "path": "<Keyboard>/w",
+          "interactions": "",
+          "processors": "",
+          "groups": "KeyboardMouse",
+          "action": "Move",
+          "isComposite": false,
+          "isPartOfComposite": true
+        },
+        {
+          "name": "down",
+          "id": "c1dd4513-ef05-5563-a22e-c9f32e333006",
+          "path": "<Keyboard>/s",
+          "interactions": "",
+          "processors": "",
+          "groups": "KeyboardMouse",
+          "action": "Move",
+          "isComposite": false,
+          "isPartOfComposite": true
+        },
+        {
+          "name": "left",
+          "id": "c8a8230e-48da-5994-93b7-96d759ba6d80",
+          "path": "<Keyboard>/a",
+          "interactions": "",
+          "processors": "",
+          "groups": "KeyboardMouse",
+          "action": "Move",
+          "isComposite": false,
+          "isPartOfComposite": true
+        },
+        {
+          "name": "right",
+          "id": "7e241904-1c57-5612-9ed8-9e799344d369",
+          "path": "<Keyboard>/d",
+          "interactions": "",
+          "processors": "",
+          "groups": "KeyboardMouse",
+          "action": "Move",
+          "isComposite": false,
+          "isPartOfComposite": true
+        },
+        {
+          "name": "",
+          "id": "eada526d-15b6-5c06-a4ba-79de72977a8c",
+          "path": "<Mouse>/delta",
+          "interactions": "",
+          "processors": "",
+          "groups": "KeyboardMouse",
+          "action": "Look",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "126e2c0e-9a70-58ba-982a-405ffeebefa7",
+          "path": "<Keyboard>/e",
+          "interactions": "",
+          "processors": "",
+          "groups": "KeyboardMouse",
+          "action": "Interact",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "546ff59e-0f9a-57fe-b1d6-062a977dbfa3",
+          "path": "<Keyboard>/tab",
+          "interactions": "",
+          "processors": "",
+          "groups": "KeyboardMouse",
+          "action": "Journal",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "5f04f846-e72d-506d-9fb4-5bd30c1c012a",
+          "path": "<Keyboard>/leftShift",
+          "interactions": "",
+          "processors": "",
+          "groups": "KeyboardMouse",
+          "action": "Fast",
+          "isComposite": false,
+          "isPartOfComposite": false
+        }
+      ]
+    },
+    {
+      "name": "Common",
+      "id": "ac614634-0e15-57c9-b99b-b88cf396e1cf",
+      "actions": [
+        {
+          "name": "Pause",
+          "type": "Button",
+          "id": "03e493aa-22d5-5d36-8efd-359114d97b7e",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        }
+      ],
+      "bindings": [
+        {
+          "name": "",
+          "id": "f30b2ddd-bb03-5cc1-ba31-6cba02f97b97",
+          "path": "<Keyboard>/escape",
+          "interactions": "",
+          "processors": "",
+          "groups": "KeyboardMouse",
+          "action": "Pause",
+          "isComposite": false,
+          "isPartOfComposite": false
+        }
+      ]
+    }
+  ],
+  "controlSchemes": []
+}

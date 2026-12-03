@@ -1,0 +1,42 @@
+{
+  "name": "ArchiveShelf",
+  "source_axes": "Z up / front -Y",
+  "bounds_min": [
+    -0.7080000042915344,
+    -0.2225000113248825,
+    0.000499999150633812
+  ],
+  "bounds_max": [
+    0.7080000042915344,
+    0.21599999070167542,
+    2.1500000953674316
+  ],
+  "dimensions": [
+    1.4160000085830688,
+    0.4385000020265579,
+    2.149500096216798
+  ],
+  "renderer_count": 8,
+  "triangles": 36992,
+  "materials": [
+    "CH_Cardboard",
+    "CH_Oak.002",
+    "SP_Aluminium.003",
+    "SP_CeramicPaint.001",
+    "SP_Ink.001",
+    "SP_Paper.001",
+    "SP_Powdercoat.003",
+    "SP_Rubber.003"
+  ],
+  "license": "Original geometry and original CH texture maps, project-owned.",
+  "final_import_bounds_min_blender": [
+    -0.7080000042915344,
+    -0.2225002497434616,
+    0.0004999965312890708
+  ],
+  "final_import_bounds_max_blender": [
+    0.7080000042915344,
+    0.21600015461444855,
+    2.1500000953674316
+  ]
+}

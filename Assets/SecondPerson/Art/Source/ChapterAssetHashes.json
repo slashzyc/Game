@@ -1,0 +1,507 @@
+[
+  {
+    "path": "Assets/SecondPerson/Art/Models/ArchiveShelf.fbx",
+    "bytes": 744092,
+    "sha256": "1120100ed70dcee12bf1f623b2f4c90d627f2cc419c36567d865e4a22c507a02"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Models/Assistant.fbx",
+    "bytes": 6472252,
+    "sha256": "0991d91ad5185f71ce2831c2ccf5f10391fee2e3002cd3e23a1052e745fb390b"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Models/BookStack.fbx",
+    "bytes": 101660,
+    "sha256": "a4323ba8fcaa0b338d51695149437f4a6702514619391be54c9a372aa20460c2"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Models/CalibrationStation.fbx",
+    "bytes": 447644,
+    "sha256": "fe12dce11b5f1a82ca00beaabe9d6e92c5e7c2deb262e6df9e9e7453e3782b09"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Models/ConferenceTable.fbx",
+    "bytes": 128716,
+    "sha256": "15a2b674ae5d9b4d4d3dda77bad546739eaf581d4837ed21e442cc7c159a452e"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Models/ControlConsole.fbx",
+    "bytes": 815532,
+    "sha256": "d3647ebd529d289c71f6cfe550458f0af4411f693252a1344646e6f84fd5665e"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Models/CorkBoard.fbx",
+    "bytes": 97500,
+    "sha256": "3fcc26a2b1379b02148a2fe219c85f8940599ff5a2294f6a783af731b095432c"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Models/Director.fbx",
+    "bytes": 6248892,
+    "sha256": "06b7a66ca2b9692d797dbfc9b68fef68acea82fd6a75067cccf617877b24a68f"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Models/DoorLeaf.fbx",
+    "bytes": 178076,
+    "sha256": "e9f2fc9367fee17e73b6141a3dc698810486b177bf73886f097aa8979a83bc76"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Models/LabApparatus.fbx",
+    "bytes": 2011820,
+    "sha256": "bdf1b890735b77b0fcf6db206080690429df5e373b0784bd3d8a227e8f9f0d41"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Models/LinZhiyuan.fbx",
+    "bytes": 6401500,
+    "sha256": "6b8702e203ca8d6001499d03868af7cf3077ffa10e917f990dd23bf3a0241d70"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Models/OfficeChair.fbx",
+    "bytes": 279612,
+    "sha256": "b467223af1a246a7dcc29e7702ec08085f8852abb2b68e93c9e02bf9d4252e9d"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Models/OfficeDesk.fbx",
+    "bytes": 432044,
+    "sha256": "3a59c2af5bc22385b91b3cb75d56dd5fcc750631286a7bc812a096a579cffd33"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Models/PendantLight.fbx",
+    "bytes": 63884,
+    "sha256": "6775fd3f38bb031772d2e42eead6995414b4bd2ec63f3dbb76d1771c56705982"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Models/PowerCabinet.fbx",
+    "bytes": 586124,
+    "sha256": "8f7a2e8143e1f85b9514946af00af25387cf112fad6087a39523dac893265de2"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Models/ProjectionScreen.fbx",
+    "bytes": 102188,
+    "sha256": "6a4da6ace1d3fb3e92f07a0712e41140310abb3033b463129922f22420395380"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Models/ReturnContainer.fbx",
+    "bytes": 231948,
+    "sha256": "9182d07f80aaf0e3a6406b8737d3c0d29d7ca7867f1293ed0602b665dae713c2"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Models/Reviewer.fbx",
+    "bytes": 5950108,
+    "sha256": "f5786f91754a91461363a8b74dbeb62e074f258000a9802fdc42fbf8076898b7"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Models/SampleCabinet.fbx",
+    "bytes": 3157244,
+    "sha256": "7020a10feb790aa9c915fbd8fd464831f0f9f027f619ef3be684d593a89a86ea"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Models/SampleTray.fbx",
+    "bytes": 158348,
+    "sha256": "480f63cf0586a95f01ed7a3a8bfca16e68ae5f2cf99e5b3c4e3ed84bd638c189"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Models/SensorS17.fbx",
+    "bytes": 308972,
+    "sha256": "be245c391099f172cab6b38505080e725dcb68b8631eaa2c3fc0eba8193d9e7e"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Models/TaskLamp.fbx",
+    "bytes": 128492,
+    "sha256": "2a0acfd86412563f9f5503e0e2b5e3246d0139c2c357785ec0ab8f0763e818f3"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Models/UtilityCart.fbx",
+    "bytes": 321036,
+    "sha256": "7591128b81dd1c11038e3d36afe27ebdff09a41bb352c515b0d10ed16e3789ed"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Models/WaitingBench.fbx",
+    "bytes": 204284,
+    "sha256": "b8a702efb387eedb2b1d3b620e1e0be53fe42a267d70026caf1e00777b5d1573"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Models/WallControlPanel.fbx",
+    "bytes": 197788,
+    "sha256": "a7036807489a374d02406354b19144d35fb185b680b651d218207f012488e1ad"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Models/WaterDispenser.fbx",
+    "bytes": 350668,
+    "sha256": "80f181813f1dc8a2f1114c038cc280db51fc1ead0d517ba8b4bdb06af0b0c0af"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Models/Workbench.fbx",
+    "bytes": 721564,
+    "sha256": "baf4f63f76c1f35d1ada2b23d1d0a30fe2c7f9849b5f5f6571a91de33531eac7"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/bob01_diffuse.png",
+    "bytes": 4243598,
+    "sha256": "2b38bc7a028e06e8e633accb7fe2dd1b2bacbb9d32463df73f39f82e63ef9009"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/bob02_diffuse.png",
+    "bytes": 3373723,
+    "sha256": "38c88e6f71631356591f09b1f17a1bb5a99c3bb095b1a29003f1dc3d3e839b0d"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/brown_eye.png",
+    "bytes": 610817,
+    "sha256": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/CH_Cardboard_BaseColor.png",
+    "bytes": 306146,
+    "sha256": "3d610c479fe7a4e7ee52cca722c939fd099c12d09fd19ec6bc82ec9a942c1a95"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/CH_Cardboard_Normal.png",
+    "bytes": 273459,
+    "sha256": "f49d2d7b91bdd6d6cfa078846d7f7c6d8097d9f2735cb39181d08b98ed62096e"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/CH_Carpet_BaseColor.png",
+    "bytes": 331804,
+    "sha256": "15d16957da36f8537d68d9870882a9bea49fc764f71a6c31768eb37c4ece8b4f"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/CH_Carpet_Normal.png",
+    "bytes": 279990,
+    "sha256": "a7f9be19afc247ae5d692371cbc818952816e589ccf2a2718a42ecd9b40450fb"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/CH_Cork_BaseColor.png",
+    "bytes": 482049,
+    "sha256": "540e08ce1007b118ce91f8fe84b1082b99169398e6dc8ad3ab54e8c547706b93"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/CH_Cork_Normal.png",
+    "bytes": 413064,
+    "sha256": "beb356387a925c71aaa05ff83be9d9251def4bc87b4ff608aac5c0e23aa91d93"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/CH_Fabric_BaseColor.png",
+    "bytes": 304544,
+    "sha256": "0d762c37a2b2b3dbc3a0f5297c3ea30b0d3570981bcaae874a9e90479a79186b"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/CH_Fabric_Normal.png",
+    "bytes": 280463,
+    "sha256": "f03d9b15136cf29b0648b453efc2198d07d9f267af8e80f74d2e2979c17f78d0"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/CH_Oak_BaseColor.png",
+    "bytes": 274809,
+    "sha256": "05256af3e0d9ad1cf7aec00e4900dcbe9039dafdda04a6a97ed0d1ae50c45bcb"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/CH_Oak_Normal.png",
+    "bytes": 225450,
+    "sha256": "25648f1636b19d44f6eff647dfeff0c715ce53fdb511a5f7eeb7419abb061f9a"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/CH_Terrazzo_BaseColor.png",
+    "bytes": 305144,
+    "sha256": "165ad783a291cb80db1f368863ca84e47aeb0aed385f3e1808d2dc8285387c03"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/CH_Terrazzo_Normal.png",
+    "bytes": 225882,
+    "sha256": "39120d6578f524de46db2f8861be128b94c69f2e069b324ebb47dbd4cf5e18d9"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/CH_Wall_BaseColor.png",
+    "bytes": 290811,
+    "sha256": "36e8107d9ff2b5cc13776b1581df749608632aa4fe90aa3d6ee5be2c14232cba"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/CH_Wall_Normal.png",
+    "bytes": 290156,
+    "sha256": "ad8371fe46fb0a1f78ae1398af9237078572cbcdfbebe421f360b5ae5dc47273"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/CH_WarmWall_BaseColor.png",
+    "bytes": 303487,
+    "sha256": "84e3cbfd227c7a59a0f1d9ba2982181811db334fd1472763481ce38bdbf6e38e"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/CH_WarmWall_Normal.png",
+    "bytes": 290325,
+    "sha256": "e06ef0c54faaf1e795c60eca04b79624b65ccca7ae24880c606ae5b2484cbc19"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/Director_GrayHair_BaseColor.png",
+    "bytes": 2061537,
+    "sha256": "bc94d6f4d35d27b397d37f59986101a48aed0a28c5145720ba832706c175447e"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/eyebrow001.png",
+    "bytes": 89619,
+    "sha256": "9940f7d0b1b223709a19b05156ba6f6e9e4dbdbced02d7574f4d51d72c58967b"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/eyelashes01.png",
+    "bytes": 91600,
+    "sha256": "4b69c0fff2648874460e9caf80c31413c444218a5c50afebc425aeaa65484a35"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/female_elegantsuit01_diffuse.png",
+    "bytes": 1996561,
+    "sha256": "ebe6f2afcbaadbe56d5cee6e00bab45e97ce482f0be0e34491d16ca5f98b38ac"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/female_elegantsuit01_normal.png",
+    "bytes": 1549042,
+    "sha256": "ae3650bce6678cd67d025ab70e68b22683176aeaabc06d8e5b2129af99c762e9"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/male_casualsuit01_diffuse.png",
+    "bytes": 5531728,
+    "sha256": "3fd0bba5dcbdea0ac427f644a6c7c298938f7369b8f96626621ce1e88989394e"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/male_casualsuit01_normal.png",
+    "bytes": 1738660,
+    "sha256": "ff029fc5a3350ebc72813cdf050afcffd23064c7701d99e664572713cfa98a5f"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/male_casualsuit05_diffuse.png",
+    "bytes": 3345738,
+    "sha256": "d4345efe9332c23e9302f5a3bca8c895004be841b5ebea593c96189870e3852a"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/male_casualsuit05_normal.png",
+    "bytes": 9295328,
+    "sha256": "aec19a8fa1988aa178e7ead9f9c0b290fc441ed62ce47d5c4dd611a0037a796c"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/male_elegantsuit01_diffuse.png",
+    "bytes": 1945326,
+    "sha256": "eba3c9b662a35f145f28c8932fe96c01db258080daf1a1c09807def5497e3420"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/middleage_lightskinned_female_diffuse2.png",
+    "bytes": 3810424,
+    "sha256": "39c505ca224387bef0b20cd2bf513c3997c27c7e7434447228c9991b87cb8d01"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/middleage_lightskinned_male_diffuse2.png",
+    "bytes": 3730636,
+    "sha256": "e897c4cc1b6ad5d10a7d2b2be92402feda4e772e6582dfaf0a1e8fc4621d8097"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/old_lightskinned_male_diffuse2.png",
+    "bytes": 4485072,
+    "sha256": "8b3232676c5b271b4f44ead68845155d93f15de641b6819561781e16701a6c59"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/ponytail01_diffuse.png",
+    "bytes": 3910782,
+    "sha256": "dcb364300cac06ce8bef91b2f7c0970baf310898bbdd06b0c6b884ee9306eb97"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/Reviewer_BrownFormal_BaseColor.png",
+    "bytes": 1479625,
+    "sha256": "350a59a1a678e9de16e40a40e83bdbaef4930088808099e35a4ad7d5114de1f0"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/shoes04_diffuse.png",
+    "bytes": 714208,
+    "sha256": "dc3d3c294ba5bf4a47a7840172154ce7ab587ff0737ace0712c4cc310089c232"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/shoes04_normal.png",
+    "bytes": 875473,
+    "sha256": "a9bfd7223e98b8f93100e89596135e3a94e6044f9db11b4d23cec625c37a4599"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/short01_diffuse.png",
+    "bytes": 2354146,
+    "sha256": "f34a0957184e3d1e911ed59245f874f8d4843f61ee44ff49f43edb4be0196949"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/short03_diffuse.png",
+    "bytes": 2392930,
+    "sha256": "fe6ed0bb14498a48a2e8fc07e80e2a6f62c8b67686fcd0a7a570d345faec97da"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/short04_diffuse.png",
+    "bytes": 2308132,
+    "sha256": "0bef7fc0e403db5a40fabb2111ebfa6f7e8158e204c6e56b8da98e9ef527846e"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/SP_BrushedSteel_Roughness.png",
+    "bytes": 698413,
+    "sha256": "1894cf08df80477c5c64cd70e3219047f98160756c89ce726ee511a86512b658"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/SP_Paper_Roughness.png",
+    "bytes": 647471,
+    "sha256": "318d87cc433bba9dfae5fa143c855d7b0542cb0d4bba88bbff6a03d04c7111d1"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/SP_Powdercoat_Roughness.png",
+    "bytes": 697275,
+    "sha256": "d947e38be6a24ecdc5470244544e5852a8b8ad38fffa9198e66f95178817f523"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/SP_Wood_BaseColor.png",
+    "bytes": 697370,
+    "sha256": "6b6d371e7ce40db8be76cdf7cf1d5fe6a4a42c6cbc9dd3f25629a0468270534f"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/teeth.png",
+    "bytes": 1799930,
+    "sha256": "d0afb57869c6fbb56b98f5efc4aec629ee7593e70d8dd2bfb9de923acfb65f43"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/tongue01_diffuse.png",
+    "bytes": 625419,
+    "sha256": "3150be398e48e8ba1feac164c3143c16c0b2e959d9ffb6155f0171f59cfb4ea9"
+  },
+  {
+    "path": "Assets/SecondPerson/Art/Textures/young_lightskinned_female_diffuse3.png",
+    "bytes": 3884420,
+    "sha256": "1d82f782b7d2da732229633bd2d14754d873fff53cdb1d088977bcf67ae19dde"
+  },
+  {
+    "path": "Tools/Art/BlenderSource/ArchiveShelf.blend",
+    "bytes": 3444898,
+    "sha256": "373b47a10f64d40306ba2fb8b41a8a6f12ec8269aab754b49535f1850e9b2360"
+  },
+  {
+    "path": "Tools/Art/BlenderSource/Assistant.blend",
+    "bytes": 25418935,
+    "sha256": "78db1e6f2b9209bb6a55b8a75dcbda012a258b665c5d4dc7d6ad59d84df3f3cf"
+  },
+  {
+    "path": "Tools/Art/BlenderSource/BookStack.blend",
+    "bytes": 773177,
+    "sha256": "fbcf828de9063a4676e572087cd669a88bd273395487802bff22fb26a2df83a4"
+  },
+  {
+    "path": "Tools/Art/BlenderSource/CalibrationStation.blend",
+    "bytes": 1784857,
+    "sha256": "8abc18f7c046b58df400ea709b1462a71dfdc6607dd24ae292403fc04afc807d"
+  },
+  {
+    "path": "Tools/Art/BlenderSource/ConferenceTable.blend",
+    "bytes": 834733,
+    "sha256": "23f84e6c63442d8330b1f6ae4f72d4da99c5c78b04099e6726da79a6c38b5f22"
+  },
+  {
+    "path": "Tools/Art/BlenderSource/ControlConsole.blend",
+    "bytes": 4010064,
+    "sha256": "7e183d46641d246f1b8fbe4e7789772ecacdc011bef9a84654deb9e8d1c9001c"
+  },
+  {
+    "path": "Tools/Art/BlenderSource/CorkBoard.blend",
+    "bytes": 1934766,
+    "sha256": "9d8ca5446f47160cce8d9b186b64534b0c405e656e69f4b11bd1c68a5098880c"
+  },
+  {
+    "path": "Tools/Art/BlenderSource/Director.blend",
+    "bytes": 24881724,
+    "sha256": "e998f4e9d8ca04ec761186106a9191f5553a7a2ed7f92d25e1b5d22f20705ea2"
+  },
+  {
+    "path": "Tools/Art/BlenderSource/DoorLeaf.blend",
+    "bytes": 2618161,
+    "sha256": "deecb576cc7e71cc23584f64a73a9a4608641c85fb27621bac6d8af45792009a"
+  },
+  {
+    "path": "Tools/Art/BlenderSource/LabApparatus.blend",
+    "bytes": 6137144,
+    "sha256": "19f98281dce45facbbfc9ab554e1c4615858d9a456096946de0349a6c4d93f57"
+  },
+  {
+    "path": "Tools/Art/BlenderSource/LaboratoryAssembly.blend",
+    "bytes": 35437285,
+    "sha256": "515705d59143f631117109c5c19ba982d1114ac5b918cc95053acef857997471"
+  },
+  {
+    "path": "Tools/Art/BlenderSource/LinZhiyuan.blend",
+    "bytes": 24818650,
+    "sha256": "959d75c3fc521308f40b911866c19795e4b6610eed6ac635ed96d193897a0f9f"
+  },
+  {
+    "path": "Tools/Art/BlenderSource/OfficeChair.blend",
+    "bytes": 1486591,
+    "sha256": "c0048bd25d591a6f6f16d408dad3a7bb074a28b971dac6aebfcc557925d3f652"
+  },
+  {
+    "path": "Tools/Art/BlenderSource/OfficeDesk.blend",
+    "bytes": 1814952,
+    "sha256": "e473ffee9e700c70f015c9e78f28e59171c5c313b64f90505ffdbe2b7cffbb0e"
+  },
+  {
+    "path": "Tools/Art/BlenderSource/PendantLight.blend",
+    "bytes": 2922621,
+    "sha256": "e35637b6e572efaf6e87b057e63011c13001b481fb4184c4c56c658505be6a8f"
+  },
+  {
+    "path": "Tools/Art/BlenderSource/PowerCabinet.blend",
+    "bytes": 2166059,
+    "sha256": "ecaa423d05b520a632c4848c36b1953d041973e33b9667a33ce53fc39e72c922"
+  },
+  {
+    "path": "Tools/Art/BlenderSource/ProjectionScreen.blend",
+    "bytes": 2081848,
+    "sha256": "8666ce849b38b898d2d4f26264fc499dd2d7e328771f7764dd36a757884729ec"
+  },
+  {
+    "path": "Tools/Art/BlenderSource/ReturnContainer.blend",
+    "bytes": 1143696,
+    "sha256": "6d8926b15bf0b126fa0b7ce35ff801f41c14b5adedb748035472270b992a7a89"
+  },
+  {
+    "path": "Tools/Art/BlenderSource/Reviewer.blend",
+    "bytes": 24222437,
+    "sha256": "e185e18d4d06f78d43d577e5f44396532a4bf6432101c10cf4ddc699138aa793"
+  },
+  {
+    "path": "Tools/Art/BlenderSource/SampleCabinet.blend",
+    "bytes": 8908982,
+    "sha256": "b770133b836fd42bdd33dae161f795416d9f8229671a0aa161989fe3655c2bed"
+  },
+  {
+    "path": "Tools/Art/BlenderSource/SampleTray.blend",
+    "bytes": 910091,
+    "sha256": "28e89d52425f40609ce99735420ba13148dbaf79634fcaa1895b0175509e0959"
+  },
+  {
+    "path": "Tools/Art/BlenderSource/SensorS17.blend",
+    "bytes": 1435496,
+    "sha256": "e8bb372ebc6611f398313709bf24be74909d59ed2bbe354be4dc52261e6823ad"
+  },
+  {
+    "path": "Tools/Art/BlenderSource/TaskLamp.blend",
+    "bytes": 801285,
+    "sha256": "1caccfe6481df07780e1666b418f7fbbcfd10a3cf7d5afd312e835fb5f722f79"
+  },
+  {
+    "path": "Tools/Art/BlenderSource/UtilityCart.blend",
+    "bytes": 1458389,
+    "sha256": "3889e9381e38bb9c27d24b6b929bd93ca4d21b2277857bf50fe48e30e76e9588"
+  },
+  {
+    "path": "Tools/Art/BlenderSource/WaitingBench.blend",
+    "bytes": 3250404,
+    "sha256": "ec7e3cba23849a331d44bbd28508212a69f2849bf5325b375611061dba50e11d"
+  },
+  {
+    "path": "Tools/Art/BlenderSource/WallControlPanel.blend",
+    "bytes": 2912820,
+    "sha256": "cb66448d0c67811564e3cae88f28b83d41eb430f82a95fe5f61911f92e6668a1"
+  },
+  {
+    "path": "Tools/Art/BlenderSource/WaterDispenser.blend",
+    "bytes": 2530921,
+    "sha256": "c50a743e324bb065dbcb5aeba8df105458e0c982de4235f4fd41cc9a650e90ba"
+  },
+  {
+    "path": "Tools/Art/BlenderSource/Workbench.blend",
+    "bytes": 2506436,
+    "sha256": "e2cc7580c6ce363dc5635ac25ffac79da0d20890b46f1e8987411d77e7e579f8"
+  }
+]

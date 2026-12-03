@@ -1,0 +1,42 @@
+{
+  "name": "OfficeDesk",
+  "source_axes": "Z up / front -Y",
+  "bounds_min": [
+    -0.8999999761581421,
+    -0.4099999964237213,
+    0.0
+  ],
+  "bounds_max": [
+    0.8999999761581421,
+    0.47635510563850403,
+    0.8345000147819519
+  ],
+  "dimensions": [
+    1.7999999523162842,
+    0.8863551020622253,
+    0.8345000147819519
+  ],
+  "renderer_count": 8,
+  "triangles": 19584,
+  "materials": [
+    "CH_Oak",
+    "SP_Aluminium",
+    "SP_BrushedSteel",
+    "SP_CeramicPaint",
+    "SP_Ink",
+    "SP_Paper",
+    "SP_Powdercoat",
+    "SP_Rubber"
+  ],
+  "license": "Original geometry and original CH texture maps, project-owned.",
+  "final_import_bounds_min_blender": [
+    -0.8999999761581421,
+    -0.40999993681907654,
+    -2.362599005323318e-08
+  ],
+  "final_import_bounds_max_blender": [
+    0.8999999761581421,
+    0.4763551354408264,
+    0.8345000147819519
+  ]
+}

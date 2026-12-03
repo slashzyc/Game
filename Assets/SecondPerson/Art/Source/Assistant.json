@@ -1,0 +1,30 @@
+{
+  "name": "Assistant",
+  "height_m": 1.66,
+  "rig": "MakeHuman mixamo_unity",
+  "right_hand_bone": "mixamorig:RightHand",
+  "clips": [
+    "Idle",
+    "Walk",
+    "Inspect",
+    "Reach",
+    "Terminal",
+    "Turn",
+    "Gesture"
+  ],
+  "walk_nominal_speed_mps": 1.4,
+  "walk_cycle_seconds": 0.9333333333333333,
+  "triangles": 52088,
+  "license": "CC0 base mesh, garments, hair, skin, eyes. Original identity accessories and animations generated for project.",
+  "animation_quality": "Procedurally authored two-bone IK clips. Unity contact/retargeting and real locomotion still need verification.",
+  "final_import_bounds_min_blender": [
+    -0.2523372173309326,
+    -0.21037299931049347,
+    0.0018291008891537786
+  ],
+  "final_import_bounds_max_blender": [
+    0.25301891565322876,
+    0.1253887414932251,
+    1.6678565740585327
+  ]
+}

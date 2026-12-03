@@ -1,0 +1,955 @@
+[
+  {
+    "file": "ArchiveShelf.fbx",
+    "reader": "Blender 4.5.17 FBX import (not Unity)",
+    "meshes": 8,
+    "triangles": 36992,
+    "bounds_min_blender": [
+      -0.7080000042915344,
+      -0.2225002497434616,
+      0.0004999965312890708
+    ],
+    "bounds_max_blender": [
+      0.7080000042915344,
+      0.21600015461444855,
+      2.1500000953674316
+    ],
+    "mesh_uv_count": 8,
+    "finite_vertices": true,
+    "materials_present": true,
+    "animation_names": [],
+    "rig_bones": 0,
+    "anchors": [],
+    "fbx_root_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "fbx_root_rotation_degrees": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "unity_placement_root_identity_verified": true
+  },
+  {
+    "file": "Assistant.fbx",
+    "reader": "Blender 4.5.17 FBX import (not Unity)",
+    "meshes": 13,
+    "triangles": 52088,
+    "bounds_min_blender": [
+      -0.2523372173309326,
+      -0.21037299931049347,
+      0.0018291008891537786
+    ],
+    "bounds_max_blender": [
+      0.25301891565322876,
+      0.1253887414932251,
+      1.6678565740585327
+    ],
+    "mesh_uv_count": 13,
+    "finite_vertices": true,
+    "materials_present": true,
+    "animation_names": [
+      "Assistant|Assistant|Gesture",
+      "Assistant|Assistant|Idle",
+      "Assistant|Assistant|Inspect",
+      "Assistant|Assistant|Reach",
+      "Assistant|Assistant|Terminal",
+      "Assistant|Assistant|Turn",
+      "Assistant|Assistant|Walk"
+    ],
+    "rig_bones": 64,
+    "anchors": []
+  },
+  {
+    "file": "BookStack.fbx",
+    "reader": "Blender 4.5.17 FBX import (not Unity)",
+    "meshes": 5,
+    "triangles": 3280,
+    "bounds_min_blender": [
+      -0.15699999034404755,
+      -0.12399999052286148,
+      -8.582602184503685e-09
+    ],
+    "bounds_max_blender": [
+      0.1550000011920929,
+      0.12400000542402267,
+      0.1470000147819519
+    ],
+    "mesh_uv_count": 5,
+    "finite_vertices": true,
+    "materials_present": true,
+    "animation_names": [],
+    "rig_bones": 0,
+    "anchors": [],
+    "fbx_root_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "fbx_root_rotation_degrees": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "unity_placement_root_identity_verified": true
+  },
+  {
+    "file": "CalibrationStation.fbx",
+    "reader": "Blender 4.5.17 FBX import (not Unity)",
+    "meshes": 40,
+    "triangles": 15544,
+    "bounds_min_blender": [
+      -0.6499999761581421,
+      -0.34999993443489075,
+      0.005499976687133312
+    ],
+    "bounds_max_blender": [
+      0.6499999761581421,
+      0.3500000536441803,
+      1.222499966621399
+    ],
+    "mesh_uv_count": 40,
+    "finite_vertices": true,
+    "materials_present": true,
+    "animation_names": [],
+    "rig_bones": 0,
+    "anchors": [
+      {
+        "name": "SensorCradle",
+        "position": [
+          0.0,
+          -0.1799999326467514,
+          1.0
+        ]
+      }
+    ],
+    "fbx_root_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "fbx_root_rotation_degrees": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "unity_placement_root_identity_verified": true
+  },
+  {
+    "file": "ConferenceTable.fbx",
+    "reader": "Blender 4.5.17 FBX import (not Unity)",
+    "meshes": 5,
+    "triangles": 4748,
+    "bounds_min_blender": [
+      -1.5,
+      -0.5999999642372131,
+      -2.5362442812593144e-08
+    ],
+    "bounds_max_blender": [
+      1.5,
+      0.6000000834465027,
+      0.8119999766349792
+    ],
+    "mesh_uv_count": 5,
+    "finite_vertices": true,
+    "materials_present": true,
+    "animation_names": [],
+    "rig_bones": 0,
+    "anchors": [],
+    "fbx_root_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "fbx_root_rotation_degrees": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "unity_placement_root_identity_verified": true
+  },
+  {
+    "file": "ControlConsole.fbx",
+    "reader": "Blender 4.5.17 FBX import (not Unity)",
+    "meshes": 8,
+    "triangles": 41416,
+    "bounds_min_blender": [
+      -1.0,
+      -0.3999999463558197,
+      -8.927614203457779e-09
+    ],
+    "bounds_max_blender": [
+      1.0,
+      0.4114139676094055,
+      1.4275000095367432
+    ],
+    "mesh_uv_count": 8,
+    "finite_vertices": true,
+    "materials_present": true,
+    "animation_names": [],
+    "rig_bones": 0,
+    "anchors": [],
+    "fbx_root_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "fbx_root_rotation_degrees": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "unity_placement_root_identity_verified": true
+  },
+  {
+    "file": "CorkBoard.fbx",
+    "reader": "Blender 4.5.17 FBX import (not Unity)",
+    "meshes": 6,
+    "triangles": 2892,
+    "bounds_min_blender": [
+      -0.8424999713897705,
+      -0.048999935388565063,
+      -0.002499999478459358
+    ],
+    "bounds_max_blender": [
+      0.8425000309944153,
+      0.025000086054205894,
+      1.2024999856948853
+    ],
+    "mesh_uv_count": 6,
+    "finite_vertices": true,
+    "materials_present": true,
+    "animation_names": [],
+    "rig_bones": 0,
+    "anchors": [],
+    "fbx_root_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "fbx_root_rotation_degrees": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "unity_placement_root_identity_verified": true
+  },
+  {
+    "file": "Director.fbx",
+    "reader": "Blender 4.5.17 FBX import (not Unity)",
+    "meshes": 13,
+    "triangles": 45862,
+    "bounds_min_blender": [
+      -0.2724962532520294,
+      -0.19660159945487976,
+      -0.004745074547827244
+    ],
+    "bounds_max_blender": [
+      0.27383241057395935,
+      0.13480862975120544,
+      1.753647804260254
+    ],
+    "mesh_uv_count": 13,
+    "finite_vertices": true,
+    "materials_present": true,
+    "animation_names": [
+      "Director|Director|Gesture",
+      "Director|Director|Idle",
+      "Director|Director|Inspect",
+      "Director|Director|Reach",
+      "Director|Director|Terminal",
+      "Director|Director|Turn",
+      "Director|Director|Walk"
+    ],
+    "rig_bones": 64,
+    "anchors": []
+  },
+  {
+    "file": "DoorLeaf.fbx",
+    "reader": "Blender 4.5.17 FBX import (not Unity)",
+    "meshes": 5,
+    "triangles": 7228,
+    "bounds_min_blender": [
+      -0.7039999961853027,
+      -0.0719999223947525,
+      0.020000038668513298
+    ],
+    "bounds_max_blender": [
+      0.6899999976158142,
+      0.07200007885694504,
+      2.2899999618530273
+    ],
+    "mesh_uv_count": 5,
+    "finite_vertices": true,
+    "materials_present": true,
+    "animation_names": [],
+    "rig_bones": 0,
+    "anchors": [],
+    "fbx_root_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "fbx_root_rotation_degrees": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "unity_placement_root_identity_verified": true
+  },
+  {
+    "file": "LabApparatus.fbx",
+    "reader": "Blender 4.5.17 FBX import (not Unity)",
+    "meshes": 143,
+    "triangles": 81620,
+    "bounds_min_blender": [
+      -1.2000000476837158,
+      -0.6682999134063721,
+      0.0054999543353915215
+    ],
+    "bounds_max_blender": [
+      1.2000000476837158,
+      0.6500000357627869,
+      1.8819999694824219
+    ],
+    "mesh_uv_count": 143,
+    "finite_vertices": true,
+    "materials_present": true,
+    "animation_names": [],
+    "rig_bones": 0,
+    "anchors": [
+      {
+        "name": "SensorSocket",
+        "position": [
+          0.6399999856948853,
+          -0.5699999332427979,
+          1.1399999856948853
+        ]
+      }
+    ],
+    "fbx_root_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "fbx_root_rotation_degrees": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "unity_placement_root_identity_verified": true
+  },
+  {
+    "file": "LinZhiyuan.fbx",
+    "reader": "Blender 4.5.17 FBX import (not Unity)",
+    "meshes": 18,
+    "triangles": 44122,
+    "bounds_min_blender": [
+      -0.29410621523857117,
+      -0.20175738632678986,
+      -0.003095413325354457
+    ],
+    "bounds_max_blender": [
+      0.29410624504089355,
+      0.14602382481098175,
+      1.7677961587905884
+    ],
+    "mesh_uv_count": 18,
+    "finite_vertices": true,
+    "materials_present": true,
+    "animation_names": [
+      "LinZhiyuan|LinZhiyuan|Gesture",
+      "LinZhiyuan|LinZhiyuan|Idle",
+      "LinZhiyuan|LinZhiyuan|Inspect",
+      "LinZhiyuan|LinZhiyuan|Reach",
+      "LinZhiyuan|LinZhiyuan|Terminal",
+      "LinZhiyuan|LinZhiyuan|Turn",
+      "LinZhiyuan|LinZhiyuan|Walk"
+    ],
+    "rig_bones": 64,
+    "anchors": []
+  },
+  {
+    "file": "OfficeChair.fbx",
+    "reader": "Blender 4.5.17 FBX import (not Unity)",
+    "meshes": 5,
+    "triangles": 11220,
+    "bounds_min_blender": [
+      -0.3174999952316284,
+      -0.33267465233802795,
+      -2.1879117184653296e-08
+    ],
+    "bounds_max_blender": [
+      0.3450000286102295,
+      0.33267465233802795,
+      1.0407520532608032
+    ],
+    "mesh_uv_count": 5,
+    "finite_vertices": true,
+    "materials_present": true,
+    "animation_names": [],
+    "rig_bones": 0,
+    "anchors": [],
+    "fbx_root_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "fbx_root_rotation_degrees": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "unity_placement_root_identity_verified": true
+  },
+  {
+    "file": "OfficeDesk.fbx",
+    "reader": "Blender 4.5.17 FBX import (not Unity)",
+    "meshes": 8,
+    "triangles": 19584,
+    "bounds_min_blender": [
+      -0.8999999761581421,
+      -0.40999993681907654,
+      -2.362599005323318e-08
+    ],
+    "bounds_max_blender": [
+      0.8999999761581421,
+      0.4763551354408264,
+      0.8345000147819519
+    ],
+    "mesh_uv_count": 8,
+    "finite_vertices": true,
+    "materials_present": true,
+    "animation_names": [],
+    "rig_bones": 0,
+    "anchors": [],
+    "fbx_root_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "fbx_root_rotation_degrees": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "unity_placement_root_identity_verified": true
+  },
+  {
+    "file": "PendantLight.fbx",
+    "reader": "Blender 4.5.17 FBX import (not Unity)",
+    "meshes": 3,
+    "triangles": 1904,
+    "bounds_min_blender": [
+      -0.75,
+      -0.10999999940395355,
+      -0.011000006459653378
+    ],
+    "bounds_max_blender": [
+      0.75,
+      0.11000000685453415,
+      0.3199999928474426
+    ],
+    "mesh_uv_count": 3,
+    "finite_vertices": true,
+    "materials_present": true,
+    "animation_names": [],
+    "rig_bones": 0,
+    "anchors": [],
+    "fbx_root_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "fbx_root_rotation_degrees": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "unity_placement_root_identity_verified": true
+  },
+  {
+    "file": "PowerCabinet.fbx",
+    "reader": "Blender 4.5.17 FBX import (not Unity)",
+    "meshes": 36,
+    "triangles": 22928,
+    "bounds_min_blender": [
+      -0.4000000059604645,
+      -0.382500022649765,
+      -1.3229929152203113e-08
+    ],
+    "bounds_max_blender": [
+      0.46516600251197815,
+      0.3439891040325165,
+      0.7929999828338623
+    ],
+    "mesh_uv_count": 36,
+    "finite_vertices": true,
+    "materials_present": true,
+    "animation_names": [],
+    "rig_bones": 0,
+    "anchors": [
+      {
+        "name": "BreakerPivot",
+        "position": [
+          -0.18000000715255737,
+          -0.3400000035762787,
+          0.550000011920929
+        ]
+      }
+    ],
+    "fbx_root_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "fbx_root_rotation_degrees": [
+      -4.3257111045250854e-06,
+      0.0,
+      0.0
+    ],
+    "unity_placement_root_identity_verified": true,
+    "movable_hierarchy_verified": {
+      "BreakerHandle": "BreakerPivot"
+    },
+    "dimensional_limits_passed": true
+  },
+  {
+    "file": "ProjectionScreen.fbx",
+    "reader": "Blender 4.5.17 FBX import (not Unity)",
+    "meshes": 4,
+    "triangles": 3620,
+    "bounds_min_blender": [
+      -1.4700007438659668,
+      -0.035999950021505356,
+      0.6139995455741882
+    ],
+    "bounds_max_blender": [
+      1.4700000286102295,
+      0.17000018060207367,
+      2.386000394821167
+    ],
+    "mesh_uv_count": 4,
+    "finite_vertices": true,
+    "materials_present": true,
+    "animation_names": [],
+    "rig_bones": 0,
+    "anchors": [],
+    "fbx_root_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "fbx_root_rotation_degrees": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "unity_placement_root_identity_verified": true
+  },
+  {
+    "file": "ReturnContainer.fbx",
+    "reader": "Blender 4.5.17 FBX import (not Unity)",
+    "meshes": 14,
+    "triangles": 8408,
+    "bounds_min_blender": [
+      -0.19499999284744263,
+      -0.1673000007867813,
+      -6.507445249326338e-09
+    ],
+    "bounds_max_blender": [
+      0.19499999284744263,
+      0.17000000178813934,
+      0.42500007152557373
+    ],
+    "mesh_uv_count": 14,
+    "finite_vertices": true,
+    "materials_present": true,
+    "animation_names": [],
+    "rig_bones": 0,
+    "anchors": [],
+    "fbx_root_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "fbx_root_rotation_degrees": [
+      -4.3257111045250854e-06,
+      0.0,
+      0.0
+    ],
+    "unity_placement_root_identity_verified": true,
+    "movable_hierarchy_verified": {
+      "ReturnLid": "LidHinge"
+    },
+    "dimensional_limits_passed": true
+  },
+  {
+    "file": "Reviewer.fbx",
+    "reader": "Blender 4.5.17 FBX import (not Unity)",
+    "meshes": 13,
+    "triangles": 37932,
+    "bounds_min_blender": [
+      -0.24775218963623047,
+      -0.21129919588565826,
+      0.0031490002293139696
+    ],
+    "bounds_max_blender": [
+      0.2423030138015747,
+      0.0968695804476738,
+      1.6674952507019043
+    ],
+    "mesh_uv_count": 13,
+    "finite_vertices": true,
+    "materials_present": true,
+    "animation_names": [
+      "Reviewer|Reviewer|Gesture",
+      "Reviewer|Reviewer|Idle",
+      "Reviewer|Reviewer|Inspect",
+      "Reviewer|Reviewer|Reach",
+      "Reviewer|Reviewer|Terminal",
+      "Reviewer|Reviewer|Turn",
+      "Reviewer|Reviewer|Walk"
+    ],
+    "rig_bones": 64,
+    "anchors": []
+  },
+  {
+    "file": "SampleCabinet.fbx",
+    "reader": "Blender 4.5.17 FBX import (not Unity)",
+    "meshes": 232,
+    "triangles": 127368,
+    "bounds_min_blender": [
+      -0.6000000238418579,
+      -0.29499998688697815,
+      -9.653650323571128e-09
+    ],
+    "bounds_max_blender": [
+      0.6000000238418579,
+      0.24000036716461182,
+      2.1600000858306885
+    ],
+    "mesh_uv_count": 232,
+    "finite_vertices": true,
+    "materials_present": true,
+    "animation_names": [],
+    "rig_bones": 0,
+    "anchors": [
+      {
+        "name": "DoorLeft",
+        "position": [
+          -0.28999999165534973,
+          -0.25,
+          1.100000023841858
+        ]
+      },
+      {
+        "name": "DoorRight",
+        "position": [
+          0.28999999165534973,
+          -0.25,
+          1.100000023841858
+        ]
+      }
+    ],
+    "fbx_root_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "fbx_root_rotation_degrees": [
+      -4.3257111045250854e-06,
+      0.0,
+      0.0
+    ],
+    "unity_placement_root_identity_verified": true,
+    "movable_hierarchy_verified": {
+      "SlidingGlassLeft": "DoorLeft",
+      "SlidingGlassRight": "DoorRight"
+    },
+    "dimensional_limits_passed": true
+  },
+  {
+    "file": "SampleTray.fbx",
+    "reader": "Blender 4.5.17 FBX import (not Unity)",
+    "meshes": 5,
+    "triangles": 6840,
+    "bounds_min_blender": [
+      -0.2150000035762787,
+      -0.14999999105930328,
+      -1.0041221187861993e-08
+    ],
+    "bounds_max_blender": [
+      0.2150000035762787,
+      0.15000002086162567,
+      0.13100001215934753
+    ],
+    "mesh_uv_count": 5,
+    "finite_vertices": true,
+    "materials_present": true,
+    "animation_names": [],
+    "rig_bones": 0,
+    "anchors": [],
+    "fbx_root_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "fbx_root_rotation_degrees": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "unity_placement_root_identity_verified": true
+  },
+  {
+    "file": "SensorS17.fbx",
+    "reader": "Blender 4.5.17 FBX import (not Unity)",
+    "meshes": 12,
+    "triangles": 13004,
+    "bounds_min_blender": [
+      -0.038999997079372406,
+      -0.039299994707107544,
+      -1.2619555400661397e-09
+    ],
+    "bounds_max_blender": [
+      0.038999997079372406,
+      0.0390000082552433,
+      0.203000009059906
+    ],
+    "mesh_uv_count": 12,
+    "finite_vertices": true,
+    "materials_present": true,
+    "animation_names": [],
+    "rig_bones": 0,
+    "anchors": [
+      {
+        "name": "Connector",
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "HandGrip",
+        "position": [
+          0.0,
+          7.549790126404332e-09,
+          0.10000000149011612
+        ]
+      }
+    ],
+    "fbx_root_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "fbx_root_rotation_degrees": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "unity_placement_root_identity_verified": true
+  },
+  {
+    "file": "TaskLamp.fbx",
+    "reader": "Blender 4.5.17 FBX import (not Unity)",
+    "meshes": 7,
+    "triangles": 4392,
+    "bounds_min_blender": [
+      -0.3799999952316284,
+      -0.12999999523162842,
+      -9.587746596650959e-09
+    ],
+    "bounds_max_blender": [
+      0.12999999523162842,
+      0.12999999523162842,
+      0.6525000333786011
+    ],
+    "mesh_uv_count": 7,
+    "finite_vertices": true,
+    "materials_present": true,
+    "animation_names": [],
+    "rig_bones": 0,
+    "anchors": [],
+    "fbx_root_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "fbx_root_rotation_degrees": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "unity_placement_root_identity_verified": true
+  },
+  {
+    "file": "UtilityCart.fbx",
+    "reader": "Blender 4.5.17 FBX import (not Unity)",
+    "meshes": 7,
+    "triangles": 14572,
+    "bounds_min_blender": [
+      -0.3880000114440918,
+      -0.23249998688697815,
+      5.609189912547663e-08
+    ],
+    "bounds_max_blender": [
+      0.4952356517314911,
+      0.23250004649162292,
+      1.02335524559021
+    ],
+    "mesh_uv_count": 7,
+    "finite_vertices": true,
+    "materials_present": true,
+    "animation_names": [],
+    "rig_bones": 0,
+    "anchors": [],
+    "fbx_root_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "fbx_root_rotation_degrees": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "unity_placement_root_identity_verified": true
+  },
+  {
+    "file": "WaitingBench.fbx",
+    "reader": "Blender 4.5.17 FBX import (not Unity)",
+    "meshes": 4,
+    "triangles": 8868,
+    "bounds_min_blender": [
+      -0.8080000281333923,
+      -0.26999998092651367,
+      -1.7486954106971098e-08
+    ],
+    "bounds_max_blender": [
+      0.8080001473426819,
+      0.3105156123638153,
+      0.971646249294281
+    ],
+    "mesh_uv_count": 4,
+    "finite_vertices": true,
+    "materials_present": true,
+    "animation_names": [],
+    "rig_bones": 0,
+    "anchors": [],
+    "fbx_root_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "fbx_root_rotation_degrees": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "unity_placement_root_identity_verified": true
+  },
+  {
+    "file": "WallControlPanel.fbx",
+    "reader": "Blender 4.5.17 FBX import (not Unity)",
+    "meshes": 6,
+    "triangles": 7620,
+    "bounds_min_blender": [
+      -0.17000000178813934,
+      -0.07729995250701904,
+      -1.374061753267597e-09
+    ],
+    "bounds_max_blender": [
+      0.17000000178813934,
+      0.03250003233551979,
+      0.46000000834465027
+    ],
+    "mesh_uv_count": 6,
+    "finite_vertices": true,
+    "materials_present": true,
+    "animation_names": [],
+    "rig_bones": 0,
+    "anchors": [],
+    "fbx_root_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "fbx_root_rotation_degrees": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "unity_placement_root_identity_verified": true
+  },
+  {
+    "file": "WaterDispenser.fbx",
+    "reader": "Blender 4.5.17 FBX import (not Unity)",
+    "meshes": 7,
+    "triangles": 16440,
+    "bounds_min_blender": [
+      -0.1899999976158142,
+      -0.3199999928474426,
+      -2.793374065390708e-08
+    ],
+    "bounds_max_blender": [
+      0.1899999976158142,
+      0.1950000673532486,
+      1.438999891281128
+    ],
+    "mesh_uv_count": 7,
+    "finite_vertices": true,
+    "materials_present": true,
+    "animation_names": [],
+    "rig_bones": 0,
+    "anchors": [],
+    "fbx_root_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "fbx_root_rotation_degrees": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "unity_placement_root_identity_verified": true
+  },
+  {
+    "file": "Workbench.fbx",
+    "reader": "Blender 4.5.17 FBX import (not Unity)",
+    "meshes": 87,
+    "triangles": 23592,
+    "bounds_min_blender": [
+      -0.8999999761581421,
+      -0.3899999260902405,
+      -3.0897041369826184e-08
+    ],
+    "bounds_max_blender": [
+      0.8999999761581421,
+      0.39000004529953003,
+      1.2825000286102295
+    ],
+    "mesh_uv_count": 87,
+    "finite_vertices": true,
+    "materials_present": true,
+    "animation_names": [],
+    "rig_bones": 0,
+    "anchors": [],
+    "fbx_root_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "fbx_root_rotation_degrees": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "unity_placement_root_identity_verified": true
+  }
+]

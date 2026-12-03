@@ -1,0 +1,18 @@
+{
+  "name": "SampleCabinet",
+  "objects": 228,
+  "vertices": 70344,
+  "triangles": 124312,
+  "source_axes": "Z up; front -Y",
+  "fbx_axes": "-Z forward / Y up",
+  "final_import_bounds_min_blender": [
+    -0.6000000238418579,
+    -0.29499998688697815,
+    -9.653650323571128e-09
+  ],
+  "final_import_bounds_max_blender": [
+    0.6000000238418579,
+    0.24000036716461182,
+    2.1600000858306885
+  ]
+}

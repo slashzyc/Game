@@ -1,0 +1,4 @@
+2026-12-01T20:47:50.153444+00:00
+CONTACT FIX ASSET READY: LinZhiyuan Reach spine 15 degrees; all six other source/FBX actions unchanged; other 26 FBX unchanged.
+27 FBX readback passed: 23 static identity roots, 4 rigs with 64 bones / 7 actions; external textures/materials preserved.
+Builder sensor/socket/power desk/board/camera configuration persisted; actual Unity regression owned by root.

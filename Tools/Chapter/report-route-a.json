@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "status": "prepared_not_executed",
+  "route": "A",
+  "input_only": true,
+  "not_allowed": [
+    "button.onClick.Invoke",
+    "EventSystem.ExecuteEvents",
+    "Model mutators",
+    "Phase assignments",
+    "transform teleportation",
+    "ScrollRect normalizedPosition writes"
+  ],
+  "setup": [
+    {
+      "actor": "owner",
+      "operation": "exit-play-mode-and-capture-original-save",
+      "tool": "Protect-PlaytestSave.ps1",
+      "args": {
+        "Action": "Capture",
+        "RunId": "report-routes-session"
+      }
+    },
+    {
+      "driver": "ChapterInputDriver",
+      "operation": "snapshot",
+      "args": {},
+      "note": "Load the current shared input driver before loading ReportUiDriver."
+    },
+    {
+      "driver": "ChapterInputDriver",
+      "operation": "click-label",
+      "args": {
+        "label": "开始新的记录"
+      }
+    },
+    {
+      "driver": "ChapterInputDriver",
+      "operation": "click-label",
+      "args": {
+        "label": "结束开场，开始调查"
+      }
+    }
+  ],
+  "normal_world_interactions": [
+    {
+      "hotspot": "raw_logs",
+      "action": "read",
+      "grants": "observed_fit"
+    },
+    {
+      "hotspot": "independent_replication",
+      "action": "read"
+    },
+    {
+      "hotspot": "boundary_plot",
+      "action": "read"
+    }
+  ],
+  "movement_rule": "Use audited walkable waypoints with ChapterInputDriver.navigate-point (actual WASD), then mouse-delta to face the observed hotspot and key E. Never teleport. Snapshot nearby.available before interaction.",
+  "report_steps": [
+    {
+      "hotspot": "draft_projection",
+      "button": "整理报告并送入会议投影"
+    },
+    {
+      "driver": "ReportUiDriver",
+      "operation": "scenario",
+      "args": {
+        "route": "A",
+        "overclaim": true,
+        "submit": true
+      }
+    },
+    {
+      "driver": "ReportUiDriver",
+      "operation": "click-label",
+      "args": {
+        "label": "关闭工作台"
+      }
+    },
+    {
+      "hotspot": "review_terminal",
+      "button": "查看评审对当前报告的质询",
+      "observe": "Actual submitted claim and responsibility"
+    },
+    {
+      "button": "返回调查"
+    },
+    {
+      "hotspot": "signing_table",
+      "button": "核对报告，决定是否署名"
+    },
+    {
+      "driver": "ReportUiDriver",
+      "operation": "finish",
+      "args": {
+        "route": "A"
+      }
+    }
+  ],
+  "finish_assertion": "DelegatedSignature",
+  "cleanup": "Exit Play Mode; Restore original protected save after retaining test result JSON/screenshots. A and C are fast logical routes, not a measured first-play duration."
+}

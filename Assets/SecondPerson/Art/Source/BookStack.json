@@ -1,0 +1,39 @@
+{
+  "name": "BookStack",
+  "source_axes": "Z up / front -Y",
+  "bounds_min": [
+    -0.15699999034404755,
+    -0.12399999797344208,
+    0.012000000104308128
+  ],
+  "bounds_max": [
+    0.1550000011920929,
+    0.12399999797344208,
+    0.15900000929832458
+  ],
+  "dimensions": [
+    0.31199999153614044,
+    0.24799999594688416,
+    0.14700000919401646
+  ],
+  "renderer_count": 5,
+  "triangles": 3280,
+  "materials": [
+    "CH_Oak.005",
+    "SP_CeramicPaint.005",
+    "SP_Ink.003",
+    "SP_Paper.005",
+    "SP_Powdercoat.009"
+  ],
+  "license": "Original geometry and original CH texture maps, project-owned.",
+  "final_import_bounds_min_blender": [
+    -0.15699999034404755,
+    -0.12399999052286148,
+    -8.582602184503685e-09
+  ],
+  "final_import_bounds_max_blender": [
+    0.1550000011920929,
+    0.12400000542402267,
+    0.1470000147819519
+  ]
+}

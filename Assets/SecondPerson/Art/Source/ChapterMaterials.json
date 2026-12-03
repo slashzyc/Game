@@ -1,0 +1,124 @@
+{
+  "materials": [
+    {
+      "name": "CH_Wall",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.85,
+      "baseColorTexture": "CH_Wall_BaseColor.png",
+      "normalTexture": "CH_Wall_Normal.png",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "CH_WarmWall",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.86,
+      "baseColorTexture": "CH_WarmWall_BaseColor.png",
+      "normalTexture": "CH_WarmWall_Normal.png",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "CH_Terrazzo",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.62,
+      "baseColorTexture": "CH_Terrazzo_BaseColor.png",
+      "normalTexture": "CH_Terrazzo_Normal.png",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "CH_Oak",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.52,
+      "baseColorTexture": "CH_Oak_BaseColor.png",
+      "normalTexture": "CH_Oak_Normal.png",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "CH_Carpet",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.95,
+      "baseColorTexture": "CH_Carpet_BaseColor.png",
+      "normalTexture": "CH_Carpet_Normal.png",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "CH_Cork",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.95,
+      "baseColorTexture": "CH_Cork_BaseColor.png",
+      "normalTexture": "CH_Cork_Normal.png",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "CH_Fabric",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.93,
+      "baseColorTexture": "CH_Fabric_BaseColor.png",
+      "normalTexture": "CH_Fabric_Normal.png",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "CH_Cardboard",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.94,
+      "baseColorTexture": "CH_Cardboard_BaseColor.png",
+      "normalTexture": "CH_Cardboard_Normal.png",
+      "alphaClip": false,
+      "emission": 0
+    }
+  ]
+}

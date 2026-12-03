@@ -1,0 +1,41 @@
+{
+  "name": "WaterDispenser",
+  "source_axes": "Z up / front -Y",
+  "bounds_min": [
+    -0.1899999976158142,
+    -0.3200000822544098,
+    0.0
+  ],
+  "bounds_max": [
+    0.1899999976158142,
+    0.19499999284744263,
+    1.438999891281128
+  ],
+  "dimensions": [
+    0.3799999952316284,
+    0.5150000751018524,
+    1.438999891281128
+  ],
+  "renderer_count": 7,
+  "triangles": 16440,
+  "materials": [
+    "SP_Aluminium.005",
+    "SP_CeramicPaint.003",
+    "SP_Cyan.001",
+    "SP_Glass",
+    "SP_Powdercoat.005",
+    "SP_Red",
+    "SP_Rubber.005"
+  ],
+  "license": "Original geometry and original CH texture maps, project-owned.",
+  "final_import_bounds_min_blender": [
+    -0.1899999976158142,
+    -0.3199999928474426,
+    -2.793374065390708e-08
+  ],
+  "final_import_bounds_max_blender": [
+    0.1899999976158142,
+    0.1950000673532486,
+    1.438999891281128
+  ]
+}

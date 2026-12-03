@@ -1,0 +1,41 @@
+{
+  "name": "ControlConsole",
+  "source_axes": "Z up / front -Y",
+  "bounds_min": [
+    -1.0,
+    -0.4000000059604645,
+    0.0
+  ],
+  "bounds_max": [
+    1.0,
+    0.41141393780708313,
+    1.4275000095367432
+  ],
+  "dimensions": [
+    2.0,
+    0.8114139437675476,
+    1.4275000095367432
+  ],
+  "renderer_count": 8,
+  "triangles": 41416,
+  "materials": [
+    "SP_Aluminium.004",
+    "SP_Amber",
+    "SP_CeramicPaint.002",
+    "SP_Cyan",
+    "SP_Powdercoat.004",
+    "SP_Rubber.004",
+    "SP_Screen"
+  ],
+  "license": "Original geometry and original CH texture maps, project-owned.",
+  "final_import_bounds_min_blender": [
+    -1.0,
+    -0.3999999463558197,
+    -8.927614203457779e-09
+  ],
+  "final_import_bounds_max_blender": [
+    1.0,
+    0.4114139676094055,
+    1.4275000095367432
+  ]
+}

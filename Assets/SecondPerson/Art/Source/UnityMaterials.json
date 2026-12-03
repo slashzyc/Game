@@ -1,0 +1,990 @@
+{
+  "materials": [
+    {
+      "name": "LinZhiyuan_Body.body",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6200000047683716,
+      "baseColorTexture": "middleage_lightskinned_male_diffuse2.png",
+      "normalTexture": "",
+      "alphaClip": false
+    },
+    {
+      "name": "LinZhiyuan_Body.eyebrow001",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "baseColorTexture": "eyebrow001.png",
+      "normalTexture": "",
+      "alphaClip": true
+    },
+    {
+      "name": "LinZhiyuan_Body.eyelashes01",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "baseColorTexture": "eyelashes01.png",
+      "normalTexture": "",
+      "alphaClip": true
+    },
+    {
+      "name": "LinZhiyuan_Body.high-poly",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.699999988079071,
+      "baseColorTexture": "brown_eye.png",
+      "normalTexture": "",
+      "alphaClip": false
+    },
+    {
+      "name": "LinZhiyuan_Body.male_casualsuit05",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8039000034332275,
+      "baseColorTexture": "male_casualsuit05_diffuse.png",
+      "normalTexture": "male_casualsuit05_normal.png",
+      "alphaClip": false
+    },
+    {
+      "name": "LinZhiyuan_Body.shoes04",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6000000238418579,
+      "baseColorTexture": "shoes04_diffuse.png",
+      "normalTexture": "shoes04_normal.png",
+      "alphaClip": false
+    },
+    {
+      "name": "LinZhiyuan_Body.short01",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7200000286102295,
+      "baseColorTexture": "short01_diffuse.png",
+      "normalTexture": "",
+      "alphaClip": true
+    },
+    {
+      "name": "LinZhiyuan_Body.teeth_base",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.20000000298023224,
+      "baseColorTexture": "teeth.png",
+      "normalTexture": "",
+      "alphaClip": false
+    },
+    {
+      "name": "LinZhiyuan_Body.tongue01",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8039000034332275,
+      "baseColorTexture": "tongue01_diffuse.png",
+      "normalTexture": "",
+      "alphaClip": false
+    },
+    {
+      "name": "Material",
+      "baseColor": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "baseColorTexture": "",
+      "normalTexture": "",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "SP_Aluminium",
+      "baseColor": [
+        0.44999998807907104,
+        0.5,
+        0.5099999904632568,
+        1.0
+      ],
+      "metallic": 0.8199999928474426,
+      "roughness": 0.2800000011920929,
+      "baseColorTexture": "",
+      "normalTexture": "",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "SP_Amber",
+      "baseColor": [
+        0.6499999761581421,
+        0.3400000035762787,
+        0.07999999821186066,
+        1.0
+      ],
+      "metallic": 0.20000000298023224,
+      "roughness": 0.4000000059604645,
+      "baseColorTexture": "",
+      "normalTexture": "",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "SP_BrushedSteel",
+      "baseColor": [
+        0.25999999046325684,
+        0.30000001192092896,
+        0.3100000023841858,
+        1.0
+      ],
+      "metallic": 0.8600000143051147,
+      "roughness": 0.3199999928474426,
+      "baseColorTexture": "",
+      "normalTexture": "",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "SP_CeramicPaint",
+      "baseColor": [
+        0.5600000023841858,
+        0.6000000238418579,
+        0.6100000143051147,
+        1.0
+      ],
+      "metallic": 0.05000000074505806,
+      "roughness": 0.3799999952316284,
+      "baseColorTexture": "",
+      "normalTexture": "",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "SP_Copper",
+      "baseColor": [
+        0.47999998927116394,
+        0.23000000417232513,
+        0.10999999940395355,
+        1.0
+      ],
+      "metallic": 0.800000011920929,
+      "roughness": 0.30000001192092896,
+      "baseColorTexture": "",
+      "normalTexture": "",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "SP_Cyan",
+      "baseColor": [
+        0.1599999964237213,
+        0.550000011920929,
+        0.6200000047683716,
+        1.0
+      ],
+      "metallic": 0.05000000074505806,
+      "roughness": 0.30000001192092896,
+      "baseColorTexture": "",
+      "normalTexture": "",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "SP_Glass",
+      "baseColor": [
+        0.2199999988079071,
+        0.3799999952316284,
+        0.4000000059604645,
+        0.1599999964237213
+      ],
+      "metallic": 0.019999999552965164,
+      "roughness": 0.10000000149011612,
+      "baseColorTexture": "",
+      "normalTexture": "",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "SP_Ink",
+      "baseColor": [
+        0.03500000014901161,
+        0.054999999701976776,
+        0.05700000002980232,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426,
+      "baseColorTexture": "",
+      "normalTexture": "",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "SP_Paper",
+      "baseColor": [
+        0.8299999833106995,
+        0.7900000214576721,
+        0.6499999761581421,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9200000166893005,
+      "baseColorTexture": "",
+      "normalTexture": "",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "SP_Powdercoat",
+      "baseColor": [
+        0.11999999731779099,
+        0.18000000715255737,
+        0.20000000298023224,
+        1.0
+      ],
+      "metallic": 0.10000000149011612,
+      "roughness": 0.49000000953674316,
+      "baseColorTexture": "",
+      "normalTexture": "",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "SP_Red",
+      "baseColor": [
+        0.3499999940395355,
+        0.06499999761581421,
+        0.04500000178813934,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5199999809265137,
+      "baseColorTexture": "",
+      "normalTexture": "",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "SP_Rubber",
+      "baseColor": [
+        0.024000000208616257,
+        0.03099999949336052,
+        0.03400000184774399,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8600000143051147,
+      "baseColorTexture": "",
+      "normalTexture": "",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "SP_Screen",
+      "baseColor": [
+        0.014000000432133675,
+        0.0430000014603138,
+        0.05400000140070915,
+        1.0
+      ],
+      "metallic": 0.10000000149011612,
+      "roughness": 0.25999999046325684,
+      "baseColorTexture": "",
+      "normalTexture": "",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "SP_WarmLight",
+      "baseColor": [
+        0.949999988079071,
+        0.7200000286102295,
+        0.41999998688697815,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.30000001192092896,
+      "baseColorTexture": "",
+      "normalTexture": "",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "SP_Wood",
+      "baseColor": [
+        0.3100000023841858,
+        0.18000000715255737,
+        0.10000000149011612,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.47999998927116394,
+      "baseColorTexture": "SP_Wood_BaseColor.png",
+      "normalTexture": "",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "Assistant_Body.body",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6200000047683716,
+      "baseColorTexture": "young_lightskinned_female_diffuse3.png",
+      "normalTexture": "",
+      "alphaClip": false
+    },
+    {
+      "name": "Assistant_Body.eyebrow001",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "baseColorTexture": "eyebrow001.png",
+      "normalTexture": "",
+      "alphaClip": true
+    },
+    {
+      "name": "Assistant_Body.eyelashes01",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "baseColorTexture": "eyelashes01.png",
+      "normalTexture": "",
+      "alphaClip": true
+    },
+    {
+      "name": "Assistant_Body.high-poly",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.699999988079071,
+      "baseColorTexture": "brown_eye.png",
+      "normalTexture": "",
+      "alphaClip": false
+    },
+    {
+      "name": "Assistant_Body.male_casualsuit01",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929,
+      "baseColorTexture": "male_casualsuit01_diffuse.png",
+      "normalTexture": "male_casualsuit01_normal.png",
+      "alphaClip": false
+    },
+    {
+      "name": "Assistant_Body.ponytail01",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7200000286102295,
+      "baseColorTexture": "ponytail01_diffuse.png",
+      "normalTexture": "",
+      "alphaClip": true
+    },
+    {
+      "name": "Assistant_Body.shoes04",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6000000238418579,
+      "baseColorTexture": "shoes04_diffuse.png",
+      "normalTexture": "shoes04_normal.png",
+      "alphaClip": false
+    },
+    {
+      "name": "Assistant_Body.teeth_base",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.20000000298023224,
+      "baseColorTexture": "teeth.png",
+      "normalTexture": "",
+      "alphaClip": false
+    },
+    {
+      "name": "Assistant_Body.tongue01",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8039000034332275,
+      "baseColorTexture": "tongue01_diffuse.png",
+      "normalTexture": "",
+      "alphaClip": false
+    },
+    {
+      "name": "SP_Aluminium.001",
+      "baseColor": [
+        0.44999998807907104,
+        0.5,
+        0.5099999904632568,
+        1.0
+      ],
+      "metallic": 0.8199999928474426,
+      "roughness": 0.2800000011920929,
+      "baseColorTexture": "",
+      "normalTexture": "",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "SP_BrushedSteel.001",
+      "baseColor": [
+        0.25999999046325684,
+        0.30000001192092896,
+        0.3100000023841858,
+        1.0
+      ],
+      "metallic": 0.8600000143051147,
+      "roughness": 0.3199999928474426,
+      "baseColorTexture": "",
+      "normalTexture": "",
+      "alphaClip": false
+    },
+    {
+      "name": "SP_Ink.001",
+      "baseColor": [
+        0.03500000014901161,
+        0.054999999701976776,
+        0.05700000002980232,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426,
+      "baseColorTexture": "",
+      "normalTexture": "",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "SP_Paper.001",
+      "baseColor": [
+        0.8299999833106995,
+        0.7900000214576721,
+        0.6499999761581421,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9200000166893005,
+      "baseColorTexture": "",
+      "normalTexture": "",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "SP_Powdercoat.001",
+      "baseColor": [
+        0.11999999731779099,
+        0.18000000715255737,
+        0.20000000298023224,
+        1.0
+      ],
+      "metallic": 0.10000000149011612,
+      "roughness": 0.49000000953674316,
+      "baseColorTexture": "",
+      "normalTexture": "",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "Director_Body.body",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6700000166893005,
+      "baseColorTexture": "old_lightskinned_male_diffuse2.png",
+      "normalTexture": "",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "Director_Body.eyebrow001",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "baseColorTexture": "eyebrow001.png",
+      "normalTexture": "",
+      "alphaClip": true,
+      "emission": 0
+    },
+    {
+      "name": "Director_Body.eyelashes01",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "baseColorTexture": "eyelashes01.png",
+      "normalTexture": "",
+      "alphaClip": true,
+      "emission": 0
+    },
+    {
+      "name": "Director_Body.high-poly",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.699999988079071,
+      "baseColorTexture": "brown_eye.png",
+      "normalTexture": "",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "Director_Body.male_elegantsuit01",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8999999761581421,
+      "baseColorTexture": "male_elegantsuit01_diffuse.png",
+      "normalTexture": "",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "Director_Body.shoes04",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6000000238418579,
+      "baseColorTexture": "shoes04_diffuse.png",
+      "normalTexture": "shoes04_normal.png",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "Director_Body.short04",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929,
+      "baseColorTexture": "Director_GrayHair_BaseColor.png",
+      "normalTexture": "",
+      "alphaClip": true,
+      "emission": 0
+    },
+    {
+      "name": "Director_Body.teeth_base",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.20000000298023224,
+      "baseColorTexture": "teeth.png",
+      "normalTexture": "",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "Director_Body.tongue01",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8039000034332275,
+      "baseColorTexture": "tongue01_diffuse.png",
+      "normalTexture": "",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "Reviewer_Body.bob01",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929,
+      "baseColorTexture": "bob01_diffuse.png",
+      "normalTexture": "",
+      "alphaClip": true,
+      "emission": 0
+    },
+    {
+      "name": "Reviewer_Body.body",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6700000166893005,
+      "baseColorTexture": "middleage_lightskinned_female_diffuse2.png",
+      "normalTexture": "",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "Reviewer_Body.eyebrow001",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "baseColorTexture": "eyebrow001.png",
+      "normalTexture": "",
+      "alphaClip": true,
+      "emission": 0
+    },
+    {
+      "name": "Reviewer_Body.eyelashes01",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "baseColorTexture": "eyelashes01.png",
+      "normalTexture": "",
+      "alphaClip": true,
+      "emission": 0
+    },
+    {
+      "name": "Reviewer_Body.female_elegantsuit01",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7900000214576721,
+      "baseColorTexture": "Reviewer_BrownFormal_BaseColor.png",
+      "normalTexture": "female_elegantsuit01_normal.png",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "Reviewer_Body.high-poly",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.699999988079071,
+      "baseColorTexture": "brown_eye.png",
+      "normalTexture": "",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "Reviewer_Body.shoes04",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6000000238418579,
+      "baseColorTexture": "shoes04_diffuse.png",
+      "normalTexture": "shoes04_normal.png",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "Reviewer_Body.teeth_base",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.20000000298023224,
+      "baseColorTexture": "teeth.png",
+      "normalTexture": "",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "Reviewer_Body.tongue01",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8039000034332275,
+      "baseColorTexture": "tongue01_diffuse.png",
+      "normalTexture": "",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "CH_Wall",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.85,
+      "baseColorTexture": "CH_Wall_BaseColor.png",
+      "normalTexture": "CH_Wall_Normal.png",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "CH_WarmWall",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.86,
+      "baseColorTexture": "CH_WarmWall_BaseColor.png",
+      "normalTexture": "CH_WarmWall_Normal.png",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "CH_Terrazzo",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.62,
+      "baseColorTexture": "CH_Terrazzo_BaseColor.png",
+      "normalTexture": "CH_Terrazzo_Normal.png",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "CH_Oak",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.52,
+      "baseColorTexture": "CH_Oak_BaseColor.png",
+      "normalTexture": "CH_Oak_Normal.png",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "CH_Carpet",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.95,
+      "baseColorTexture": "CH_Carpet_BaseColor.png",
+      "normalTexture": "CH_Carpet_Normal.png",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "CH_Cork",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.95,
+      "baseColorTexture": "CH_Cork_BaseColor.png",
+      "normalTexture": "CH_Cork_Normal.png",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "CH_Fabric",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.93,
+      "baseColorTexture": "CH_Fabric_BaseColor.png",
+      "normalTexture": "CH_Fabric_Normal.png",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "CH_Cardboard",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.94,
+      "baseColorTexture": "CH_Cardboard_BaseColor.png",
+      "normalTexture": "CH_Cardboard_Normal.png",
+      "alphaClip": false,
+      "emission": 0
+    },
+    {
+      "name": "Reviewer_Body.bob02",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929,
+      "baseColorTexture": "bob02_diffuse.png",
+      "normalTexture": "",
+      "alphaClip": true,
+      "emission": 0
+    },
+    {
+      "name": "Reviewer_Body.short03",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929,
+      "baseColorTexture": "short03_diffuse.png",
+      "normalTexture": "",
+      "alphaClip": true,
+      "emission": 0
+    }
+  ]
+}

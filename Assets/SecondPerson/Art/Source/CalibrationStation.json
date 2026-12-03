@@ -1,0 +1,18 @@
+{
+  "name": "CalibrationStation",
+  "objects": 40,
+  "vertices": 10614,
+  "triangles": 15544,
+  "source_axes": "Z up; front -Y",
+  "fbx_axes": "-Z forward / Y up",
+  "final_import_bounds_min_blender": [
+    -0.6499999761581421,
+    -0.34999993443489075,
+    0.005499976687133312
+  ],
+  "final_import_bounds_max_blender": [
+    0.6499999761581421,
+    0.3500000536441803,
+    1.222499966621399
+  ]
+}

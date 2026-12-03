@@ -1,0 +1,38 @@
+{
+  "name": "WaitingBench",
+  "source_axes": "Z up / front -Y",
+  "bounds_min": [
+    -0.8080000877380371,
+    -0.27000001072883606,
+    0.0
+  ],
+  "bounds_max": [
+    0.8080002069473267,
+    0.31051555275917053,
+    0.9716463088989258
+  ],
+  "dimensions": [
+    1.6160002946853638,
+    0.5805155634880066,
+    0.9716463088989258
+  ],
+  "renderer_count": 4,
+  "triangles": 8868,
+  "materials": [
+    "CH_Fabric.002",
+    "SP_Aluminium.011",
+    "SP_Powdercoat.011",
+    "SP_Rubber.010"
+  ],
+  "license": "Original geometry and original CH texture maps, project-owned.",
+  "final_import_bounds_min_blender": [
+    -0.8080000281333923,
+    -0.26999998092651367,
+    -1.7486954106971098e-08
+  ],
+  "final_import_bounds_max_blender": [
+    0.8080001473426819,
+    0.3105156123638153,
+    0.971646249294281
+  ]
+}

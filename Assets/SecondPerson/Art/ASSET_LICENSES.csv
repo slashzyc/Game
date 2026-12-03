@@ -1,0 +1,46 @@
+asset,source,source_url,license,notes
+LabApparatus,Original geometry and materials authored by project build_lab_assets.py,,Project original,Blender meshes; no external model source
+SensorS17,Original geometry and materials authored by project build_lab_assets.py,,Project original,Blender meshes; no external model source
+CalibrationStation,Original geometry and materials authored by project build_lab_assets.py,,Project original,Blender meshes; no external model source
+Workbench,Original geometry and materials authored by project build_lab_assets.py,,Project original,Blender meshes; no external model source
+TaskLamp,Original geometry and materials authored by project build_lab_assets.py,,Project original,Blender meshes; no external model source
+PowerCabinet,Original geometry and materials authored by project build_lab_assets.py,,Project original,Blender meshes; no external model source
+SampleCabinet,Original geometry and materials authored by project build_lab_assets.py,,Project original,Blender meshes; no external model source
+ReturnContainer,Original geometry and materials authored by project build_lab_assets.py,,Project original,Blender meshes; no external model source
+LinZhiyuan/middleage_asian_male,"MakeHuman system assets; Data Collection AB, Joel Palmius, Jonas Hauquier",https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html,CC0-1.0,Official system archive; author attribution preserved voluntarily
+LinZhiyuan/short01,"MakeHuman system assets; Data Collection AB, Joel Palmius, Jonas Hauquier",https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html,CC0-1.0,Official system archive; author attribution preserved voluntarily
+LinZhiyuan/male_casualsuit05,"MakeHuman system assets; Data Collection AB, Joel Palmius, Jonas Hauquier",https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html,CC0-1.0,Official system archive; author attribution preserved voluntarily
+LinZhiyuan/shoes04,"MakeHuman system assets; Data Collection AB, Joel Palmius, Jonas Hauquier",https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html,CC0-1.0,Official system archive; author attribution preserved voluntarily
+LinZhiyuan/high-poly,"MakeHuman system assets; Data Collection AB, Joel Palmius, Jonas Hauquier",https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html,CC0-1.0,Official system archive; author attribution preserved voluntarily
+LinZhiyuan/eyebrow001,"MakeHuman system assets; Data Collection AB, Joel Palmius, Jonas Hauquier",https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html,CC0-1.0,Official system archive; author attribution preserved voluntarily
+LinZhiyuan/eyelashes01,"MakeHuman system assets; Data Collection AB, Joel Palmius, Jonas Hauquier",https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html,CC0-1.0,Official system archive; author attribution preserved voluntarily
+LinZhiyuan/teeth_base,"MakeHuman system assets; Data Collection AB, Joel Palmius, Jonas Hauquier",https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html,CC0-1.0,Official system archive; author attribution preserved voluntarily
+LinZhiyuan/tongue01,"MakeHuman system assets; Data Collection AB, Joel Palmius, Jonas Hauquier",https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html,CC0-1.0,Official system archive; author attribution preserved voluntarily
+LinZhiyuan/basemesh-rig,MakeHuman MPFB 2.0.18 CC0 core assets; custom character parameters and original animation,https://github.com/makehumancommunity/mpfb2/blob/master/LICENSE.ASSETS.md,CC0-1.0 core assets,Project authored identity meshes and animation; no motion capture source
+Assistant/young_asian_female,"MakeHuman system assets; Data Collection AB, Joel Palmius, Jonas Hauquier",https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html,CC0-1.0,Official system archive; author attribution preserved voluntarily
+Assistant/ponytail01,"MakeHuman system assets; Data Collection AB, Joel Palmius, Jonas Hauquier",https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html,CC0-1.0,Official system archive; author attribution preserved voluntarily
+Assistant/male_casualsuit01,"MakeHuman system assets; Data Collection AB, Joel Palmius, Jonas Hauquier",https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html,CC0-1.0,Official system archive; author attribution preserved voluntarily
+Assistant/shoes04,"MakeHuman system assets; Data Collection AB, Joel Palmius, Jonas Hauquier",https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html,CC0-1.0,Official system archive; author attribution preserved voluntarily
+Assistant/high-poly,"MakeHuman system assets; Data Collection AB, Joel Palmius, Jonas Hauquier",https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html,CC0-1.0,Official system archive; author attribution preserved voluntarily
+Assistant/eyebrow001,"MakeHuman system assets; Data Collection AB, Joel Palmius, Jonas Hauquier",https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html,CC0-1.0,Official system archive; author attribution preserved voluntarily
+Assistant/eyelashes01,"MakeHuman system assets; Data Collection AB, Joel Palmius, Jonas Hauquier",https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html,CC0-1.0,Official system archive; author attribution preserved voluntarily
+Assistant/teeth_base,"MakeHuman system assets; Data Collection AB, Joel Palmius, Jonas Hauquier",https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html,CC0-1.0,Official system archive; author attribution preserved voluntarily
+Assistant/tongue01,"MakeHuman system assets; Data Collection AB, Joel Palmius, Jonas Hauquier",https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html,CC0-1.0,Official system archive; author attribution preserved voluntarily
+Assistant/basemesh-rig,MakeHuman MPFB 2.0.18 CC0 core assets; custom character parameters and original animation,https://github.com/makehumancommunity/mpfb2/blob/master/LICENSE.ASSETS.md,CC0-1.0 core assets,Project authored identity meshes and animation; no motion capture source
+OfficeDesk,Original mesh by build_chapter_assets.py,,Project original,Real bevelled mesh; editable Blender source; original CH PBR maps
+OfficeChair,Original mesh by build_chapter_assets.py,,Project original,Real bevelled mesh; editable Blender source; original CH PBR maps
+ConferenceTable,Original mesh by build_chapter_assets.py,,Project original,Real bevelled mesh; editable Blender source; original CH PBR maps
+ArchiveShelf,Original mesh by build_chapter_assets.py,,Project original,Real bevelled mesh; editable Blender source; original CH PBR maps
+ControlConsole,Original mesh by build_chapter_assets.py,,Project original,Real bevelled mesh; editable Blender source; original CH PBR maps
+WaterDispenser,Original mesh by build_chapter_assets.py,,Project original,Real bevelled mesh; editable Blender source; original CH PBR maps
+CorkBoard,Original mesh by build_chapter_assets.py,,Project original,Real bevelled mesh; editable Blender source; original CH PBR maps
+ProjectionScreen,Original mesh by build_chapter_assets.py,,Project original,Real bevelled mesh; editable Blender source; original CH PBR maps
+UtilityCart,Original mesh by build_chapter_assets.py,,Project original,Real bevelled mesh; editable Blender source; original CH PBR maps
+DoorLeaf,Original mesh by build_chapter_assets.py,,Project original,Real bevelled mesh; editable Blender source; original CH PBR maps
+WallControlPanel,Original mesh by build_chapter_assets.py,,Project original,Real bevelled mesh; editable Blender source; original CH PBR maps
+BookStack,Original mesh by build_chapter_assets.py,,Project original,Real bevelled mesh; editable Blender source; original CH PBR maps
+SampleTray,Original mesh by build_chapter_assets.py,,Project original,Real bevelled mesh; editable Blender source; original CH PBR maps
+WaitingBench,Original mesh by build_chapter_assets.py,,Project original,Real bevelled mesh; editable Blender source; original CH PBR maps
+PendantLight,Original mesh by build_chapter_assets.py,,Project original,Real bevelled mesh; editable Blender source; original CH PBR maps
+Director,Official MakeHuman system assets via MPFB2,https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html,CC0-1.0,"Complete rigged adult human; project-authored clothing recolor, ID badge, hair adjustment and seven animation clips"
+Reviewer,Official MakeHuman system assets via MPFB2,https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html,CC0-1.0,"Complete rigged adult human; project-authored clothing recolor, ID badge, hair adjustment and seven animation clips"

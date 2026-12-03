@@ -1,0 +1,38 @@
+{
+  "name": "SampleTray",
+  "source_axes": "Z up / front -Y",
+  "bounds_min": [
+    -0.2150000035762787,
+    -0.15000000596046448,
+    0.005000000819563866
+  ],
+  "bounds_max": [
+    0.2150000035762787,
+    0.15000000596046448,
+    0.13600000739097595
+  ],
+  "dimensions": [
+    0.4300000071525574,
+    0.30000001192092896,
+    0.1310000065714121
+  ],
+  "renderer_count": 5,
+  "triangles": 6840,
+  "materials": [
+    "SP_Aluminium.010",
+    "SP_CeramicPaint.006",
+    "SP_Copper",
+    "SP_Powdercoat.010"
+  ],
+  "license": "Original geometry and original CH texture maps, project-owned.",
+  "final_import_bounds_min_blender": [
+    -0.2150000035762787,
+    -0.14999999105930328,
+    -1.0041221187861993e-08
+  ],
+  "final_import_bounds_max_blender": [
+    0.2150000035762787,
+    0.15000002086162567,
+    0.13100001215934753
+  ]
+}

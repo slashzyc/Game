@@ -1,0 +1,18 @@
+{
+  "name": "SensorS17",
+  "objects": 12,
+  "vertices": 7568,
+  "triangles": 13004,
+  "source_axes": "Z up; front -Y",
+  "fbx_axes": "-Z forward / Y up",
+  "final_import_bounds_min_blender": [
+    -0.038999997079372406,
+    -0.039299994707107544,
+    -1.2619555400661397e-09
+  ],
+  "final_import_bounds_max_blender": [
+    0.038999997079372406,
+    0.0390000082552433,
+    0.203000009059906
+  ]
+}

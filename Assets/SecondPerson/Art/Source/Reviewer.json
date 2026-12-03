@@ -1,0 +1,30 @@
+{
+  "name": "Reviewer",
+  "height_m": 1.66,
+  "rig": "MakeHuman mixamo_unity",
+  "right_hand_bone": "mixamorig:RightHand",
+  "clips": [
+    "Idle",
+    "Walk",
+    "Inspect",
+    "Reach",
+    "Terminal",
+    "Turn",
+    "Gesture"
+  ],
+  "walk_nominal_speed_mps": 1.4,
+  "walk_cycle_seconds": 0.9333333333333333,
+  "triangles": 37932,
+  "license": "CC0 base mesh, garments, hair, skin, eyes. Original identity accessories and animations generated for project.",
+  "animation_quality": "Procedurally authored two-bone IK clips. Unity contact/retargeting and real locomotion still need verification.",
+  "final_import_bounds_min_blender": [
+    -0.24775218963623047,
+    -0.21129919588565826,
+    0.0031490002293139696
+  ],
+  "final_import_bounds_max_blender": [
+    0.2423030138015747,
+    0.0968695804476738,
+    1.6674952507019043
+  ]
+}

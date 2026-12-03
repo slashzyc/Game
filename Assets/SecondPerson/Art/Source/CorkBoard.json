@@ -1,0 +1,40 @@
+{
+  "name": "CorkBoard",
+  "source_axes": "Z up / front -Y",
+  "bounds_min": [
+    -0.8424999713897705,
+    -0.04900006204843521,
+    -0.002499997615814209
+  ],
+  "bounds_max": [
+    0.8425000309944153,
+    0.02500000037252903,
+    1.2024998664855957
+  ],
+  "dimensions": [
+    1.6850000023841858,
+    0.07400006242096424,
+    1.20499986410141
+  ],
+  "renderer_count": 6,
+  "triangles": 2892,
+  "materials": [
+    "CH_Cork",
+    "CH_Oak.003",
+    "SP_Cyan.002",
+    "SP_Ink.002",
+    "SP_Paper.002",
+    "SP_Red.001"
+  ],
+  "license": "Original geometry and original CH texture maps, project-owned.",
+  "final_import_bounds_min_blender": [
+    -0.8424999713897705,
+    -0.048999935388565063,
+    -0.002499999478459358
+  ],
+  "final_import_bounds_max_blender": [
+    0.8425000309944153,
+    0.025000086054205894,
+    1.2024999856948853
+  ]
+}

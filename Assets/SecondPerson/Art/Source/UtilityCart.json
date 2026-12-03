@@ -1,0 +1,41 @@
+{
+  "name": "UtilityCart",
+  "source_axes": "Z up / front -Y",
+  "bounds_min": [
+    -0.3880000114440918,
+    -0.23249998688697815,
+    0.006999955512583256
+  ],
+  "bounds_max": [
+    0.4952356517314911,
+    0.23249998688697815,
+    1.0303552150726318
+  ],
+  "dimensions": [
+    0.8832356631755829,
+    0.4649999737739563,
+    1.0233552595600486
+  ],
+  "renderer_count": 7,
+  "triangles": 14572,
+  "materials": [
+    "CH_Fabric.001",
+    "SP_Aluminium.007",
+    "SP_CeramicPaint.004",
+    "SP_Cyan.003",
+    "SP_Paper.004",
+    "SP_Powdercoat.007",
+    "SP_Rubber.007"
+  ],
+  "license": "Original geometry and original CH texture maps, project-owned.",
+  "final_import_bounds_min_blender": [
+    -0.3880000114440918,
+    -0.23249998688697815,
+    5.609189912547663e-08
+  ],
+  "final_import_bounds_max_blender": [
+    0.4952356517314911,
+    0.23250004649162292,
+    1.02335524559021
+  ]
+}

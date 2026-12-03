@@ -1,0 +1,39 @@
+{
+  "name": "DoorLeaf",
+  "source_axes": "Z up / front -Y",
+  "bounds_min": [
+    -0.7039999961853027,
+    -0.07200007885694504,
+    0.020000040531158447
+  ],
+  "bounds_max": [
+    0.6899999976158142,
+    0.07200000435113907,
+    2.2899999618530273
+  ],
+  "dimensions": [
+    1.393999993801117,
+    0.1440000832080841,
+    2.269999921321869
+  ],
+  "renderer_count": 5,
+  "triangles": 7228,
+  "materials": [
+    "CH_Oak.004",
+    "SP_Aluminium.008",
+    "SP_BrushedSteel.003",
+    "SP_Glass.001",
+    "SP_Rubber.008"
+  ],
+  "license": "Original geometry and original CH texture maps, project-owned.",
+  "final_import_bounds_min_blender": [
+    -0.7039999961853027,
+    -0.0719999223947525,
+    0.020000038668513298
+  ],
+  "final_import_bounds_max_blender": [
+    0.6899999976158142,
+    0.07200007885694504,
+    2.2899999618530273
+  ]
+}

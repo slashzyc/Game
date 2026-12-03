@@ -1,0 +1,30 @@
+{
+  "name": "LinZhiyuan",
+  "height_m": 1.75,
+  "rig": "MakeHuman mixamo_unity",
+  "right_hand_bone": "mixamorig:RightHand",
+  "clips": [
+    "Idle",
+    "Walk",
+    "Inspect",
+    "Reach",
+    "Terminal",
+    "Turn",
+    "Gesture"
+  ],
+  "walk_nominal_speed_mps": 1.4,
+  "walk_cycle_seconds": 0.9333333333333333,
+  "triangles": 44122,
+  "license": "CC0 base mesh, garments, hair, skin, eyes. Original identity accessories and animations generated for project.",
+  "animation_quality": "Procedurally authored two-bone IK clips. Unity contact/retargeting and real locomotion still need verification.",
+  "final_import_bounds_min_blender": [
+    -0.29410621523857117,
+    -0.20175738632678986,
+    -0.003095413325354457
+  ],
+  "final_import_bounds_max_blender": [
+    0.29410624504089355,
+    0.14602382481098175,
+    1.7677961587905884
+  ]
+}

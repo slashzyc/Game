@@ -1,0 +1,20 @@
+{
+  "kind": "Blender offline spatial audit; NOT Unity evidence",
+  "layout_source": "Assets/SecondPerson/Editor/LaboratoryBuilder.cs",
+  "camera_eye_height_m": 1.6,
+  "views": [
+    "Room",
+    "Equipment",
+    "Character",
+    "Doorway"
+  ],
+  "rendered_views_this_run": [
+    "Room"
+  ],
+  "previous_views_may_predate_movable_part_fix": true,
+  "limitations": [
+    "No Unity collision or camera operation tested",
+    "Offline Cycles lighting differs from URP",
+    "No runtime state or UI present"
+  ]
+}

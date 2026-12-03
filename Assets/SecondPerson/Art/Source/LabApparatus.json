@@ -1,0 +1,18 @@
+{
+  "name": "LabApparatus",
+  "objects": 143,
+  "vertices": 45584,
+  "triangles": 81620,
+  "source_axes": "Z up; front -Y",
+  "fbx_axes": "-Z forward / Y up",
+  "final_import_bounds_min_blender": [
+    -1.2000000476837158,
+    -0.6682999134063721,
+    0.0054999543353915215
+  ],
+  "final_import_bounds_max_blender": [
+    1.2000000476837158,
+    0.6500000357627869,
+    1.8819999694824219
+  ]
+}

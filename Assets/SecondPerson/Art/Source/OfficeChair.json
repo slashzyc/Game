@@ -1,0 +1,39 @@
+{
+  "name": "OfficeChair",
+  "source_axes": "Z up / front -Y",
+  "bounds_min": [
+    -0.3174999952316284,
+    -0.33267465233802795,
+    0.0
+  ],
+  "bounds_max": [
+    0.3450000286102295,
+    0.33267465233802795,
+    1.0407521724700928
+  ],
+  "dimensions": [
+    0.6625000238418579,
+    0.6653493046760559,
+    1.0407521724700928
+  ],
+  "renderer_count": 5,
+  "triangles": 11220,
+  "materials": [
+    "CH_Fabric",
+    "SP_Aluminium.001",
+    "SP_BrushedSteel.001",
+    "SP_Powdercoat.001",
+    "SP_Rubber.001"
+  ],
+  "license": "Original geometry and original CH texture maps, project-owned.",
+  "final_import_bounds_min_blender": [
+    -0.3174999952316284,
+    -0.33267465233802795,
+    -2.1879117184653296e-08
+  ],
+  "final_import_bounds_max_blender": [
+    0.3450000286102295,
+    0.33267465233802795,
+    1.0407520532608032
+  ]
+}

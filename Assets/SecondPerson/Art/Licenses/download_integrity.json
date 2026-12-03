@@ -1,0 +1,14 @@
+{
+  "mpfb2.zip": {
+    "bytes": 45845269,
+    "sha256": "216ab62936102f8f046cfbb408ca751ad942064ec274f0802b4133dd64c171dc"
+  },
+  "makehuman-system-assets.zip": {
+    "bytes": 280737770,
+    "sha256": "b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107"
+  },
+  "blender/blender-4.5.17-windows-x64.zip": {
+    "bytes": 398351060,
+    "sha256": "282b9bfc14065d6341c0d70d83992f80bde09d99e0099bff260c94bbec93803d"
+  }
+}

@@ -1,0 +1,137 @@
+[
+  {
+    "name": "ArchiveShelf.fbx",
+    "bytes": 744092,
+    "sha256": "1120100ed70dcee12bf1f623b2f4c90d627f2cc419c36567d865e4a22c507a02"
+  },
+  {
+    "name": "Assistant.fbx",
+    "bytes": 6472252,
+    "sha256": "0991d91ad5185f71ce2831c2ccf5f10391fee2e3002cd3e23a1052e745fb390b"
+  },
+  {
+    "name": "BookStack.fbx",
+    "bytes": 101660,
+    "sha256": "a4323ba8fcaa0b338d51695149437f4a6702514619391be54c9a372aa20460c2"
+  },
+  {
+    "name": "CalibrationStation.fbx",
+    "bytes": 447644,
+    "sha256": "fe12dce11b5f1a82ca00beaabe9d6e92c5e7c2deb262e6df9e9e7453e3782b09"
+  },
+  {
+    "name": "ConferenceTable.fbx",
+    "bytes": 128716,
+    "sha256": "15a2b674ae5d9b4d4d3dda77bad546739eaf581d4837ed21e442cc7c159a452e"
+  },
+  {
+    "name": "ControlConsole.fbx",
+    "bytes": 815532,
+    "sha256": "d3647ebd529d289c71f6cfe550458f0af4411f693252a1344646e6f84fd5665e"
+  },
+  {
+    "name": "CorkBoard.fbx",
+    "bytes": 97500,
+    "sha256": "3fcc26a2b1379b02148a2fe219c85f8940599ff5a2294f6a783af731b095432c"
+  },
+  {
+    "name": "Director.fbx",
+    "bytes": 6248892,
+    "sha256": "06b7a66ca2b9692d797dbfc9b68fef68acea82fd6a75067cccf617877b24a68f"
+  },
+  {
+    "name": "DoorLeaf.fbx",
+    "bytes": 178076,
+    "sha256": "e9f2fc9367fee17e73b6141a3dc698810486b177bf73886f097aa8979a83bc76"
+  },
+  {
+    "name": "LabApparatus.fbx",
+    "bytes": 2011820,
+    "sha256": "bdf1b890735b77b0fcf6db206080690429df5e373b0784bd3d8a227e8f9f0d41"
+  },
+  {
+    "name": "LinZhiyuan.fbx",
+    "bytes": 6401500,
+    "sha256": "6b8702e203ca8d6001499d03868af7cf3077ffa10e917f990dd23bf3a0241d70"
+  },
+  {
+    "name": "OfficeChair.fbx",
+    "bytes": 279612,
+    "sha256": "b467223af1a246a7dcc29e7702ec08085f8852abb2b68e93c9e02bf9d4252e9d"
+  },
+  {
+    "name": "OfficeDesk.fbx",
+    "bytes": 432044,
+    "sha256": "3a59c2af5bc22385b91b3cb75d56dd5fcc750631286a7bc812a096a579cffd33"
+  },
+  {
+    "name": "PendantLight.fbx",
+    "bytes": 63884,
+    "sha256": "6775fd3f38bb031772d2e42eead6995414b4bd2ec63f3dbb76d1771c56705982"
+  },
+  {
+    "name": "PowerCabinet.fbx",
+    "bytes": 586124,
+    "sha256": "8f7a2e8143e1f85b9514946af00af25387cf112fad6087a39523dac893265de2"
+  },
+  {
+    "name": "ProjectionScreen.fbx",
+    "bytes": 102188,
+    "sha256": "6a4da6ace1d3fb3e92f07a0712e41140310abb3033b463129922f22420395380"
+  },
+  {
+    "name": "ReturnContainer.fbx",
+    "bytes": 231948,
+    "sha256": "9182d07f80aaf0e3a6406b8737d3c0d29d7ca7867f1293ed0602b665dae713c2"
+  },
+  {
+    "name": "Reviewer.fbx",
+    "bytes": 5950108,
+    "sha256": "f5786f91754a91461363a8b74dbeb62e074f258000a9802fdc42fbf8076898b7"
+  },
+  {
+    "name": "SampleCabinet.fbx",
+    "bytes": 3157244,
+    "sha256": "7020a10feb790aa9c915fbd8fd464831f0f9f027f619ef3be684d593a89a86ea"
+  },
+  {
+    "name": "SampleTray.fbx",
+    "bytes": 158348,
+    "sha256": "480f63cf0586a95f01ed7a3a8bfca16e68ae5f2cf99e5b3c4e3ed84bd638c189"
+  },
+  {
+    "name": "SensorS17.fbx",
+    "bytes": 308972,
+    "sha256": "be245c391099f172cab6b38505080e725dcb68b8631eaa2c3fc0eba8193d9e7e"
+  },
+  {
+    "name": "TaskLamp.fbx",
+    "bytes": 128492,
+    "sha256": "2a0acfd86412563f9f5503e0e2b5e3246d0139c2c357785ec0ab8f0763e818f3"
+  },
+  {
+    "name": "UtilityCart.fbx",
+    "bytes": 321036,
+    "sha256": "7591128b81dd1c11038e3d36afe27ebdff09a41bb352c515b0d10ed16e3789ed"
+  },
+  {
+    "name": "WaitingBench.fbx",
+    "bytes": 204284,
+    "sha256": "b8a702efb387eedb2b1d3b620e1e0be53fe42a267d70026caf1e00777b5d1573"
+  },
+  {
+    "name": "WallControlPanel.fbx",
+    "bytes": 197788,
+    "sha256": "a7036807489a374d02406354b19144d35fb185b680b651d218207f012488e1ad"
+  },
+  {
+    "name": "WaterDispenser.fbx",
+    "bytes": 350668,
+    "sha256": "80f181813f1dc8a2f1114c038cc280db51fc1ead0d517ba8b4bdb06af0b0c0af"
+  },
+  {
+    "name": "Workbench.fbx",
+    "bytes": 721564,
+    "sha256": "baf4f63f76c1f35d1ada2b23d1d0a30fe2c7f9849b5f5f6571a91de33531eac7"
+  }
+]

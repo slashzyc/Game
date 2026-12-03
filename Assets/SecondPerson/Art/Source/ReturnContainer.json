@@ -1,0 +1,18 @@
+{
+  "name": "ReturnContainer",
+  "objects": 10,
+  "vertices": 4688,
+  "triangles": 5352,
+  "source_axes": "Z up; front -Y",
+  "fbx_axes": "-Z forward / Y up",
+  "final_import_bounds_min_blender": [
+    -0.19499999284744263,
+    -0.1673000007867813,
+    -6.507445249326338e-09
+  ],
+  "final_import_bounds_max_blender": [
+    0.19499999284744263,
+    0.17000000178813934,
+    0.42500007152557373
+  ]
+}

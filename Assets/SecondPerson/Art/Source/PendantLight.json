@@ -1,0 +1,37 @@
+{
+  "name": "PendantLight",
+  "source_axes": "Z up / front -Y",
+  "bounds_min": [
+    -0.75,
+    -0.10999999940395355,
+    -0.010999999940395355
+  ],
+  "bounds_max": [
+    0.75,
+    0.10999999940395355,
+    0.3199999928474426
+  ],
+  "dimensions": [
+    1.5,
+    0.2199999988079071,
+    0.330999992787838
+  ],
+  "renderer_count": 3,
+  "triangles": 1904,
+  "materials": [
+    "SP_Aluminium.012",
+    "SP_BrushedSteel.004",
+    "SP_WarmLight"
+  ],
+  "license": "Original geometry and original CH texture maps, project-owned.",
+  "final_import_bounds_min_blender": [
+    -0.75,
+    -0.10999999940395355,
+    -0.011000006459653378
+  ],
+  "final_import_bounds_max_blender": [
+    0.75,
+    0.11000000685453415,
+    0.3199999928474426
+  ]
+}

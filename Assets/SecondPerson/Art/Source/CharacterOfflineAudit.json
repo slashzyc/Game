@@ -1,0 +1,696 @@
+[
+  {
+    "character": "LinZhiyuan",
+    "kind": "Blender-only verification",
+    "image_files": [
+      {
+        "image": "brown_eye.png",
+        "exists": true
+      },
+      {
+        "image": "eyebrow001.png",
+        "exists": true
+      },
+      {
+        "image": "eyelashes01.png",
+        "exists": true
+      },
+      {
+        "image": "male_casualsuit05_diffuse.png",
+        "exists": true
+      },
+      {
+        "image": "male_casualsuit05_normal.png",
+        "exists": true
+      },
+      {
+        "image": "middleage_lightskinned_male_diffuse2.png",
+        "exists": true
+      },
+      {
+        "image": "shoes04_diffuse.png",
+        "exists": true
+      },
+      {
+        "image": "shoes04_normal.png",
+        "exists": true
+      },
+      {
+        "image": "short01_diffuse.png",
+        "exists": true
+      },
+      {
+        "image": "SP_BrushedSteel_Roughness.png",
+        "exists": true
+      },
+      {
+        "image": "SP_Paper_Roughness.png",
+        "exists": true
+      },
+      {
+        "image": "SP_Powdercoat_Roughness.png",
+        "exists": true
+      },
+      {
+        "image": "teeth.png",
+        "exists": true
+      },
+      {
+        "image": "tongue01_diffuse.png",
+        "exists": true
+      }
+    ],
+    "mesh_count": 18,
+    "bone_count": 64,
+    "mesh_uv_present": true,
+    "clips": [
+      {
+        "name": "Gesture",
+        "frame_range": [
+          1.0,
+          61.0
+        ]
+      },
+      {
+        "name": "Idle",
+        "frame_range": [
+          1.0,
+          91.0
+        ]
+      },
+      {
+        "name": "Inspect",
+        "frame_range": [
+          1.0,
+          67.0
+        ]
+      },
+      {
+        "name": "Reach",
+        "frame_range": [
+          1.0,
+          49.0
+        ]
+      },
+      {
+        "name": "Terminal",
+        "frame_range": [
+          1.0,
+          73.0
+        ]
+      },
+      {
+        "name": "Turn",
+        "frame_range": [
+          1.0,
+          37.0
+        ]
+      },
+      {
+        "name": "Walk",
+        "frame_range": [
+          1.0,
+          29.0
+        ]
+      }
+    ],
+    "samples": [
+      {
+        "clip": "Gesture",
+        "frame": 1,
+        "height_max": 1.7677966356277466,
+        "lowest_sole": -0.003095668274909258,
+        "right_hand": [
+          -0.23476985096931458,
+          -0.04714053124189377,
+          0.884663462638855
+        ]
+      },
+      {
+        "clip": "Gesture",
+        "frame": 30,
+        "height_max": 1.7679842710494995,
+        "lowest_sole": -0.003095668274909258,
+        "right_hand": [
+          -0.2999999523162842,
+          -0.3599999248981476,
+          1.2000000476837158
+        ]
+      },
+      {
+        "clip": "Gesture",
+        "frame": 61,
+        "height_max": 1.7677966356277466,
+        "lowest_sole": -0.003095668274909258,
+        "right_hand": [
+          -0.23476985096931458,
+          -0.04714053124189377,
+          0.884663462638855
+        ]
+      },
+      {
+        "clip": "Idle",
+        "frame": 1,
+        "height_max": 1.7677966356277466,
+        "lowest_sole": -0.003095668274909258,
+        "right_hand": [
+          -0.23476985096931458,
+          -0.04714053124189377,
+          0.884663462638855
+        ]
+      },
+      {
+        "clip": "Idle",
+        "frame": 45,
+        "height_max": 1.7679389715194702,
+        "lowest_sole": -0.00297416839748621,
+        "right_hand": [
+          -0.2347608357667923,
+          -0.04720118269324303,
+          0.8847801685333252
+        ]
+      },
+      {
+        "clip": "Idle",
+        "frame": 91,
+        "height_max": 1.7677966356277466,
+        "lowest_sole": -0.003095668274909258,
+        "right_hand": [
+          -0.23476985096931458,
+          -0.04714053124189377,
+          0.884663462638855
+        ]
+      },
+      {
+        "clip": "Inspect",
+        "frame": 1,
+        "height_max": 1.7677966356277466,
+        "lowest_sole": -0.003095668274909258,
+        "right_hand": [
+          -0.23476985096931458,
+          -0.04714053124189377,
+          0.884663462638855
+        ]
+      },
+      {
+        "clip": "Inspect",
+        "frame": 33,
+        "height_max": 1.7692419290542603,
+        "lowest_sole": -0.003095668274909258,
+        "right_hand": [
+          -0.13999992609024048,
+          -0.30000007152557373,
+          1.1200001239776611
+        ]
+      },
+      {
+        "clip": "Inspect",
+        "frame": 67,
+        "height_max": 1.7677966356277466,
+        "lowest_sole": -0.003095668274909258,
+        "right_hand": [
+          -0.23476985096931458,
+          -0.04714053124189377,
+          0.884663462638855
+        ]
+      },
+      {
+        "clip": "Reach",
+        "frame": 1,
+        "height_max": 1.7677966356277466,
+        "lowest_sole": -0.003095668274909258,
+        "right_hand": [
+          -0.23476985096931458,
+          -0.04714053124189377,
+          0.884663462638855
+        ]
+      },
+      {
+        "clip": "Reach",
+        "frame": 24,
+        "height_max": 1.7692419290542603,
+        "lowest_sole": -0.003095668274909258,
+        "right_hand": [
+          -0.2475939393043518,
+          -0.44341081380844116,
+          1.131532073020935
+        ]
+      },
+      {
+        "clip": "Reach",
+        "frame": 49,
+        "height_max": 1.7677966356277466,
+        "lowest_sole": -0.003095668274909258,
+        "right_hand": [
+          -0.23476985096931458,
+          -0.04714053124189377,
+          0.884663462638855
+        ]
+      },
+      {
+        "clip": "Terminal",
+        "frame": 1,
+        "height_max": 1.7677966356277466,
+        "lowest_sole": -0.003095668274909258,
+        "right_hand": [
+          -0.23476985096931458,
+          -0.04714053124189377,
+          0.884663462638855
+        ]
+      },
+      {
+        "clip": "Terminal",
+        "frame": 36,
+        "height_max": 1.7692419290542603,
+        "lowest_sole": -0.003095668274909258,
+        "right_hand": [
+          -0.19779083132743835,
+          -0.42582839727401733,
+          1.0976207256317139
+        ]
+      },
+      {
+        "clip": "Terminal",
+        "frame": 73,
+        "height_max": 1.7677966356277466,
+        "lowest_sole": -0.003095668274909258,
+        "right_hand": [
+          -0.23476985096931458,
+          -0.04714053124189377,
+          0.884663462638855
+        ]
+      },
+      {
+        "clip": "Turn",
+        "frame": 1,
+        "height_max": 1.7677966356277466,
+        "lowest_sole": -0.003095668274909258,
+        "right_hand": [
+          -0.23476985096931458,
+          -0.04714053124189377,
+          0.884663462638855
+        ]
+      },
+      {
+        "clip": "Turn",
+        "frame": 18,
+        "height_max": 1.7677977085113525,
+        "lowest_sole": -0.003095668274909258,
+        "right_hand": [
+          -0.23387469351291656,
+          -0.0774485170841217,
+          0.8878518342971802
+        ]
+      },
+      {
+        "clip": "Turn",
+        "frame": 37,
+        "height_max": 1.7677966356277466,
+        "lowest_sole": -0.003095668274909258,
+        "right_hand": [
+          -0.23476985096931458,
+          -0.04714053124189377,
+          0.884663462638855
+        ]
+      },
+      {
+        "clip": "Walk",
+        "frame": 1,
+        "height_max": 1.6927967071533203,
+        "lowest_sole": -0.0013230973854660988,
+        "right_hand": [
+          -0.2531277537345886,
+          -0.06836488842964172,
+          0.8138483762741089
+        ]
+      },
+      {
+        "clip": "Walk",
+        "frame": 14,
+        "height_max": 1.6893256902694702,
+        "lowest_sole": -0.0008593704551458359,
+        "right_hand": [
+          -0.2530299723148346,
+          -0.09638866037130356,
+          0.8144733905792236
+        ]
+      },
+      {
+        "clip": "Walk",
+        "frame": 29,
+        "height_max": 1.6927967071533203,
+        "lowest_sole": -0.0013230973854660988,
+        "right_hand": [
+          -0.2531277537345886,
+          -0.06836488842964172,
+          0.8138483762741089
+        ]
+      }
+    ]
+  },
+  {
+    "character": "Assistant",
+    "kind": "Blender-only verification",
+    "image_files": [
+      {
+        "image": "brown_eye.png",
+        "exists": true
+      },
+      {
+        "image": "eyebrow001.png",
+        "exists": true
+      },
+      {
+        "image": "eyelashes01.png",
+        "exists": true
+      },
+      {
+        "image": "male_casualsuit01_diffuse.png",
+        "exists": true
+      },
+      {
+        "image": "male_casualsuit01_normal.png",
+        "exists": true
+      },
+      {
+        "image": "ponytail01_diffuse.png",
+        "exists": true
+      },
+      {
+        "image": "shoes04_diffuse.png",
+        "exists": true
+      },
+      {
+        "image": "shoes04_normal.png",
+        "exists": true
+      },
+      {
+        "image": "SP_Paper_Roughness.png",
+        "exists": true
+      },
+      {
+        "image": "SP_Powdercoat_Roughness.png",
+        "exists": true
+      },
+      {
+        "image": "teeth.png",
+        "exists": true
+      },
+      {
+        "image": "tongue01_diffuse.png",
+        "exists": true
+      },
+      {
+        "image": "young_lightskinned_female_diffuse3.png",
+        "exists": true
+      }
+    ],
+    "mesh_count": 13,
+    "bone_count": 64,
+    "mesh_uv_present": true,
+    "clips": [
+      {
+        "name": "Gesture",
+        "frame_range": [
+          1.0,
+          61.0
+        ]
+      },
+      {
+        "name": "Idle",
+        "frame_range": [
+          1.0,
+          91.0
+        ]
+      },
+      {
+        "name": "Inspect",
+        "frame_range": [
+          1.0,
+          67.0
+        ]
+      },
+      {
+        "name": "Reach",
+        "frame_range": [
+          1.0,
+          49.0
+        ]
+      },
+      {
+        "name": "Terminal",
+        "frame_range": [
+          1.0,
+          73.0
+        ]
+      },
+      {
+        "name": "Turn",
+        "frame_range": [
+          1.0,
+          37.0
+        ]
+      },
+      {
+        "name": "Walk",
+        "frame_range": [
+          1.0,
+          29.0
+        ]
+      }
+    ],
+    "samples": [
+      {
+        "clip": "Gesture",
+        "frame": 1,
+        "height_max": 1.6678565740585327,
+        "lowest_sole": 0.0018288795836269855,
+        "right_hand": [
+          -0.2177397459745407,
+          -0.04589727520942688,
+          0.8555065393447876
+        ]
+      },
+      {
+        "clip": "Gesture",
+        "frame": 30,
+        "height_max": 1.6677254438400269,
+        "lowest_sole": 0.0018288795836269855,
+        "right_hand": [
+          -0.2845713794231415,
+          -0.3414856791496277,
+          1.138285756111145
+        ]
+      },
+      {
+        "clip": "Gesture",
+        "frame": 61,
+        "height_max": 1.6678565740585327,
+        "lowest_sole": 0.0018288795836269855,
+        "right_hand": [
+          -0.2177397459745407,
+          -0.04589727520942688,
+          0.8555065393447876
+        ]
+      },
+      {
+        "clip": "Idle",
+        "frame": 1,
+        "height_max": 1.6678565740585327,
+        "lowest_sole": 0.0018288795836269855,
+        "right_hand": [
+          -0.2177397459745407,
+          -0.04589727520942688,
+          0.8555065393447876
+        ]
+      },
+      {
+        "clip": "Idle",
+        "frame": 45,
+        "height_max": 1.668089509010315,
+        "lowest_sole": 0.002046001609414816,
+        "right_hand": [
+          -0.21771852672100067,
+          -0.04595847800374031,
+          0.8557211756706238
+        ]
+      },
+      {
+        "clip": "Idle",
+        "frame": 91,
+        "height_max": 1.6678565740585327,
+        "lowest_sole": 0.0018288795836269855,
+        "right_hand": [
+          -0.2177397459745407,
+          -0.04589727520942688,
+          0.8555065393447876
+        ]
+      },
+      {
+        "clip": "Inspect",
+        "frame": 1,
+        "height_max": 1.6678565740585327,
+        "lowest_sole": 0.0018288795836269855,
+        "right_hand": [
+          -0.2177397459745407,
+          -0.04589727520942688,
+          0.8555065393447876
+        ]
+      },
+      {
+        "clip": "Inspect",
+        "frame": 33,
+        "height_max": 1.6669906377792358,
+        "lowest_sole": 0.0018288795836269855,
+        "right_hand": [
+          -0.13279999792575836,
+          -0.2845713794231415,
+          1.0624001026153564
+        ]
+      },
+      {
+        "clip": "Inspect",
+        "frame": 67,
+        "height_max": 1.6678565740585327,
+        "lowest_sole": 0.0018288795836269855,
+        "right_hand": [
+          -0.2177397459745407,
+          -0.04589727520942688,
+          0.8555065393447876
+        ]
+      },
+      {
+        "clip": "Reach",
+        "frame": 1,
+        "height_max": 1.6678565740585327,
+        "lowest_sole": 0.0018288795836269855,
+        "right_hand": [
+          -0.2177397459745407,
+          -0.04589727520942688,
+          0.8555065393447876
+        ]
+      },
+      {
+        "clip": "Reach",
+        "frame": 24,
+        "height_max": 1.6669906377792358,
+        "lowest_sole": 0.0018288795836269855,
+        "right_hand": [
+          -0.2303715944290161,
+          -0.41264623403549194,
+          1.0784523487091064
+        ]
+      },
+      {
+        "clip": "Reach",
+        "frame": 49,
+        "height_max": 1.6678565740585327,
+        "lowest_sole": 0.0018288795836269855,
+        "right_hand": [
+          -0.2177397459745407,
+          -0.04589727520942688,
+          0.8555065393447876
+        ]
+      },
+      {
+        "clip": "Terminal",
+        "frame": 1,
+        "height_max": 1.6678565740585327,
+        "lowest_sole": 0.0018288795836269855,
+        "right_hand": [
+          -0.2177397459745407,
+          -0.04589727520942688,
+          0.8555065393447876
+        ]
+      },
+      {
+        "clip": "Terminal",
+        "frame": 36,
+        "height_max": 1.6669906377792358,
+        "lowest_sole": 0.0018288795836269855,
+        "right_hand": [
+          -0.18462303280830383,
+          -0.39736801385879517,
+          1.046338677406311
+        ]
+      },
+      {
+        "clip": "Terminal",
+        "frame": 73,
+        "height_max": 1.6678565740585327,
+        "lowest_sole": 0.0018288795836269855,
+        "right_hand": [
+          -0.2177397459745407,
+          -0.04589727520942688,
+          0.8555065393447876
+        ]
+      },
+      {
+        "clip": "Turn",
+        "frame": 1,
+        "height_max": 1.6678565740585327,
+        "lowest_sole": 0.0018288795836269855,
+        "right_hand": [
+          -0.2177397459745407,
+          -0.04589727520942688,
+          0.8555065393447876
+        ]
+      },
+      {
+        "clip": "Turn",
+        "frame": 18,
+        "height_max": 1.667856216430664,
+        "lowest_sole": 0.0018288795836269855,
+        "right_hand": [
+          -0.217009037733078,
+          -0.07516438513994217,
+          0.8578454256057739
+        ]
+      },
+      {
+        "clip": "Turn",
+        "frame": 37,
+        "height_max": 1.6678565740585327,
+        "lowest_sole": 0.0018288795836269855,
+        "right_hand": [
+          -0.2177397459745407,
+          -0.04589727520942688,
+          0.8555065393447876
+        ]
+      },
+      {
+        "clip": "Walk",
+        "frame": 1,
+        "height_max": 1.5928566455841064,
+        "lowest_sole": -0.0004641963168978691,
+        "right_hand": [
+          -0.23744046688079834,
+          -0.06394751369953156,
+          0.784784197807312
+        ]
+      },
+      {
+        "clip": "Walk",
+        "frame": 14,
+        "height_max": 1.5893856287002563,
+        "lowest_sole": -0.00040342193096876144,
+        "right_hand": [
+          -0.23745259642601013,
+          -0.0899137482047081,
+          0.7845264673233032
+        ]
+      },
+      {
+        "clip": "Walk",
+        "frame": 29,
+        "height_max": 1.5928566455841064,
+        "lowest_sole": -0.0004641963168978691,
+        "right_hand": [
+          -0.23744046688079834,
+          -0.06394751369953156,
+          0.784784197807312
+        ]
+      }
+    ]
+  }
+]
