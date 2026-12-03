@@ -20,16 +20,37 @@ namespace SecondPerson.UnityRuntime
         public Action ResetInspection;
         public Action Clicked;
         float toastUntil;
+        float? authoredScreenShadeAlpha;
         bool largeText, pendingLayout, pendingFocus;
         InputPhase phase = InputPhase.Title;
         readonly List<UnityEngine.UI.Button> buttons = new List<UnityEngine.UI.Button>();
+        Interactable interactionTarget;
+        Camera interactionCamera;
+        Canvas markerCanvas;
+        RectTransform targetMarker;
+
+        void OnEnable() { Canvas.willRenderCanvases+=PositionTargetMarker; }
+        void OnDisable() { Canvas.willRenderCanvases-=PositionTargetMarker; ClearInteractionTarget(); }
+        void OnDestroy() { if(targetMarker) Destroy(targetMarker.gameObject); }
 
         public void SetPresentation(InputPhase value)
         {
             phase=value;
+            if(phase!=InputPhase.Explore) ClearInteractionTarget();
             bool title=phase==InputPhase.Title;
             if(titleShade) titleShade.SetActive(title);
-            if(screenShade) screenShade.SetActive(!title && phase!=InputPhase.Explore && phase!=InputPhase.Action);
+            if(screenShade)
+            {
+                screenShade.SetActive(!title && phase!=InputPhase.Explore && phase!=InputPhase.Action);
+                var shade = screenShade.GetComponent<UnityEngine.UI.Image>();
+                if(shade)
+                {
+                    Color color = shade.color;
+                    if(!authoredScreenShadeAlpha.HasValue) authoredScreenShadeAlpha = color.a;
+                    color.a = phase == InputPhase.Dialogue ? .22f : authoredScreenShadeAlpha.Value;
+                    shade.color = color;
+                }
+            }
             if(hudRoot) hudRoot.SetActive(phase==InputPhase.Explore || phase==InputPhase.Action);
             pendingLayout=true;
         }
@@ -47,8 +68,78 @@ namespace SecondPerson.UnityRuntime
         }
         public void SetLocation(string value) { if(location) location.text=value; }
         public void SetPrompt(string action) { prompt.text=action ?? ""; }
+        public void SetInteractionTarget(Interactable target,Camera worldCamera)
+        {
+            interactionTarget=phase==InputPhase.Explore?target:null;
+            interactionCamera=worldCamera;
+            SetPrompt(InteractionPrompt(interactionTarget));
+            if(!interactionTarget && targetMarker) targetMarker.gameObject.SetActive(false);
+        }
+        public static string InteractionPrompt(Interactable target)
+        {
+            if(!target) return "";
+            if(target.stableId=="handwritten_derivation") return "查看手写推导";
+            if(target.kind==InteractionKind.Assistant) return "交谈 · "+target.title;
+            return "查看 "+target.title;
+        }
+        void ClearInteractionTarget()
+        {
+            interactionTarget=null; interactionCamera=null;
+            if(targetMarker) targetMarker.gameObject.SetActive(false);
+        }
+        void EnsureTargetMarker()
+        {
+            if(targetMarker) return;
+            var canvas=GetComponentInParent<Canvas>();
+            if(!canvas && hudRoot) canvas=hudRoot.GetComponentInParent<Canvas>();
+            if(!canvas) return;
+            markerCanvas=canvas.rootCanvas;
+            var root=(RectTransform)markerCanvas.transform;
+            targetMarker=new GameObject("当前交互目标",typeof(RectTransform),typeof(CanvasGroup)).GetComponent<RectTransform>();
+            targetMarker.SetParent(root,false);
+            targetMarker.anchorMin=targetMarker.anchorMax=root.pivot;
+            targetMarker.sizeDelta=new Vector2(24,24);
+            var group=targetMarker.GetComponent<CanvasGroup>();
+            group.interactable=false; group.blocksRaycasts=false;
+            MarkerDiamond("底衬",20,UiPalette.Alpha(UiPalette.Ink,.92f));
+            MarkerDiamond("选中",14,UiPalette.Accent);
+            MarkerDiamond("中心",8,UiPalette.Alpha(UiPalette.Ink,.94f));
+            targetMarker.gameObject.SetActive(false);
+        }
+        void MarkerDiamond(string label,float size,Color color)
+        {
+            var graphic=new GameObject(label,typeof(RectTransform),typeof(UnityEngine.UI.Image)).GetComponent<UnityEngine.UI.Image>();
+            var rect=graphic.rectTransform;
+            rect.SetParent(targetMarker,false);
+            rect.anchorMin=rect.anchorMax=new Vector2(.5f,.5f);
+            rect.sizeDelta=new Vector2(size,size);
+            rect.localRotation=Quaternion.Euler(0,0,45);
+            graphic.color=color; graphic.raycastTarget=false;
+        }
+        void PositionTargetMarker()
+        {
+            if(phase!=InputPhase.Explore || !interactionTarget || !interactionTarget.isActiveAndEnabled || !interactionCamera)
+            { if(targetMarker) targetMarker.gameObject.SetActive(false); return; }
+            // Project just before the canvas draws, after the orbit camera's LateUpdate.
+            // Viewport coordinates keep this marker at native UI resolution in every world-quality preset.
+            Vector3 point=interactionCamera.WorldToViewportPoint(interactionTarget.Focus);
+            if(point.z<=interactionCamera.nearClipPlane || point.x<0 || point.x>1 || point.y<0 || point.y>1)
+            { if(targetMarker) targetMarker.gameObject.SetActive(false); return; }
+            EnsureTargetMarker();
+            if(!targetMarker || !markerCanvas) return;
+            Rect cameraRect=interactionCamera.pixelRect;
+            Vector2 screenPoint=new Vector2(cameraRect.x+point.x*cameraRect.width,cameraRect.y+point.y*cameraRect.height);
+            var canvasRect=(RectTransform)markerCanvas.transform;
+            Camera uiCamera=markerCanvas.renderMode==RenderMode.ScreenSpaceOverlay?null:markerCanvas.worldCamera;
+            Vector2 localPoint;
+            bool visible=RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect,screenPoint,uiCamera,out localPoint)
+                && canvasRect.rect.Contains(localPoint);
+            if(visible) targetMarker.anchoredPosition=localPoint;
+            targetMarker.gameObject.SetActive(visible);
+        }
         public void Present(string label,string title,string content)
         {
+            ClearInteractionTarget();
             toastUntil=0; toastRoot.SetActive(false); toast.text="";
             panel.SetActive(true); eyebrow.text=label; heading.text=title; body.text=content; prompt.text="";
             if(inspectHeading) inspectHeading.text=title;
@@ -84,6 +175,7 @@ namespace SecondPerson.UnityRuntime
         }
         public void Hide()
         {
+            ClearInteractionTarget();
             panel.SetActive(false); inspectionImage.gameObject.SetActive(false); inspectionRoot.SetActive(false);
             titleShade.SetActive(false); screenShade.SetActive(false); ClearChoices(); prompt.text="";
         }
@@ -178,7 +270,14 @@ namespace SecondPerson.UnityRuntime
             else
             {
                 Place(eyebrow.rectTransform,32,24,1,40,64); Place(heading.rectTransform,32,68,1,62,64);
-                float actionsHeight=Mathf.Clamp(count*(buttonHeight+10)-10,0,settings?(largeText?420:380):(largeText?350:320));
+                float contentHeight=count>0?choicesLayout.padding.vertical+choicesLayout.spacing*(count-1):0;
+                foreach(Transform child in choices)
+                {
+                    if(!child.gameObject.activeSelf)continue;
+                    var element=child.GetComponent<LayoutElement>();
+                    contentHeight+=element?Mathf.Max(buttonHeight,Mathf.Max(element.minHeight,element.preferredHeight)):buttonHeight;
+                }
+                float actionsHeight=Mathf.Clamp(contentHeight,0,settings?(largeText?420:380):(largeText?350:320));
                 Fill(bodyArea,Vector2.zero,Vector2.one,new Vector2(32,foot+actionsHeight+40),new Vector2(-32,-150));
                 Fill(choiceArea,Vector2.zero,new Vector2(1,0),new Vector2(32,foot+12),new Vector2(-32,foot+12+actionsHeight));
                 Fill(footerChoices,Vector2.zero,new Vector2(1,0),new Vector2(32,24),new Vector2(-46,24+buttonHeight));

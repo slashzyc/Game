@@ -14,8 +14,8 @@ namespace SecondPerson.UnityRuntime
 
         void Awake()
         {
-            MasterVolume=Mathf.Clamp01(PlayerPrefs.GetFloat("audio.master",1));
-            AmbienceVolume=Mathf.Clamp01(PlayerPrefs.GetFloat("audio.ambience",.6f));
+            MasterVolume=GamePreferences.MasterVolume;
+            AmbienceVolume=GamePreferences.AmbienceVolume;
             ApplyVolumes();
         }
         void Start()
@@ -34,8 +34,8 @@ namespace SecondPerson.UnityRuntime
         public void SetVolume(float master,float room)
         {
             MasterVolume=Mathf.Clamp01(master); AmbienceVolume=Mathf.Clamp01(room);
-            PlayerPrefs.SetFloat("audio.master",MasterVolume); PlayerPrefs.SetFloat("audio.ambience",AmbienceVolume);
             ApplyVolumes();
+            GamePreferences.SetAudio(MasterVolume,AmbienceVolume);
         }
         void ApplyVolumes()
         {

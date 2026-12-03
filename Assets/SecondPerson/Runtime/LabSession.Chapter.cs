@@ -83,6 +83,7 @@ namespace SecondPerson.UnityRuntime
         void UpdateConversation()
         {
             if (!conversationActor || (Phase != InputPhase.Dialogue && Phase != InputPhase.Ending)) return;
+            if (Phase == InputPhase.Dialogue) player.Face(conversationActor.position);
             Vector3 direction = player.transform.position - conversationActor.position; direction.y = 0;
             if (direction.sqrMagnitude > .01f) conversationActor.rotation = Quaternion.RotateTowards(conversationActor.rotation, Quaternion.LookRotation(direction), 80 * Time.deltaTime);
         }
@@ -173,7 +174,12 @@ namespace SecondPerson.UnityRuntime
         }
         void ReviewReport()
         {
-            inspection.Close(); SetPhase(InputPhase.Dialogue);
+            inspection.Close(); SelectSpeaker("reviewer"); SetPhase(InputPhase.Dialogue);
+            if (conversationActor)
+            {
+                Vector3 mid = (player.transform.position + conversationActor.position) * .5f + Vector3.up * 1.2f;
+                UseShot(null, null, mid + new Vector3(1.4f, .3f, -2), mid);
+            }
             var validation = Model.ValidateReport();
             bool submitted = Model.State.ReportRevision > 0 && Model.State.SubmittedReportRevision == Model.State.ReportRevision;
             string body = Model.NarrativeFor("reviewer") + "\n\n";
@@ -234,6 +240,18 @@ namespace SecondPerson.UnityRuntime
         {
             if (!reportOrigin || reportOrigin.stableId != "signing_table" || !reportOrigin.AvailableFrom(player.transform, outputCamera.transform))
             { chapter.workbench.ShowMessage("需要在签字台确认", "请关闭工作台，靠近签字台后再次核对，才能作最后决定。"); return; }
+            if (outcome == ChapterOutcome.Reserved)
+            {
+                // The second confirmation archives a reservation; it must not perform a signature.
+                // Finish still enforces the submitted report, owned evidence and responsibility rules.
+                ActionResult result = Model.Finish(outcome);
+                if (!result.Success) { chapter.workbench.ShowMessage("暂未归档", result.Message); return; }
+                CloseReportSilently(); // ReportClosed saves the decided state and its exact workspace.
+                ApplyWorld();
+                BeginEnding();
+                view.Notify("保留意见已归档。原始材料继续开放，个人署名延后。");
+                return;
+            }
             Interactable table = reportOrigin;
             CloseReportSilently();
             if (chapter) UseShot(chapter.meetingCamera, chapter.meetingLookAt, player.transform.position + new Vector3(1.5f, 1.6f, -2), table.Focus);

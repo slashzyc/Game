@@ -1,6 +1,6 @@
 # 仓库指南
 
-本仓库保存《第二人称》第一章《签字》的 Unity 源工程、已导出游戏资产、可编辑美术源和开发验证工具。仓库公开状态与游戏验收状态分别记录；当前整章验收进度以 [TEST_REPORT.md](TEST_REPORT.md) 为准。
+本仓库保存《第二人称》第一章《签字》的 Unity 源工程、已导出游戏资产、可编辑美术源和开发验证工具。仓库公开状态与游戏验收状态分别记录；本轮验收以 [REVIEW_FINAL_ACCEPTANCE.md](REVIEW_FINAL_ACCEPTANCE.md) 为准，TEST_REPORT.md 内较早结果保留为历史记录。
 
 ## 环境与首次运行
 
@@ -47,13 +47,13 @@ Unity 材质导入脚本以仓库内 `Assets/SecondPerson/Art/Textures` 为基�
 
 ## 启动与保存
 
-本机入口是 `D:\UNITY\打开第二人称.cmd` 和 `D:\UNITY\游玩第二人称.cmd`。它们位于仓库之外；远程读者直接使用 Unity Hub 和工程内脚本即可。
+本机入口是 `D:\UNITY\打开第二人称.cmd` 和 `D:\UNITY\游玩第二人称.cmd`。Play-Chapter优先读取本机 `Builds/active-player.json` 并核验程序集；没有该文件时使用 `Builds/Windows`。它们位于仓库之外；远程读者直接使用 Unity Hub 和工程内脚本即可。
 
 `Open-Project.ps1` 根据自身位置找到工程，默认 Editor 为：
 `D:\UNITY\Tools\UnityToolchain\6000.3.29f1\Editor\Unity.exe`。
 可用 `-EditorPath` 指定另一处相同版本的 Unity.exe。该脚本把子进程临时目录、UPM 缓存、GI 缓存和日志指向工程所在工作区。
 
-Editor 检查点在工程根目录 `UserData/Saves`。Windows 玩家检查点在 EXE 旁的 `UserData/Saves`，与 Editor 数据分开。不要将个人检查点加入 Git；测试前先保护自己的存档。画质与音量仍使用 Unity PlayerPrefs。
+Editor 检查点在工程根目录 `UserData/Saves`。Windows 玩家检查点在 EXE 旁的 `UserData/Saves`，与 Editor 数据分开。不要将个人检查点加入 Git；测试前先保护自己的存档。画质、阴影、视角、显示、声音与阅读设置独立保存在 UserData/Settings/preferences.json；首次迁移读取已有 PlayerPrefs 偏好，之后设置不随检查点读写。
 
 ## 构建 Windows
 
@@ -69,6 +69,8 @@ python Tools/PackageWindows.py
 ```
 
 核验和打包工具当前要求项目处于 `D:\UNITY` 内；其他目录使用者需要先调整该本机路径约束。核验检查 BuildReport、场景和核心运行文件；打包复制玩法、许可和启动器，不替代启动测试。交付时保留整个 Windows 目录，不能仅复制 EXE。仓库不内含已验收的 Windows 二进制包。
+
+本轮经过隔离验收的候选包使用 `Tools/Review/BuildReviewRelease.cs` 构建，`RunAcceptanceSuite.ps1` 在同一 DLL 上依次执行 13 个阶段。`PublishVerifiedBuild.ps1` 校验结果、保留本机 UserData、备份旧 Windows 目录并生成不含私人进度的分享包；`-PackageOnly` 可在旧窗口仍运行时生成独立版本目录和ZIP，不接触旧包。不能把旧构建报告套用到新发布包。
 
 ## 测试工具
 

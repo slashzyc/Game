@@ -1,0 +1,5 @@
+using System;using System.IO;using System.Linq;using System.Reflection;using System.Threading.Tasks;using UnityEngine;using SecondPerson.UnityRuntime;
+public static class ReviewCameraSample {
+ public static object Ready()=>new{ready=true};
+ public static async Task<object> Run(){var t=AppDomain.CurrentDomain.GetAssemblies().Reverse().Select(a=>a.GetType("ChapterInputDriver",false)).First(v=>v!=null);var m=t.GetMethod("Run");await (Task<object>)m.Invoke(null,new object[]{"key","{\"key\":\"R\",\"frames\":3,\"settleFrames\":20}"});string p=Path.GetFullPath("Evidence/ReviewCompletion/20261203-080246/AllRooms-wide/office-reset20.png");ScreenCapture.CaptureScreenshot(p);await (Task<object>)m.Invoke(null,new object[]{"wait","{\"frames\":12}"});var s=UnityEngine.Object.FindFirstObjectByType<LabSession>();return new{path=p,phase=s.Phase.ToString(),pitch=s.orbit.pitch,yaw=s.orbit.yaw,shoulder=s.orbit.shoulderOffset};}
+}

@@ -2,9 +2,9 @@
 
 简体中文、离线、第三人称三维叙事冒险。2041 年，林致远需要区分验证结果、理解理论与承担署名责任。第一章在研究机构的六个相连区域展开，包含主角与三名 NPC、实验和证据系统、报告工作台、三种章节结果、检查点与分支回顾。
 
-这是正在开发和实机验收的 **Unity 源工程**。完整场景与交互已经接入，人物步行、转身和停步正在按反馈修订；当前提交不表示所有路线、Windows 独立程序和新动作均已验收通过。已执行项目与待完成项目见 [测试报告](Docs/TEST_REPORT.md)。
+这是完整第一章的 **Unity 源工程**。本轮完成办公室与六区画面整理、转身支撑脚、人物与签字复核、镜头和交互提示、独立设置保存及备份恢复。当前发布包身份、三路线实测、截图和剩余验收边界统一记录在 [本轮最终验收](Docs/REVIEW_FINAL_ACCEPTANCE.md)；早期记录保留为历史证据。
 
-源码仓库已可从 [GitHub · slashzyc/Game](https://github.com/slashzyc/Game) 下载；Windows 独立运行包已完成零错误构建，原生操作与最终画面仍待验收。
+源码可从 [GitHub · slashzyc/Game](https://github.com/slashzyc/Game) 下载。无需 Unity 的玩家使用完整 Windows 试玩包；二进制、私人进度与原始测试素材不放入 Git 源码。
 
 ## 克隆后打开
 
@@ -22,9 +22,11 @@
 
 ## 操作与画面
 
-WASD 移动，Shift 快走，鼠标环顾，E 互动，Tab 日志与证据，Esc 返回或暂停。菜单支持方向键、Enter 和鼠标。物件检视支持左键旋转与滚轮缩放，报告支持点击和拖拽。详见 [如何游玩](Docs/如何游玩.txt)；[路线说明](Docs/SPOILER_ROUTES.md) 含剧透。
+WASD 移动，Shift 快走，鼠标环顾，E 互动，Tab 日志与证据，Esc 返回或暂停，R 或鼠标中键重置探索视角。菜单支持方向键、Enter 和鼠标。物件检视支持左键旋转与滚轮缩放，报告支持点击和拖拽。详见 [如何游玩](Docs/如何游玩.txt)；[路线说明](Docs/SPOILER_ROUTES.md) 含剧透。
 
-场景采用现实比例的研究机构、人物与设备。默认“低清写实”按输出尺寸的 50% 渲染三维世界，界面保持原生分辨率；另有 75% 与 100% 档位。移动包含渐进起步、制动、转身、接地与台阶处理，动画和脚步声跟随实际移动。设计依据与实现范围见 [移动与视觉方向](Docs/MOVEMENT_AND_VISUAL_DIRECTION.md)。
+场景采用现实比例的研究机构、人物与设备。新玩家默认采用 75% 清晰档，另保留 50% 点采样的低清写实与 100% 原生档；界面始终保持输出分辨率。已有玩家的明确画质选择会保留。设置分为画面、显示、视角、声音和阅读动作，支持灵敏度、Y 轴反转、窗口/无边框、数字音量及阴影持久保存。移动包含渐进起步、制动、转身、接地与台阶处理，动画和脚步声跟随实际移动。设计依据与实现范围见 [移动与视觉方向](Docs/MOVEMENT_AND_VISUAL_DIRECTION.md)。
+
+[查看本轮实际游戏画面与移动预览](Docs/Media/ReviewR4/README.md)。图片来自最终 Windows 包正常机位；移动预览是带实际时间戳的采样复核材料。
 
 ## 仓库内容
 
@@ -36,15 +38,16 @@ WASD 移动，Shift 快走，鼠标环顾，E 互动，Tab 日志与证据，Esc
 | `Tools/Art` | 建模、导出、材质和离线审计脚本 |
 | `Tools/DomainTests`、`Tools/ChapterFlowTests`、`Tools/PortablePathsTests` | 独立逻辑、报告工作区与保存路径测试 |
 | `Tools/Chapter`、`Tools/Locomotion`、`Tools/Recording`、`Tools/Native` | 实机路线、移动、录像和原生输入验证工具 |
+| `Assets/SecondPerson/Acceptance`、`Tools/Review` | 隔离存档的 Windows 引擎输入验收、三路线、真实进程重启、画质与移动证据；普通启动不启用 |
 | `Docs` | 玩法、改编说明、资产来源、视觉与验证记录 |
 
-原作 PDF、用户粘贴的原始要求、本地私存、原始实测录像/截图、Editor 缓存、安装器和 Windows 构建包不随仓库提交。文档中的 `Reference`、`Evidence`、`UserData` 和 `D:\UNITY\Backups` 是本机保留目录；克隆后缺少这些目录属于正常情况。需要复测时，由相应工具生成自己的结果。
+原作 PDF、用户粘贴的原始要求、本地私存、原始实测录像/截图（Docs/Media 中的公开摘选除外）、Editor 缓存、安装器和 Windows 构建包不随仓库提交。文档中的 `Reference`、`Evidence`、`UserData` 和 `D:\UNITY\Backups` 是本机保留目录；克隆后缺少这些目录属于正常情况。需要复测时，由相应工具生成自己的结果。
 
 更多环境、构建、脚本路径与上传范围说明见 [仓库指南](Docs/REPOSITORY_GUIDE.md)。
 
 ## 原有 D 盘工作区
 
-本机工程仍在 `D:\UNITY\SecondPersonUnity`。双击 `D:\UNITY\打开第二人称.cmd` 编辑工程；完成 Windows 构建后，用 `D:\UNITY\游玩第二人称.cmd` 或工程根目录的 `Play-Chapter.ps1 -Windowed` 启动游戏。两个外层 CMD 属于本机入口，不是克隆仓库的必需文件。
+本机工程仍在 `D:\UNITY\SecondPersonUnity`。双击 `D:\UNITY\打开第二人称.cmd` 编辑工程；完成 Windows 构建后，用 `D:\UNITY\游玩第二人称.cmd` 或工程根目录的 `Play-Chapter.ps1 -Windowed` 启动游戏。两个外层 CMD 属于本机入口，不是克隆仓库的必需文件。本机最新r4通过 `Builds/active-player.json` 选取已核验的独立版本目录，旧 `Builds/Windows` 因仍有旧窗口占用而保留；该本机选择文件不随Git提交。
 
 工程内 `Open-Project.ps1` 默认使用本机 D 盘的 Unity 安装。其他安装位置可传入 `-EditorPath` 指向 Unity.exe；首次打开也可直接使用 Unity Hub。项目启动器把临时文件、日志和包缓存放在工程所在 D 盘工作区，游戏检查点在工程或 EXE 旁的 `UserData/Saves`。已有用户存档的保护与恢复只在本机执行，不上传私存。
 
