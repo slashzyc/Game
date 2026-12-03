@@ -103,10 +103,10 @@ public static class ChapterRouteDriver
  static async Task RouteA()
  {
   await Fresh();
-  await Way(4.8f,.35f);await Way(4.8f,1.8f);await Aim(s.objects.Single(o=>o&&o.stableId=="director").Focus);await Capture("director-normal-close-view");
+  await Way(4.0f,0f);await Way(4.0f,2.0f);await Way(4.7f,2.0f);await Aim(s.objects.Single(o=>o&&o.stableId=="director").Focus);await Capture("director-normal-close-view");
   await Inspect("director","Dialogue");Need(s.view.eyebrow.text.Contains("沈衡"),"Wrong NPC dialogue.");await Capture("director-dialogue");
   await Click("核对当前资源与后续安排","Dialogue");await Capture("director-resource-arrangement");await Click("结束交流","Explore");
-  await Way(4.4f,0);await Way(0,0);await ArchiveEntrance();
+  await Way(4.0f,2.0f);await Way(4.0f,0f);await Way(0,0);await ArchiveEntrance();
   await Way(-3.25f,-8.4f);await Inspect("raw_logs");await Capture("archive-raw-log");await Click("返回","Explore");
   await Way(-5.12f,-7.14f);await Inspect("independent_replication");await Capture("independent-replication");await Click("返回","Explore");
   await Way(-3.1f,-7.2f);await Way(-3.1f,-4.65f);await Way(-5.8f,-4.61f);await Aim(new Vector3(-5.8f,1.55f,-3.82f));await Capture("boundary-board-normal-view");
@@ -157,7 +157,7 @@ public static class ChapterRouteDriver
   Need(JToken.DeepEquals(expected,actual),"Partial workspace differs after actual Play restart: "+new JObject{["expected"]=expected,["actual"]=actual});
   File.WriteAllText(Path.Combine(PartialFolder(),"after.json"),actual.ToString(Formatting.Indented));await Capture("partial-draft-restored-new-scene");
   await Report("click-label",new{label="关闭工作台"});await Key("Escape","Explore");
-  await Way(4.4f,0);await Way(0,0);await ArchiveEntrance();await Way(-3.25f,-8.4f);await Inspect("raw_logs");
+  await Way(4.0f,0f);await Way(0,0);await ArchiveEntrance();await Way(-3.25f,-8.4f);await Inspect("raw_logs");
   await Click("保留原始日志，禁止覆盖","Inspect");Need(s.Model.State.RawLogsPreserved,"Normal preserve-logs action was not recorded.");await Capture("original-logs-preserved");await Click("返回调查","Explore");
   await Way(-3,-7.2f);await Way(0,-7.2f);await Meeting("C");
  }

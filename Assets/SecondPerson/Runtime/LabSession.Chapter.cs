@@ -68,9 +68,9 @@ namespace SecondPerson.UnityRuntime
         {
             GameState state = Model.State;
             if (state.Outcome != ChapterOutcome.None) return "决定已归档，可以继续查看现场与记录";
-            if (!state.Examined.Contains("handwritten_derivation")) return "办公室：查看留下负号疑问的手稿";
             if (state.SubmittedReportRevision == state.ReportRevision && state.ReportRevision > 0) return "会议室：回应质询，在签字台确认责任";
             if (state.ReportRevision > 0) return "会议室：检查并提交你整理的报告";
+            if (!state.Examined.Contains("handwritten_derivation")) return "办公室：查看留下负号疑问的手稿";
             if (state.Experiments.Count > 0 || state.TimeSlots == 0 || state.Samples == 0)
                 return state.RawLogsPreserved ? "核对报告范围，前往会议室" : "档案室：核对来源与边界，保留原始材料";
             if (!state.Examined.Contains("calibration_station") && !Model.HasEvidence("calibration_record")) return "控制室：查看校准记录；实验室可取 S-17";

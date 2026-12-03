@@ -46,7 +46,7 @@ namespace SecondPerson.UnityRuntime
             if (alarmActive) alarmActive.SetActive(!s.AlarmAcknowledged);
             if (alarmAcknowledged) alarmAcknowledged.SetActive(s.AlarmAcknowledged);
             bool submitted = s.ReportRevision > 0 && s.SubmittedReportRevision == s.ReportRevision;
-            if (projectionText) projectionText.text = submitted ? ProjectionSummary(model) : "会议报告尚未提交\n\n请核对主张、支持材料、\n适用限制与责任说明。\n\n桌面终端可以整理草案。";
+            if (projectionText) projectionText.text = submitted ? ProjectionSummary(model) : ProjectionPendingText;
             if (noticeText) noticeText.text = Wrap(s.Outcome == ChapterOutcome.None
                 ? "今日会议：量子相干材料项目。现有验证继续保留；个人署名需说明核查范围与委托关系。"
                 : ChapterCatalog.OutcomeText(s.Outcome), 22);
@@ -70,20 +70,38 @@ namespace SecondPerson.UnityRuntime
             Vector3 forward = target.position - actor.position; forward.y = 0;
             if (forward.sqrMagnitude > .001f) actor.rotation = Quaternion.LookRotation(forward);
         }
+        // One fixed seven-line slide; the complete report remains available at the review terminal.
+        public const string ProjectionPendingText = "会议报告尚未提交\n主张与责任待确认\n核对支持材料\n说明适用限制\n在投影终端整理草案";
+        public const string ProjectionFitSample = "报告第 999999 版\n主张：已有验证范围的结果可靠\n理论推导由系统提供\n支持材料：8 份\n适用限制：8 份\n责任：核查实证，披露委托\n完整内容请到评审终端查阅";
         public static string ProjectionSummary(ChapterModel model)
         {
-            StringBuilder text = new StringBuilder("报告第 " + model.State.ReportRevision + " 版\n\n");
-            text.Append("主张\n").Append(Wrap(ChapterCatalog.ClaimTitle(model.State.Draft.Claim), 28));
-            foreach (ReportSlot slot in new[] { ReportSlot.Support, ReportSlot.Limitations, ReportSlot.Responsibility })
+            ReportDraft draft = model.State.Draft;
+            string claim;
+            switch (draft.Claim)
             {
-                text.Append("\n\n").Append(ReportWorkbench.SlotTitle(slot)).Append("\n");
-                List<string> titles = new List<string>();
-                foreach (EvidencePlacement placement in model.State.Draft.Placements)
-                    if (placement.Slot == slot) titles.Add(ChapterCatalog.FindEvidence(placement.EvidenceId).Title);
-                text.Append(Wrap(string.Join(" / ", titles.ToArray()), 28));
+                case ClaimScope.VerifiedResult: claim = "主张：已有验证范围的结果可靠\n理论推导由系统提供"; break;
+                case ClaimScope.LimitedRange: claim = "主张：仅签署本轮重复验证\n所支持的有限范围"; break;
+                case ClaimScope.UniversalTheory: claim = "主张：本人独立证明完整理论\n声称适用于全部条件"; break;
+                default: claim = "主张：保存证据与具体保留意见\n延后个人署名"; break;
             }
-            text.Append("\n\n完整内容可在评审终端查阅");
-            return text.ToString();
+            int support = 0, limitations = 0;
+            foreach (EvidencePlacement placement in draft.Placements)
+            {
+                if (placement.Slot == ReportSlot.Support) support++;
+                else if (placement.Slot == ReportSlot.Limitations) limitations++;
+            }
+            string responsibility;
+            switch (draft.Responsibility)
+            {
+                case "verified_delegation": responsibility = "核查实证，披露委托"; break;
+                case "limited_verification": responsibility = "仅承担本轮验证范围"; break;
+                case "reserve": responsibility = "保存材料，延后署名"; break;
+                case "complete_theory": responsibility = "声称独立证明全部理论"; break;
+                default: responsibility = "尚未选择"; break;
+            }
+            return "报告第 " + model.State.ReportRevision + " 版\n" + claim
+                + "\n支持材料：" + support + " 份\n适用限制：" + limitations + " 份"
+                + "\n责任：" + responsibility + "\n完整内容请到评审终端查阅";
         }
         static string Wrap(string value, int width)
         {

@@ -1,91 +1,105 @@
 # Windows 原生键鼠最小验收
 
-准备时间：2026-12-01。此文件是执行方案，尚不构成 Windows 实测通过记录。本代理只读取公开 API、游戏保存实现并创建离线工具；没有启动程序、列窗、聚焦或发送任何键鼠。
+更新日期：2026-12-02（America/New_York）。本文件是待执行方案，当前没有 Windows 原生键鼠通过结论。构建、启动和原生输入必须与引擎虚拟设备测试分开记录。
 
-## 公开输入能力核对
+## 当前原生接口
 
-已完整读取 computer-use 26.1120.50957 的 SKILL.md、docs/api.md、guidance.md、confirmations.md。公开的 `Window2ComputerUseClient` 提供 `press_key({key,window})`，key 为 keysym 或组合键，如 `w`、`Escape`、`Tab`、`Return`、`Shift_L+w`。它没有 hold/duration、独立 key-down/up 或输入序列持续时间参数。该插件全部公开 docs/skills 检索同样没有持续按键入口；当前工具列表也未提供另一套公开的原生 hold 工具。不要猜参数、构造 helper 协议、直接 P/Invoke SendInput 或用 PowerShell UIAutomation 替代。
+使用 **mcp__cua_repl** 的原生应用控制接口。首次初始化按工具要求调用 `cua.getState()` 取得当前应用/窗口清单；依据真实返回的窗口 ID 选择本次 SecondPerson.exe，再通过 `cua.getApp({windowId: selected.id})` 获取该应用。不能猜窗口 ID，也不能沿用已经退出进程的绑定。
 
-`sky.click`、`sky.drag`、`sky.scroll` 是支持的原生鼠标路径。drag 没有可配置持续时长，不能据此计算鼠标速度。每次先观察当前返回的 Window 和截图，下一调用只执行一个动作，随即刷新；旧截图坐标不能跨状态复用。
+选定应用后，使用当前初始化文档描述的 `app.getAXStateAndScreenshot` 观察、`app.pressKey` 发送按键、`app.click` 操作实际可见按钮。具体参数、键名与截图坐标体系以该会话返回的API文档为准；先观察，再执行一个状态相关动作，再刷新。不要沿用旧截图坐标。
 
-单次原生 W 若产生可复查的保存坐标变化，即证明该键进入 Windows Player 的正常输入路径。若短按没有位移，先确认游戏已在 Explore、窗口聚焦、无障碍物；最多进行一组 3–5 次逐次观察的短按，再记录结果。短按可能没有跨过玩家帧，零位移不能自动判为键盘失效。不得用 `type_text("wwww")` 冒充按键，不得用多个重叠 `press_key` 伪造持续按住。需要持续按住的原生证据时，由用户正常键盘完成一次明确时段的走路，或等有正式 hold API；现有 1.4/1.8 m/s 持续速度证据归类为引擎跨帧事件测试。
+**原生 Window 不支持 durationMs。** 不传入猜测的持续按键参数，不并发重叠短按模拟长按，不调用其他输入注入方式、P/Invoke SendInput、PowerShell UIAutomation、自建helper协议或文本输入来冒充按键。当前公开按键调用只能按实际能力记录为短按。
 
-文档位置：
-- C:\Users\slash\.codex\plugins\cache\openai-bundled\computer-use\26.1120.50957\docs\api.md
-- 同目录 guidance.md 与 confirmations.md。
-- Unity 6.3 Player 参数：https://docs.unity.com/en-us/engine/6000.3/manual/unity-editor/command-line-arguments/player
+单次W若在正常保存坐标中留下方向一致的位移，即可配合CUA动作记录证明原生按键路径。短按可能主要完成转身，或未跨过有效移动帧；先确认Explore、真实焦点和开阔位置，再进行最多3–5次逐次观察的短按，记录次数。不能把短按位移推算成1.4/1.8m/s持续速度。需要持续原生走路证据时，由用户正常键盘操作或使用未来明确支持的正式API。
+
+鼠标旋转和缩放只使用当前原生app文档确实提供的能力；若没有对应方法，记录为尚未验证，不改用另一套注入。进入非CUA工具或结束回复前，按mcp__cua_repl要求完成活动状态标记。
 
 ## 启动与文件隔离
 
-完整构建入口为 `SecondPerson.EditorTools.ChapterDelivery.BuildWindows()`，输出 `D:\UNITY\SecondPersonUnity\Builds\Windows\SecondPerson.exe`。root 应先确认 windows-build.json 的 Succeeded、exe 存在，以及非 Development 构建、不启用 Release Pipeline。本原生方案完全不连接运行时 Pipeline。
+构建入口为 `SecondPerson.EditorTools.ChapterDelivery.BuildWindows()`，输出：
+`D:\UNITY\SecondPersonUnity\Builds\Windows\SecondPerson.exe`。
 
-独立 Player 的保存位置由 Application.dataPath 父目录决定，因此是：
+先确认实际windows-build.json为Succeeded、错误数0、完整ChapterOne，并核对EXE及运行库。正式构建为非Development，运行时Pipeline关闭。本原生验收不连接运行时Pipeline。
+
+独立Player存档为：
 `D:\UNITY\SecondPersonUnity\Builds\Windows\UserData\Saves\chapter1-checkpoint.json`。
-这与 Editor 项目根 `UserData\Saves` 分开。新游戏前保留 Windows 目录已有存档；项目原用户存档仍只由 root 从 Evidence/Chapter/OriginalCheckpoint 精确恢复。不要把 B2 结局存档复制进原生初始测试：结局档的 Esc 打开结局摘要，没有普通暂停保存按钮。
+它与Editor项目根的UserData/Saves分开。新游戏前保护Windows目录已有存档，不能把B2结局档复制进去代替初始正常流程。
 
-执行已准备的启动器（此处尚未执行）：
+本次Editor用户存档的最终恢复点为：
+`Evidence/Chapter/ReopenedSession/20261203-024327`。
+
+主文件SHA-256：
+`6D348C08D6245D3D23A399153D5AEBCCC91A59DEF0AAB336D26EED29973822C6`。
+
+backup文件SHA-256：
+`4688827AF654B251A09058B8F28752EE2524772AFB73225DD6A19798C4FCD1F4`。
+
+已只读核对该目录的checkpoint-manifest.json和实际文件哈希。最终由root停止Play后恢复；2026-12-01的OriginalCheckpoint仅作为历史保留，不覆盖最新用户状态。
+
+准备好的启动器（本方案尚未执行）：
 
 ```powershell
-& 'D:\UNITY\SecondPersonUnity\Tools\Native\Start-PlayerForNativeCheck.ps1' -RunId 'native-01' -Width 1600 -Height 900
+& 'D:\UNITY\SecondPersonUnity\Tools\Native\Start-PlayerForNativeCheck.ps1' -RunId 'native-01' -Width 1920 -Height 1080
 ```
 
-它只向子进程传入 D 盘 TEMP/TMP 和 `-logFile`，不改账户目录或持久系统变量，不启用调试服务器。初始窗口以 Hidden 启动；随后使用 sky 返回的真实 Player Window 激活，进入可见交互。日志在 Windows/Evidence/native-native-01.log；启动记录含 exe SHA、PID、参数。图形窗口必须正常显示，不用 batchmode/nographics。1600×900 是方便桌面操作的实际渲染分辨率；如要求 1920×1080，启动参数改为对应值。
+该启动器将子进程TEMP/TMP和-logFile指向D盘，不改持久系统变量，不开启调试服务器。它初始以Hidden启动；后续通过CUA返回的真实Player应用窗口进入可见交互。确认画面正常显示，不能用batchmode/nographics替代。启动记录包含EXE哈希、PID和参数，日志位于Windows/Evidence。
 
-在 node_repl 初始化 `@oai/sky`，`list_windows` 后仅选择 app/path 确认属于新构建的 SecondPerson.exe 的唯一返回窗口，不能误选 Unity Editor、Hub 或标题同名的旧进程。再 activate_window、get_window_state。无需也不应关闭用户其他 Editor。
+通过CUA清单确认窗口属于本次构建的SecondPerson.exe，不能误选Unity Editor、Hub或同名旧程序。若当前接口不能让该窗口正常显示/接收输入，停止原生步骤并记录，保留其他工作成果。
 
-## 菜单与开场
+## 标题、开场与基线
 
-1. 观察标题截图。原生按 Down/Up 或 Tab 观察选中项变化，再 Return 激活一个可见按钮；这验证原生菜单键盘路径。不要依据未确认顺序盲按。
-2. 用正常按钮“开始新的记录”，再逐页 Return 走完三段开场，确认到办公室 Explore。新游戏默认相机 yaw 15°；方向判断用真实 checkpoint CameraYaw，不能把 W 一律认作世界 +Z。
-3. 原生 Escape 应打开普通暂停；点击“保存检查点”，看到保存提示。执行下面被动快照 baseline。工具只读真实存档并复制到新证据目录，不调用游戏保存函数、不改坐标。
-4. 若桌面用户也在使用键鼠，应约定当前仅 root 操作该窗口，避免将其他输入混入验收。
+1. 使用app.getAXStateAndScreenshot观察标题与当前选中项。
+2. 使用app.pressKey进行方向键/Tab导航，并用确认键激活已观察的按钮；键名按当前文档。不能按未经确认的按钮顺序盲操作。
+3. 正常“开始新的记录”，逐页走完开场，确认办公室Explore。默认相机yaw约15°，方向比较仍以真实存档值为准。
+4. 正常Esc进入Pause，app.click点击“保存检查点”，观察保存提示。
+5. 使用下列被动快照工具保存baseline；它只读/复制磁盘存档，不调用游戏保存函数，不改坐标。
 
 ```powershell
 & 'D:\UNITY\SecondPersonUnity\Tools\Native\Snapshot-PlayerCheckpoint.ps1' -Stage '00-baseline'
 ```
 
-## WASD 原生输入
+原生测试期间由同一操作者控制窗口，避免将别的输入记入验收。已获得用户本次测试授权时不重复请求。
 
-对每个 W/A/S/D 都采用同一短流程，初始办公室开阔点足够检验小位移，不必完整绕图：
+## WASD 与 Shift
 
-1. 当前暂停时快照为 before；点击“继续”，刷新看到 Explore。
-2. 原生 `sky.press_key({window: observedWindow, key:"w"})`，刷新。工具只有一次短按，不宣称持续时间。
-3. 原生 Escape；确认普通暂停，再正常点击“保存检查点”。取得 after 快照。
-4. 比较 before/after 坐标；W 与相机 forward 正点积，S 负点积，D 与 camera right 正点积，A 负点积。比较器保留世界 Δx/Δz 和相机坐标投影；只有 yaw 变化小于 2° 且对应位移大于 0.1 mm 才报告 directionConsistent。它不能独立证明输入来源，必须与 sky 动作记录共同使用。
-5. 方向与截图一致才记录通过；若人物面向反向，短按可能只转身，补少量同键短按并记录总次数。与墙/桌接触时移到正常开阔位置重试，不能改 transform。
+对W/A/S/D分别执行以下流程：
+
+1. Pause下取得before快照，正常点击“继续”，观察Explore。
+2. app.pressKey短按目标键，再刷新画面。
+3. 正常Esc、保存检查点，再取得after快照。
+4. 比较位移在相机forward/right上的投影：W前、S后、D右、A左。yaw变化小于2°且对应位移大于0.1mm才报告directionConsistent。
+5. 若短按只造成转身，补少量逐次观察的同键短按并记录总数；遇障碍时通过正常输入调整位置，不能写transform。
 
 ```powershell
 & 'D:\UNITY\SecondPersonUnity\Tools\Native\Snapshot-PlayerCheckpoint.ps1' -Stage '01-after-w'
-& 'D:\UNITY\SecondPersonUnity\Tools\Native\Compare-PlayerCheckpoints.ps1' `
-  -Before 'D:\UNITY\SecondPersonUnity\Evidence\NativeWindows\00-baseline\snapshot.json' `
-  -After 'D:\UNITY\SecondPersonUnity\Evidence\NativeWindows\01-after-w\snapshot.json' `
-  -Key W -OutputPath 'D:\UNITY\SecondPersonUnity\Evidence\NativeWindows\w-delta.json'
+& 'D:\UNITY\SecondPersonUnity\Tools\Native\Compare-PlayerCheckpoints.ps1' -Before 'D:\UNITY\SecondPersonUnity\Evidence\NativeWindows\00-baseline\snapshot.json' -After 'D:\UNITY\SecondPersonUnity\Evidence\NativeWindows\01-after-w\snapshot.json' -Key W -OutputPath 'D:\UNITY\SecondPersonUnity\Evidence\NativeWindows\w-delta.json'
 ```
 
-随后将 01-after-w 当作 A 的 before，依次使用唯一 Stage。无需恢复坐标或重写测试存档。Shift_L+w 可作为组合键能够接受的原生冒烟检查，但速度倍率仍必须有持续按住或逐帧采样，不能从一次短按判定 1.8 m/s。
+随后按实际保存顺序连续比较A/S/D。比较器只证明存档差值，原生输入来源必须同时有CUA动作记录。Shift+W只在当前文档明确支持组合键时测试，记录组合键是否响应；一次短按不能证明速度倍率。
 
-## Escape、Tab、交互与鼠标
+## 阻断、交互与画面
 
-- Escape：Explore → Pause；Pause 下短按 W，再保存，坐标应不变。另一次 Escape/“继续”返回调查。
-- Tab：Explore → 调查日志，正文/报告入口可见；日志下短按 W 后点击日志自身“保存检查点”，坐标不变；正常返回。
-- E：办公室初始手稿附近按 E，应打开现有真实手稿检视；不得直接调用 OpenObject。
-- 鼠标：在新截图确定的模型预览框内使用原生 sky.drag；看到真实模型旋转，再 sky.scroll；看到缩放变化。点击“重置视角”检查回到原始角度。鼠标坐标来自当前原生窗口截图，不能沿用 Editor 的 1920×1080像素坐标。
-- 检视下 W 应不移动；正常返回，再暂停保存，用坐标证明。检视本身会更新证据，资源仍不应被行走/阅读扣除。
-- 原生 F12 会经现有 RuntimeEvidence 保存真实玩家画面至 `Builds\Windows\Evidence\game-UTC.png`。按键后核对新文件创建时间和尺寸；该文件是游戏渲染截图，可与 sky 原生窗口截图互证。F12 文件按秒命名，连续截图需使用不同秒。
-- Escape/菜单切回调查后先观察相机是否突跳。当前源码已增加 3 帧过渡抑制；实测仍按当前构建行为记录。
+- Esc：Explore → Pause；Pause下短按W后再正常保存，位置应不变，正常返回探索。
+- Tab：Explore → 日志，正文和报告入口可见；日志下短按W，正常保存后检查位置不变。
+- E：初始手稿附近按E打开真实手稿检视；不调用OpenObject或直接按钮回调。
+- 检视：用当前原生app支持的鼠标能力验证模型旋转、缩放和“重置视角”。不支持的操作明确保留为待验证。
+- 检视下W应不移动；正常返回并保存后比较坐标。阅读证据可以变化，移动/阅读不应误扣资源。
+- F12：按下后核对Windows/Evidence中新建的game-UTC.png、时间及实际尺寸。该文件是玩家渲染画面，CUA窗口截图用于互证。
+- 关闭菜单后观察相机是否突跳，按实际构建行为记录。
 
-## 保存、退出、重启与续读
+## 保存、正常退出、重启续读
 
-1. 在正常 Explore 完成一次轻微位移，Esc → 保存检查点，快照 `20-before-exit`；保存其 SHA、PlayerPosition、CameraYaw/Pitch、资源、证据、ReportRevision。
-2. 普通暂停点“返回标题”，再标题点“退出”。观察该 Player 窗口消失，并只读确认启动记录的 PID 已退出。不要用进程 kill 代替正常退出通过。
-3. 以新的 RunId `native-02` 重启同一构建，重新 list_windows 选择新 Window，不能复用旧句柄。标题应有“继续上次的记录”。
-4. 原生 Return 或真实鼠标进入“继续上次的记录”，看到恢复提示和相同房间；不发送移动。Esc → 保存，再快照 `21-after-reload`。
-5. 用 Compare -Key None 比较位置、camera yaw、资源和报告版本。应近似相同；字节哈希可以因为其他序列化字段变化不同，不能只依赖 hash 判定恢复失败。若位置因有效性检查回安全点，应如实报告触发原因，不篡改存档补齐。
-6. 正常退出。记录独立 Player 日志中的异常/错误、两次退出状态、F12文件、sky动作及 before/after JSON。若需性能报告，让正常聚焦 Explore/Action累计至少60秒（不录制固定时钟）产生 frame-times-*.json，再看source、focusedFrames、分辨率；静置或窗口失焦的统计不冒充持续行走性能。
+1. Explore中正常移动一小段，Esc → 保存，快照20-before-exit。记录位置、相机、资源、证据和报告版本。
+2. Pause正常返回标题，标题正常“退出”。观察Player窗口消失，并只读核对本次启动PID退出。不能用kill代替正常退出通过。
+3. 用新RunId再次启动同一构建。重新取得CUA清单与应用对象，不能复用旧窗口。
+4. 正常“继续上次的记录”，未发送移动前观察恢复房间，再Esc → 保存，快照21-after-reload。
+5. Compare工具以Key None比较位置、相机yaw、资源与报告版本；另核对pitch、证据与报告内容。字节哈希变化不能单独判为恢复失败。
+6. 正常退出。记录两次启动/退出、Player日志、F12画面、CUA动作与存档快照。
 
-## 证据边界与工具状态
+性能另在正常聚焦Explore/Action累计至少60秒采样，不录制固定时钟。明确机器、输出分辨率、世界渲染比例、focusedFrames和实际帧时间。静置样本不冒充持续行走性能，恒定30fps视频不作性能证据。
 
-- 三个 PowerShell 工具仅通过语法解析；启动器未执行，真实 Windows 构建/原生键鼠验收由 root 后续执行。
-- 快照和比较器不写实际存档，不连接 Editor，不操作 UI；它们只写 D:\UNITY 下的新证据路径。
-- 原生 tap、跨帧 InputSystem hold、连续视频、逐帧性能是四种不同证据，最终报告各自标注。
-- 当前已通过引擎输入全 B 路线的结果：Evidence/Chapter/B2/validation-summary.json。
+## 结果归档
+
+原生短按、引擎跨帧hold、连续录像与实际性能分别归档。当前本文件仍是待执行方案，没有原生通过记录。最终报告须包含实际构建哈希、测试窗口、动作、前后存档和失败/恢复情况。
+
+被动快照与比较器只写D盘新证据，不改游戏存档。现有B2引擎完整路线与20.03秒动作录像可以引用，但不能替代本方案的Windows原生测试。

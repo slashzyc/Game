@@ -5,7 +5,7 @@ result={}
 for name in ['LinZhiyuan','Assistant']:
     path=ART/'Source'/(name+'_Materials.json');entries=json.loads(path.read_text(encoding='utf8'))
     for d in entries:
-        cutout=any(k in d['name'].lower() for k in ['short01','ponytail01','eyebrow','eyelash'])
+        cutout=any(k in d['name'].lower() for k in ['short01','ponytail01','eyebrow','eyelash','high-poly'])
         d['alphaClip']=cutout
         textures=d.get('textures',{})
         result[d['name']]={'name':d['name'],'baseColor':([1,1,1,1] if textures.get('Base Color','') else d['baseColor']),'metallic':d['metallic'],'roughness':d['roughness'],'baseColorTexture':textures.get('Base Color',''),'normalTexture':next((v for v in textures.values() if 'normal' in v.lower()),''),'alphaClip':cutout}

@@ -90,12 +90,15 @@ namespace SecondPerson.EditorTools
             string output=Path.GetFullPath("Builds/Windows/SecondPerson.exe");
             Directory.CreateDirectory(Path.GetDirectoryName(output));
             var e=new BuildEvidence{startedUtc=DateTime.UtcNow.ToString("O"),unityVersion=Application.unityVersion,scene=ScenePath,output=output};
+            // URP can cache the temporary Play-mode quality clone during shader preview.
+            // Recollect build assets from the restored project settings before preprocessing.
+            UnityEditor.Rendering.CoreBuildData.instance.Dispose();
             var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions{scenes=new[]{ScenePath},locationPathName=output,target=BuildTarget.StandaloneWindows64,options=BuildOptions.None});
             e.finishedUtc=DateTime.UtcNow.ToString("O");e.result=report.summary.result.ToString();
             e.totalErrors=report.summary.totalErrors;e.totalWarnings=report.summary.totalWarnings;e.bytes=report.summary.totalSize;e.seconds=report.summary.totalTime.TotalSeconds;e.exeExists=File.Exists(output);
             e.errors=report.steps.SelectMany(s=>s.messages).Where(m=>m.type==LogType.Error || m.type==LogType.Exception).Select(m=>m.content).ToArray();
             File.WriteAllText("Evidence/Chapter/windows-build.json",JsonUtility.ToJson(e,true));
-            if(report.summary.result!=BuildResult.Succeeded || !e.exeExists) throw new InvalidOperationException("Windows build failed; see Evidence/Chapter/windows-build.json");
+            if(report.summary.result!=BuildResult.Succeeded || report.summary.totalErrors != 0 || !e.exeExists) throw new InvalidOperationException("Windows build failed; see Evidence/Chapter/windows-build.json");
             Debug.Log("Complete chapter Windows build succeeded: "+output);
         }
     }

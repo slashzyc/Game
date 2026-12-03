@@ -20,7 +20,7 @@ try {
  $env:TEMP=$temp;$env:TMP=$temp
  $argsList=@('-screen-fullscreen','0','-screen-width',[string]$Width,'-screen-height',[string]$Height,'-logFile',('"'+$log+'"'))
  $process=Start-Process -FilePath $exe -WorkingDirectory $root -ArgumentList $argsList -WindowStyle Hidden -PassThru
- $result=[ordered]@{startedUtc=[DateTime]::UtcNow.ToString('O');exe=$exe;exeSha256=(Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash;pid=$process.Id;log=$log;temp=$temp;width=$Width;height=$Height;note='Use supported sky.list_windows and activate the returned Player window for native interactive verification. No Pipeline or input injection arguments enabled.'}
+ $result=[ordered]@{startedUtc=[DateTime]::UtcNow.ToString('O');exe=$exe;exeSha256=(Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash;pid=$process.Id;log=$log;temp=$temp;width=$Width;height=$Height;note='Use supported cua.getState/getApp and raise the observed Player window for native interactive verification. No Pipeline or input injection arguments enabled.'}
  $result|ConvertTo-Json -Depth 5|Set-Content -LiteralPath $launch -Encoding utf8
  $result|ConvertTo-Json -Depth 5
 } finally {$env:TEMP=$oldTemp;$env:TMP=$oldTmp}

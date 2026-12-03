@@ -10,7 +10,7 @@
 4. 录制到配置时长自动停止。产物为 Evidence/Recordings/SecondPerson_GameView_<UTC>.mp4 及 JSON。
 5. 使用下述脚本解码实际视频、检查时长、编码、尺寸、音轨并抽帧；检查帧内容与游戏声音，不能只看配置 JSON。
 
-`C:\Users\slash\AppData\Local\Programs\Python\Python312\python.exe Tools\Recording\verify_movie.py <D盘实际MP4路径>`
+`python Tools\Recording\verify_movie.py <D盘实际MP4路径>`
 
 核验工具与FFmpeg二进制位于 D:\UNITY\Tools\Media，来源、版本、许可和下载哈希保存在该目录。它们是开发核验工具，不随游戏运行包分发。
 
@@ -27,3 +27,9 @@
 - https://packages.unity.com/com.unity.recorder
 
 官方 Recorder 5.1.8 包下载 SHA-1：f6fc668ad39d29e26eaf475367a74d7b1cff0a07。已检查实际包中的 RecorderController、RecorderControllerSettings、MovieRecorderSettings 与 CoreEncoderSettings 实现。
+
+## 2026-12-02 动作片段核验
+
+本地 UTC 文件 SecondPerson_GameView_20261203_030455_043.mp4 已实际解码：20.03秒、1920×1080、H.264与AAC双声道，decodeExitCode=0，无解码错误。录制配置20秒并正常完成，输入记录 locomotion-revised-20261203-030447-962.json 中新游戏/走廊导航、W/S、短按左右反向、Shift快走与回到Idle均完成，无失败，结束时Game聚焦、Explore。
+
+该片段的连续动作观感仍待审核；固定30fps不表示实时性能，20秒片段也不代替60–90秒整章演示。原始视频和输入证据保留在本机Evidence目录，不随源码仓库上传。发布前所需数据见 Docs/RELEASE_PREPARATION.md。

@@ -5,7 +5,7 @@ records=json.loads((A/'Source/UnityMaterials.json').read_text())['materials'];ou
 for name in ['Director','Reviewer']:
  p=A/'Source'/(name+'_Materials.json')
  for d in json.loads(p.read_text()):
-  ts=d.get('textures',{});cut=any(k in d['name'].lower() for k in ['short04','short03','bob01','bob02','eyebrow','eyelash'])
+  ts=d.get('textures',{});cut=any(k in d['name'].lower() for k in ['short04','short03','bob01','bob02','eyebrow','eyelash','high-poly'])
   out[d['name']]=dict(name=d['name'],baseColor=d['baseColor'],metallic=d['metallic'],roughness=d['roughness'],baseColorTexture=ts.get('Base Color',''),normalTexture=next((v for v in ts.values() if 'normal' in v.lower()),''),alphaClip=cut,emission=0)
 for d in json.loads((A/'Source/ChapterMaterials.json').read_text())['materials']:out[d['name']]=d
 for d in out.values():

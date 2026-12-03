@@ -61,7 +61,7 @@
       "Base Color": "brown_eye.png",
       "AlphaMapTexture": "brown_eye.png"
     },
-    "alphaClip": false
+    "alphaClip": true
   },
   {
     "name": "LinZhiyuan_Body.male_casualsuit05",

@@ -3,7 +3,7 @@ Uses downloaded official MakeHuman MPFB source/assets; no account services.
 Run in Blender 4.5 LTS. Offline previews are explicitly labelled.
 """
 import bpy, sys, os, math, pathlib, shutil, json
-from mathutils import Vector, Matrix, Quaternion
+from mathutils import Vector, Matrix, Quaternion, Euler
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 WORK=ROOT.parent
 ART=ROOT/'Assets/SecondPerson/Art'
@@ -142,6 +142,13 @@ def original_identity(rig,name,height):
         if o.type=='MESH':
             vg=o.vertex_groups.new(name='mixamorig:Spine2');vg.add(list(range(len(o.data.vertices))),1,'REPLACE');mod=o.modifiers.new('Identity follows jacket','ARMATURE');mod.object=rig;o.parent=rig
     if name=='LinZhiyuan':
+        # Fit the rigid ID group to this jacket's chest plane (metres).
+        bpy.context.view_layer.update()
+        badge=objects[0]
+        center=sum((badge.matrix_world@v.co for v in badge.data.vertices),Vector())/len(badge.data.vertices)
+        rotation=Euler((math.radians(-9),0,math.radians(-21)),'XYZ').to_matrix().to_4x4()
+        fit=Matrix.Translation(center+Vector((0,.040*s,0)))@rotation@Matrix.Translation(-center)
+        for o in objects:o.matrix_world=fit@o.matrix_world
         objs=[]
         le=bone(rig,'LeftEye').head.copy();re=bone(rig,'RightEye').head.copy()
         y=min(le.y,re.y)-.038;z=(le.z+re.z)/2
@@ -150,7 +157,7 @@ def original_identity(rig,name,height):
         objs.append(lab.tube('GlassesBridge',[(re.x+.023,y,z+.003),(0,y-.004,z+.008),(le.x-.023,y,z+.003)],.0015,'SP_BrushedSteel'))
         for eye,sgn in [(le,1),(re,-1)]:objs.append(lab.tube('GlassesTemple',[(eye.x+sgn*.024,y,z),(eye.x+sgn*.043,y+.04,z),(eye.x+sgn*.043,y+.10,z-.005)],.0015,'SP_BrushedSteel'))
         for o in objs:
-            if o.type=='CURVE':bpy.context.view_layer.objects.active=o;o.select_set(True);bpy.ops.object.convert(target='MESH');o.select_set(False)
+            if o.type=='CURVE':bpy.ops.object.select_all(action='DESELECT');bpy.context.view_layer.objects.active=o;o.select_set(True);bpy.ops.object.convert(target='MESH');o=bpy.context.object;o.select_set(False)
             vg=o.vertex_groups.new(name='mixamorig:Head');vg.add(list(range(len(o.data.vertices))),1,'REPLACE');mod=o.modifiers.new('Glasses follow head','ARMATURE');mod.object=rig;o.parent=rig
 def render_preview(name,rig,close=False,side=0):
     # Preview camera and lights are excluded from the FBX; asset is same exported mesh.

@@ -4822,7 +4822,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2126707382726837979}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: "\u64CD\u4F5C\u7AD9\u4F4D"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14007,7 +14007,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3245773081915278028}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: "\u64CD\u4F5C\u7AD9\u4F4D"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17469,7 +17469,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6367914462642072508}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: "\u64CD\u4F5C\u7AD9\u4F4D"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19554,7 +19554,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8844506919866538094}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: "\u89C2\u5BDF\u4F4D\u7F6E"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -22789,8 +22789,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4463713745302893530}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.65, y: 0.81, z: 0.5}
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: -0.00000004371139}
+  m_LocalPosition: {x: 0.65, y: 0.86, z: 0.62}
   m_LocalScale: {x: 0.99999976, y: 1, z: 0.99999976}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -23406,7 +23406,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 473313174954486796}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: "\u89C2\u5BDF\u4F4D\u7F6E"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -32797,6 +32797,11 @@ MonoBehaviour:
   groundStickSpeed: 2.5
   stepLength: 0.6533
   fallRecoveryDistance: 3
+  turnInPlaceSpeed: 240
+  turnEnterAngle: 65
+  turnExitAngle: 30
+  turnCycleSeconds: 0.6
+  turnMinimumTime: 0.26
 --- !u!1 &6774322224907019067
 GameObject:
   m_ObjectHideFlags: 0
@@ -34429,7 +34434,7 @@ Transform:
   m_GameObject: {fileID: 7168240481571255814}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.6500001, y: 0.81, z: 0.5000001}
+  m_LocalPosition: {x: 0.6500001, y: 0.86, z: 0.62}
   m_LocalScale: {x: 0.99999976, y: 1, z: 0.99999976}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -36770,9 +36775,9 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7714813397944546575}
-  m_Text: "\u4F1A\u8BAE\u62A5\u544A\u5C1A\u672A\u63D0\u4EA4\n\n\u8BF7\u6838\u5BF9\u4E3B\u5F20\u3001\u652F\u6301\u6750\u6599\u3001\n\u9002\u7528\u9650\u5236\u4E0E\u8D23\u4EFB\u8BF4\u660E\u3002"
+  m_Text: "\u4F1A\u8BAE\u62A5\u544A\u5C1A\u672A\u63D0\u4EA4\n\u4E3B\u5F20\u4E0E\u8D23\u4EFB\u5F85\u786E\u8BA4\n\u6838\u5BF9\u652F\u6301\u6750\u6599\n\u8BF4\u660E\u9002\u7528\u9650\u5236\n\u5728\u6295\u5F71\u7EC8\u7AEF\u6574\u7406\u8349\u6848"
   m_OffsetZ: 0
-  m_CharacterSize: 0.0042563486
+  m_CharacterSize: 0.014593198
   m_LineSpacing: 1
   m_Anchor: 0
   m_Alignment: 0
@@ -40546,7 +40551,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1252926320935079111}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: "\u89C2\u5BDF\u4F4D\u7F6E"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45745,6 +45750,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 6178065327422710063, guid: d8cd9c29fdb466d4ab00dff0ff408ed0, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 6214708030514203575, guid: d8cd9c29fdb466d4ab00dff0ff408ed0, type: 3}
       propertyPath: m_Layer
       value: 8
@@ -45853,6 +45862,7 @@ MonoBehaviour:
   target: {fileID: 0}
   weight: 0
   lookTarget: {fileID: 0}
+  forwardLean: 0
 --- !u!4 &1860896755419833412 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d8cd9c29fdb466d4ab00dff0ff408ed0, type: 3}

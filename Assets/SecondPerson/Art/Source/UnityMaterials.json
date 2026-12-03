@@ -54,7 +54,7 @@
       "roughness": 0.699999988079071,
       "baseColorTexture": "brown_eye.png",
       "normalTexture": "",
-      "alphaClip": false
+      "alphaClip": true
     },
     {
       "name": "LinZhiyuan_Body.male_casualsuit05",
@@ -420,7 +420,7 @@
       "roughness": 0.699999988079071,
       "baseColorTexture": "brown_eye.png",
       "normalTexture": "",
-      "alphaClip": false
+      "alphaClip": true
     },
     {
       "name": "Assistant_Body.male_casualsuit01",
@@ -623,7 +623,7 @@
       "roughness": 0.699999988079071,
       "baseColorTexture": "brown_eye.png",
       "normalTexture": "",
-      "alphaClip": false,
+      "alphaClip": true,
       "emission": 0
     },
     {
@@ -788,7 +788,7 @@
       "roughness": 0.699999988079071,
       "baseColorTexture": "brown_eye.png",
       "normalTexture": "",
-      "alphaClip": false,
+      "alphaClip": true,
       "emission": 0
     },
     {

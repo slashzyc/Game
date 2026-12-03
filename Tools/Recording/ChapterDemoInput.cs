@@ -8,6 +8,7 @@ using System.Reflection;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+using UnityEditor;
 using UnityEngine;
 using SecondPerson;
 using SecondPerson.UnityRuntime;
@@ -23,6 +24,8 @@ public static class ChapterDemoInput
     static bool ownsCapture;
     static string movieBase;
     static string evidenceFile;
+
+    public static object Ready() => new { ready = true, requires = "ChapterInputIsolation, current ChapterInputDriver, and normal fresh Explore at (0,7.2). Run(90) records the demonstration." };
 
     public static async Task<object> Run(int seconds = 90)
     {
@@ -55,6 +58,15 @@ public static class ChapterDemoInput
             captureStart.Invoke(null, new object[] { (float)seconds });
             ownsCapture = true; movieBase = (string)captureOutput.GetValue(null);
             Mark("Recorder started", new { seconds, movieBase });
+            if (!Application.isFocused)
+            {
+                var game = Resources.FindObjectsOfTypeAll<EditorWindow>().Single(w => w.GetType().FullName == "UnityEditor.GameView");
+                game.Focus();
+                await Input("one-time existing Game tab focus after Recorder setup", "wait", new { frames = 6 });
+                Require(Application.isFocused, "Game tab focus did not restore actual application focus; no repeated focus stealing.");
+            }
+            if (session.Phase == InputPhase.Pause) await Click("继续");
+            Require(Application.isFocused && session.Phase == InputPhase.Explore, "Recorder setup did not return to focused normal exploration.");
             await Walk("cross laboratory doorway", -2.3f, 7.2f);
             await Walk("laboratory centre aisle", -5.7f, 7.2f);
             await Walk("approach sensor rack", -7.6f, 8.3f);
@@ -139,7 +151,7 @@ public static class ChapterDemoInput
     static void Require(bool condition, string message) { if (!condition) throw new InvalidOperationException(message); }
     static object Snapshot()
     {
-        return new { frame = Time.frameCount, gameTime = Time.timeAsDouble, phase = session.Phase.ToString(),
+        return new { frame = Time.frameCount, gameTime = Time.timeAsDouble, focused = Application.isFocused, phase = session.Phase.ToString(),
             position = session.player.transform.position.ToString("F4"), yaw = session.orbit.yaw, pitch = session.orbit.pitch,
             camera = session.outputCamera.transform.position.ToString("F4"), cinematic = session.orbit.cinematic,
             sensor = session.Model.State.SensorLocation.ToString(), outcome = session.Model.State.Outcome.ToString(),

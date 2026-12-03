@@ -4,6 +4,8 @@
 
 这是正在开发和实机验收的 **Unity 源工程**。完整场景与交互已经接入，人物步行、转身和停步正在按反馈修订；当前提交不表示所有路线、Windows 独立程序和新动作均已验收通过。已执行项目与待完成项目见 [测试报告](Docs/TEST_REPORT.md)。
 
+源码仓库已可从 [GitHub · slashzyc/Game](https://github.com/slashzyc/Game) 下载；Windows 独立运行包已完成零错误构建，原生操作与最终画面仍待验收。
+
 ## 克隆后打开
 
 1. 使用 **Unity 6000.3.29f1**，与 [ProjectVersion.txt](ProjectSettings/ProjectVersion.txt) 一致。构建 Windows 时安装对应 Windows Build Support；不要自动升级 Editor 或包版本。

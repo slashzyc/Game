@@ -23,3 +23,11 @@ Common/Audio 的房间底噪、脚步、纸张、设备、门与界面反馈由�
 主要人物和家具为导入网格；ArchitecturalMesh 负责有厚度、倒角的墙地顶等建筑部件。ChapterWorldBuilder.Build 打开已保存完整场景，不覆盖人工修改；显式 Rebuild 会先保存场景与 Prefab 备份再重建。
 
 Unity、Blender、素材、技能、构建、录像和临时输出均位于 D:\UNITY。官方 Unity 技能来源与固定版本见 D:\UNITY\Skills\installation.json。媒体核验使用独立放在 D:\UNITY\Tools\Media 的 imageio-ffmpeg 工具，其来源与许可记录在该目录，未将该工具打包进游戏。
+
+## 本轮人物修订（2026-12-02）
+
+主角一侧镜圈原有Head顶点权重但缺少Armature modifier，现已补齐；重新导入后场景和Prefab统一人物图层。四人眼球的透明角膜外层原被当作不透明材质，现根据原RGBA贴图启用Alpha Clip，虹膜与瞳孔在Unity诊断近景中可见。诊断相机图仅用于定位材质，不冒充正常玩家截图。
+
+胸牌四部件整体贴近夹克并顺应衣面倾角；源模型中心间距由约44毫米降至约4–8毫米。七套动画经FBX回读核对保持不变。最终主角FBX SHA-256为`FCCFCB75D793FC0883E899C5C41D8A356A93F9B12A51A72AFE6487CF4D736D55`，可编辑Blender源SHA-256为`50FB39E13F6F56BB902F5F8045ABD917B7AED79A3AE285AFFE84003F3549B986`。正常游玩中的最新胸牌观感仍须按测试报告的待验项目复核。
+
+主角Blender源打包14张已许可贴图，助手源的13张贴图使用项目内相对路径；两者不再依赖临时动作目录。人物生成器和材质配方同步修复。`Tools/Locomotion`中的只读眼部、镜架和诊断近景工具不编入玩家游戏。

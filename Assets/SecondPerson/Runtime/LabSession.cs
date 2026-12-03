@@ -564,6 +564,7 @@ namespace SecondPerson.UnityRuntime
             ActionResult result = null;
             player.SetPose("Reach");
             contact.target = item.contactPoint; contact.lookTarget = item.contactPoint;
+            contact.forwardLean = item.stableId == "signing_table" ? 25f : 0f;
             while (t < duration)
             {
                 player.Tick(Vector2.zero, 0, false, false);

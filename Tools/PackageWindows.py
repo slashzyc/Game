@@ -12,6 +12,7 @@ if not check["passed"]:
     raise SystemExit("Windows player packaging refused:\n" + "\n".join(check["issues"]))
 notice=out/'Licenses'; notice.mkdir(exist_ok=True)
 for src,name in [
+ (root/'Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt','LiberationSans-OFL.txt'),
  (root/'Assets/SecondPerson/Common/Fonts/OFL-NotoSansSC.txt','OFL-NotoSansSC.txt'),
  (root/'Assets/SecondPerson/Art/Licenses/MakeHuman-CC0-1.0.txt','MakeHuman-CC0-1.0.txt'),
  (root/'Assets/SecondPerson/Art/Licenses/OriginalChapterAudio.md','OriginalChapterAudio.md'),
