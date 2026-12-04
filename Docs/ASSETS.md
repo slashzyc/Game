@@ -31,3 +31,8 @@ Unity、Blender、素材、技能、构建、录像和临时输出均位于 D:\U
 胸牌四部件整体贴近夹克并顺应衣面倾角；源模型中心间距由约44毫米降至约4–8毫米。七套动画经FBX回读核对保持不变。最终主角FBX SHA-256为`FCCFCB75D793FC0883E899C5C41D8A356A93F9B12A51A72AFE6487CF4D736D55`，可编辑Blender源SHA-256为`50FB39E13F6F56BB902F5F8045ABD917B7AED79A3AE285AFFE84003F3549B986`。正常游玩中的最新胸牌观感仍须按测试报告的待验项目复核。
 
 主角Blender源打包14张已许可贴图，助手源的13张贴图使用项目内相对路径；两者不再依赖临时动作目录。人物生成器和材质配方同步修复。`Tools/Locomotion`中的只读眼部、镜架和诊断近景工具不编入玩家游戏。
+## 科幻行动改版（2026-12-04）
+
+新增动画专用 FBX `Assets/SecondPerson/Art/Animations/Run/LinZhiyuan.fbx`。`Tools/Art/build_run_animation.py` 从现有角色源骨架生成独立 0.6 秒原地奔跑循环，包含屈肘、反向摆臂、膝部回收和身体前倾；导出文件附带现有 CC0 来源的 `LinZhiyuan_Body` 蒙皮网格，作为骨架绑定姿态参考；实际游戏只使用其中的 Run 动画片段，场景角色网格及旧接触动画保持原资产。仅导出骨架时缺少 BindPose，曾使 Unity Humanoid 重定向后的位移异常；保留绑定参考后需经完整循环与独立包画面验收。
+
+六区服务墙板、设备外壳、导轨与照明构件由 `ChapterScifiArtPass.cs` 原创生成。第一人称任务的仪器、开关、连接件和纸面图形由 `FirstPersonTask.Art.cs` 绘制。界面参考作品的官方展示仅用于层级与氛围研究；没有提取《底特律：变人》或《半条命》的商业素材。

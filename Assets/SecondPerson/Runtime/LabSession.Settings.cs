@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Linq;
 using TMPro;
@@ -50,7 +50,7 @@ namespace SecondPerson.UnityRuntime
                     view.Option("无边框全屏 · 桌面分辨率", () => ChangeDisplay(true, GamePreferences.WindowWidth, GamePreferences.WindowHeight), style: Screen.fullScreenMode == FullScreenMode.FullScreenWindow ? ChoiceStyle.Primary : ChoiceStyle.Secondary);
                     break;
                 case SettingsPage.Look:
-                    view.Present("操作与设置 / 视角", "找到顺手的视角", "WASD 移动 · 左 Shift 快走\nE 查看或交互 · Tab 日志\nR 或鼠标中键：重置视角\n\n灵敏度即时应用。默认 1.00 倍，调低可放慢视角移动。");
+                    view.Present("操作与设置 / 视角", "找到顺手的视角", "WASD 移动 · 左右 Shift 奔跑\nE 查看或交互 · Tab 日志\n任务中：鼠标拖动 / A、D 调整 / 保持 E\nR 或鼠标中键：重置视角\n\n灵敏度即时应用。默认 1.00 倍，调低可放慢视角移动。");
                     SettingsSlider("鼠标灵敏度", .25f, 3, GamePreferences.LookSensitivity, false, value => value.ToString("0.00") + " 倍", value => GamePreferences.SetLookSensitivity(Mathf.Round(value * 100) / 100));
                     view.Option("Y 轴反转：" + (GamePreferences.InvertLookY ? "开启" : "关闭"), () => ChangeSetting(() => GamePreferences.SetInvertLookY(!GamePreferences.InvertLookY), true));
                     view.Option("恢复默认视角操作", () => ChangeSetting(GamePreferences.ResetLookControls, true));
@@ -147,10 +147,10 @@ namespace SecondPerson.UnityRuntime
             if (templateImage) { background.sprite = templateImage.sprite; background.type = UnityEngine.UI.Image.Type.Sliced; }
             var caption = SettingsLabel("名称", row, title, UiPalette.Paper);
             caption.rectTransform.anchorMin = new Vector2(0, 1); caption.rectTransform.anchorMax = new Vector2(.64f, 1);
-            caption.rectTransform.offsetMin = new Vector2(20, -52); caption.rectTransform.offsetMax = new Vector2(0, -10);
+            caption.rectTransform.offsetMin = new Vector2(20, largeText ? -60 : -52); caption.rectTransform.offsetMax = new Vector2(0, -10);
             var valueLabel = SettingsLabel("数值", row, format(current), UiPalette.Accent); valueLabel.alignment = TextAlignmentOptions.MidlineRight;
             valueLabel.rectTransform.anchorMin = new Vector2(.64f, 1); valueLabel.rectTransform.anchorMax = new Vector2(1, 1);
-            valueLabel.rectTransform.offsetMin = new Vector2(0, -52); valueLabel.rectTransform.offsetMax = new Vector2(-20, -10);
+            valueLabel.rectTransform.offsetMin = new Vector2(0, largeText ? -60 : -52); valueLabel.rectTransform.offsetMax = new Vector2(-20, -10);
             var track = SettingsRect("滑杆", row); track.anchorMin = Vector2.zero; track.anchorMax = new Vector2(1, 0); track.offsetMin = new Vector2(18, 12); track.offsetMax = new Vector2(-18, 58);
             var hitArea = track.gameObject.AddComponent<UnityEngine.UI.Image>(); hitArea.color = Color.clear;
             var rail = SettingsRect("轨道", track); rail.anchorMin = new Vector2(0, .5f); rail.anchorMax = new Vector2(1, .5f); rail.offsetMin = new Vector2(12, -4); rail.offsetMax = new Vector2(-12, 4);

@@ -17,7 +17,7 @@ internal static class AcceptanceRoutes
 {
  static LabSession s;static ReportWorkbench board;
  static List<object> actions;static string folder;static DateTime started;
- public static object Describe(){return new{operations=new[]{"Office","A","B","CPrepare","CFinish"},requires="Explicit standalone acceptance profiles; engine virtual input only"};}
+ public static object Describe(){return new{operations=new[]{"Office","A","B","CPrepare","CFinish","CResumeVerify"},requires="Explicit standalone acceptance profiles; engine virtual input only"};}
  static void Need(bool ok,string message){if(!ok)throw new InvalidOperationException(message);}
  public static async Task<object> Run(string operation)
  {
@@ -28,7 +28,7 @@ internal static class AcceptanceRoutes
   object before=State();string result="failed",failure=null;
   try
   {
-   if(operation=="Office")await Office();else if(operation=="B")await RouteB();else if(operation=="A")await RouteA();else if(operation=="CPrepare")await PrepareC();else if(operation=="CFinish")await FinishC();else throw new ArgumentException("Office, A, B, CPrepare or CFinish required.");
+   if(operation=="Office")await Office();else if(operation=="B")await RouteB();else if(operation=="A")await RouteA();else if(operation=="CPrepare")await PrepareC();else if(operation=="CFinish")await FinishC();else if(operation=="CResumeVerify")await FinishC(false);else throw new ArgumentException("Office, A, B, CPrepare, CFinish or CResumeVerify required.");
    result="passed_engine_virtual_input_segment";
   }
   catch(Exception e){failure=e.ToString();try{await Capture("FAILED-actual-state");}catch(Exception screenshot){actions.Add(new{captureFailure=screenshot.ToString()});}}
@@ -193,14 +193,14 @@ internal static class AcceptanceRoutes
   await Report("click-label",new{label="关闭工作台"});Need(s.Phase==InputPhase.Journal,"Journal report did not return to journal.");await Key("Escape","Explore");await Key("Escape","Pause");await Click("保存检查点","Pause");
   string saved=CopyCheckpoint("partial-checkpoint.json");File.Copy(saved,Path.Combine(target,"disk-before-restart.json"),true);
   File.WriteAllText(Path.Combine(target,"restart-manifest.json"),JsonConvert.SerializeObject(RestartManifest(),Formatting.Indented));
-  actions.Add(new{requiredNextStep="The EXE exits after this segment. Launch the same executable with CFinish and the same isolated save/settings profiles."});
+  actions.Add(new{requiredNextStep="The EXE exits after this segment. Launch the same executable with CResumeVerify (workspace only) or CFinish (legacy route), using the same isolated save/settings profiles."});
  }
- static async Task FinishC()
+ static async Task FinishC(bool continueRoute=true)
  {
-  Need(s.Phase==InputPhase.Title,"CFinish must start in a newly started Player scene's title menu.");
+  Need(s.Phase==InputPhase.Title,"CFinish/CResumeVerify must start in a newly started Player scene's title menu.");
   JObject manifest=JObject.Parse(File.ReadAllText(Path.Combine(PartialFolder(),"restart-manifest.json")));
   using(var process=System.Diagnostics.Process.GetCurrentProcess())Need((int)manifest["processId"]!=process.Id&&(string)manifest["processStartedUtc"]!=process.StartTime.ToUniversalTime().ToString("O"),"C did not cross an actual EXE process restart.");
-  Need((string)manifest["buildAssemblySha256"]==FileHash(Path.Combine(Application.dataPath,"Managed","Assembly-CSharp.dll")),"CPrepare/CFinish did not use the same final build.");
+  Need((string)manifest["buildAssemblySha256"]==FileHash(Path.Combine(Application.dataPath,"Managed","Assembly-CSharp.dll")),"C restart did not use the same final build.");
   Need((string)manifest["saveProfile"]==CheckpointStore.ActiveProfile&&(string)manifest["settingsProfile"]==GamePreferences.Profile,"C restart used different isolated profiles.");
   Need((string)manifest["checkpointPath"]==Path.Combine(CheckpointStore.DirectoryPath,"chapter1-checkpoint.json")&&(string)manifest["checkpointSha256"]==FileHash(Path.Combine(CheckpointStore.DirectoryPath,"chapter1-checkpoint.json")),"C checkpoint bytes changed between processes.");
   await Click("继续上次的记录","Explore");
@@ -211,6 +211,12 @@ internal static class AcceptanceRoutes
   Need(JToken.DeepEquals(expected,actual),"Partial workspace differs after actual EXE restart: "+new JObject{["expected"]=expected,["actual"]=actual});
   File.WriteAllText(Path.Combine(PartialFolder(),"after.json"),actual.ToString(Formatting.Indented));await Capture("partial-draft-restored-new-scene");
   await Report("click-label",new{label="关闭工作台"});await Key("Escape","Explore");
+  if(!continueRoute)
+  {
+   Need(s.Model.State.Outcome==ChapterOutcome.None&&s.Model.State.ReportRevision==0&&s.Model.State.SubmittedReportRevision==-1,"Workspace-only resume advanced or submitted the incomplete report.");
+   actions.Add(new{assertion="Unfinished report restored across a real process restart; no legacy route executed",previousProcessId=(int)manifest["processId"],previousBuildAssemblySha256=(string)manifest["buildAssemblySha256"],expectedCheckpointSha256=(string)manifest["checkpointSha256"],currentProcess=RestartManifest(),workspace=actual,phase=s.Phase.ToString()});
+   return;
+  }
   await Way(4.0f,0f);await Way(0,0);await ArchiveEntrance();await Way(-3.25f,-8.4f);await Inspect("raw_logs");
   await Click("保留原始日志，禁止覆盖","Inspect");Need(s.Model.State.RawLogsPreserved,"Normal preserve-logs action was not recorded.");await Capture("original-logs-preserved");await Click("返回调查","Explore");
   await Way(-3,-7.2f);await Way(0,-7.2f);await Meeting("C");

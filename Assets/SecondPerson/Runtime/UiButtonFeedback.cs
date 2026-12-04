@@ -16,12 +16,15 @@ namespace SecondPerson.UnityRuntime
             style=value; button=GetComponent<UnityEngine.UI.Button>();
             var image=(UnityEngine.UI.Image)button.targetGraphic;
             bool primary=style==ChoiceStyle.Primary;
-            image.color=primary?UiPalette.Accent:style==ChoiceStyle.Quiet||style==ChoiceStyle.Back?UiPalette.Alpha(UiPalette.Raised,.28f):UiPalette.Raised;
-            label.color=primary?UiPalette.Ink:UiPalette.Paper;
+            image.sprite=null; image.type=UnityEngine.UI.Image.Type.Simple; image.color=Color.white;
+            label.color=button.interactable?UiPalette.Paper:UiPalette.Disabled;
+            label.characterSpacing=.65f;
             var colors=button.colors;
-            colors.normalColor=Color.white; colors.highlightedColor=new Color(1.14f,1.14f,1.12f,1); colors.selectedColor=colors.highlightedColor;
-            colors.pressedColor=new Color(.76f,.85f,.83f,1); colors.disabledColor=new Color(.48f,.52f,.54f,.7f); colors.fadeDuration=.12f;
+            colors.normalColor=primary?UiPalette.Hex("173C50"):style==ChoiceStyle.Quiet||style==ChoiceStyle.Back?UiPalette.Alpha(UiPalette.Raised,.36f):UiPalette.Alpha(UiPalette.Raised,.88f);
+            colors.highlightedColor=UiPalette.Selected; colors.selectedColor=UiPalette.Selected;
+            colors.pressedColor=UiPalette.Hex("32647A"); colors.disabledColor=UiPalette.Hex("101B23"); colors.fadeDuration=.12f;
             button.colors=colors;
+            if(focusMark) focusMark.color=primary?UiPalette.Accent:UiPalette.Warm;
             UpdateFocus();
         }
         void Awake() { button=GetComponent<UnityEngine.UI.Button>(); UpdateFocus(); }
@@ -49,6 +52,11 @@ namespace SecondPerson.UnityRuntime
             }
         }
         public void OnDeselect(BaseEventData e) { selected=false; UpdateFocus(); }
-        void UpdateFocus() { if(focusMark) focusMark.enabled=(hovered||selected) && (!button||button.interactable); }
+        void UpdateFocus()
+        {
+            bool enabled=!button||button.interactable;
+            if(focusMark) focusMark.enabled=(hovered||selected||style==ChoiceStyle.Primary) && enabled;
+            if(label) label.color=enabled?UiPalette.Paper:UiPalette.Disabled;
+        }
     }
 }

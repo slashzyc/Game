@@ -181,6 +181,17 @@
           "action": "ResetView",
           "isComposite": false,
           "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "54fc7e65-74c1-4755-8585-d83af0b8a30a",
+          "path": "<Keyboard>/rightShift",
+          "interactions": "",
+          "processors": "",
+          "groups": "KeyboardMouse",
+          "action": "Fast",
+          "isComposite": false,
+          "isPartOfComposite": false
         }
       ]
     },

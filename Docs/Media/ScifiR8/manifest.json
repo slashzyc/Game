@@ -1,0 +1,157 @@
+{
+  "build": "scifi-20261204-r8",
+  "buildAssemblySha256": "67182C4CB55803B76D5C8911C92AC62821F58A20F9F60B2DB5B70446C57F322E",
+  "method": "Unmodified full-resolution PNG copies from actual Windows standalone acceptance captures.",
+  "images": [
+    {
+      "file": "01-office-native-1080.png",
+      "title": "办公室：当前行动与原生画质",
+      "caption": "1920×1080、100% 世界渲染、标准字。正常探索机位保留主任务、资源、目标标记与 E 入口。",
+      "source": "Builds/ReviewRelease/scifi-20261204-r8/Evidence/Acceptance/acceptance-scifi-r8-final-quality/20261204-070150-218-Quality/office-1920x1080-100.png",
+      "width": 1920,
+      "height": 1080,
+      "largeText": false,
+      "sha256": "DC7013E1A6DFC6341280380B6EB0DA309B4E92B3F5525A465CB2646E96821C5F",
+      "buildAssemblySha256": "67182C4CB55803B76D5C8911C92AC62821F58A20F9F60B2DB5B70446C57F322E"
+    },
+    {
+      "file": "02-corridor-navigation.png",
+      "title": "中央走廊：方向与距离",
+      "caption": "跨房间导航指向实验室，当前行动、距离和移动键位保持清楚。",
+      "source": "Builds/ReviewRelease/scifi-20261204-r8/Evidence/Acceptance/acceptance-scifi-r8-final-scific/20261204-070336-310-ScifiC/0048-corridor-service-spine.png",
+      "width": 1280,
+      "height": 720,
+      "largeText": false,
+      "buildAssemblySha256": "67182C4CB55803B76D5C8911C92AC62821F58A20F9F60B2DB5B70446C57F322E",
+      "sha256": "D7B7B4B73AF3D0B0BD40020D980C238A1CBEFF3ABB718687EA78F1F3821EDDE7"
+    },
+    {
+      "file": "03-laboratory-results.png",
+      "title": "实验室：装置与结果",
+      "caption": "正常探索机位中的实验装置与下一步任务；此路线的采样结果明确保留尚未消除的偏差。",
+      "source": "Builds/ReviewRelease/scifi-20261204-r8/Evidence/Acceptance/acceptance-scifi-r8-final-scific/20261204-070336-310-ScifiC/0179-laboratory-repeated-scan-committed.png",
+      "width": 1280,
+      "height": 720,
+      "largeText": false,
+      "buildAssemblySha256": "67182C4CB55803B76D5C8911C92AC62821F58A20F9F60B2DB5B70446C57F322E",
+      "sha256": "5ECF7D01FEE68D3903F8534A13C155D4A563AAE89868F1E79C529E4E7188C8B8"
+    },
+    {
+      "file": "04-control-station.png",
+      "title": "控制室：校准台与电源",
+      "caption": "校准目标、E 入口和现场仪器，保持自由探索视角。",
+      "source": "Builds/ReviewRelease/scifi-20261204-r8/Evidence/Acceptance/acceptance-scifi-r8-final-scific/20261204-070336-310-ScifiC/0102-control-calibration-power.png",
+      "width": 1280,
+      "height": 720,
+      "largeText": false,
+      "buildAssemblySha256": "67182C4CB55803B76D5C8911C92AC62821F58A20F9F60B2DB5B70446C57F322E",
+      "sha256": "CA720B428663EC8B22A5465C8B27B84FDB33C3E1417F5B17D64F1FF778E12B38"
+    },
+    {
+      "file": "05-archive-records.png",
+      "title": "档案室：保留原始材料",
+      "caption": "研究资源用尽后仍有明确的材料保留行动和介质入口。",
+      "source": "Builds/ReviewRelease/scifi-20261204-r8/Evidence/Acceptance/acceptance-scifi-r8-final-scific/20261204-070336-310-ScifiC/0234-archive-records-source-table.png",
+      "width": 1280,
+      "height": 720,
+      "largeText": false,
+      "buildAssemblySha256": "67182C4CB55803B76D5C8911C92AC62821F58A20F9F60B2DB5B70446C57F322E",
+      "sha256": "8E9FA4F590FCEC5A3607BEF6BCCD55515DDD8DEFD460A710595C4CB358D29244"
+    },
+    {
+      "file": "06-meeting-projection.png",
+      "title": "会议室：当前报告摘要",
+      "caption": "C 类已提交报告的正常会议机位：保留意见、延后署名和材料责任；全文由终端查看。",
+      "source": "Builds/ReviewRelease/scifi-20261204-r8/Evidence/Acceptance/acceptance-scifi-r8-final-scific/20261204-070336-310-ScifiC/0289-projection-current-C.png",
+      "width": 1280,
+      "height": 720,
+      "largeText": false,
+      "buildAssemblySha256": "67182C4CB55803B76D5C8911C92AC62821F58A20F9F60B2DB5B70446C57F322E",
+      "sha256": "1E10ED90F4F1373F4EF695D1800983A369674B5623B722F31E4380EA158E0AAA"
+    },
+    {
+      "file": "07-manuscript-first-person.png",
+      "title": "第一人称：复核第三行",
+      "caption": "拖动负号补齐局部公式，纸面、目标槽、说明和取消入口同时可见。",
+      "source": "Builds/ReviewRelease/scifi-20261204-r8/Evidence/Acceptance/acceptance-scifi-r8-final-scific/20261204-070336-310-ScifiC/0036-task-Manuscript-first-person.png",
+      "width": 1280,
+      "height": 720,
+      "largeText": false,
+      "buildAssemblySha256": "67182C4CB55803B76D5C8911C92AC62821F58A20F9F60B2DB5B70446C57F322E",
+      "sha256": "FF26B25EBA3D171930406D9C4F110F7837E4EB4D388627CF9FACA351E05BEDB8"
+    },
+    {
+      "file": "08-calibration-first-person.png",
+      "title": "第一人称：参考读数归零",
+      "caption": "参考读数已归零，尚待保持 E 固定修正；底部保留鼠标和 A/D 调整说明。",
+      "source": "Builds/ReviewRelease/scifi-20261204-r8/Evidence/Acceptance/acceptance-scifi-r8-final-scific/20261204-070336-310-ScifiC/0112-calibration-zero-before-commit.png",
+      "width": 1280,
+      "height": 720,
+      "largeText": false,
+      "buildAssemblySha256": "67182C4CB55803B76D5C8911C92AC62821F58A20F9F60B2DB5B70446C57F322E",
+      "sha256": "4B7F3E7848B19ED18249BE302354DE4118DF8CE13F6340588BC8456C2B6BFC43"
+    },
+    {
+      "file": "09-boundary-first-person.png",
+      "title": "第一人称：标记实测区间",
+      "caption": "292—302 K 目标区间与刻度端点对齐，范围外仍标为待验证。",
+      "source": "Builds/ReviewRelease/scifi-20261204-r8/Evidence/Acceptance/acceptance-scifi-r8-final-scific/20261204-070336-310-ScifiC/0267-task-Boundary-first-person.png",
+      "width": 1280,
+      "height": 720,
+      "largeText": false,
+      "buildAssemblySha256": "67182C4CB55803B76D5C8911C92AC62821F58A20F9F60B2DB5B70446C57F322E",
+      "sha256": "BC0255DC2BBA13C5586203060282EBD5418E316D09A2775F38BA415238DA1E8A"
+    },
+    {
+      "file": "10-report-workspace.png",
+      "title": "报告工作台：证据与责任",
+      "caption": "同包 C 路线已提交工作区，显示限制材料、责任记录、已选主张和提交状态；长卡片内容保留滚动。",
+      "source": "Builds/ReviewRelease/scifi-20261204-r8/Evidence/Acceptance/acceptance-scifi-r8-final-scific/20261204-070336-310-ScifiC/Reports/report-20261204-070709-225/04-submitted-C.png",
+      "width": 1280,
+      "height": 720,
+      "largeText": false,
+      "buildAssemblySha256": "67182C4CB55803B76D5C8911C92AC62821F58A20F9F60B2DB5B70446C57F322E",
+      "sha256": "1AFAAA7B48FF91726FFACE030BC7B0894DBB59377120AAF472F9FFFDAE028B3B"
+    },
+    {
+      "file": "11-signature-first-person.png",
+      "title": "第一人称：最终署名",
+      "caption": "A 路线的委托说明、连续起落笔区与取消入口；此帧尚未完成最终划线。",
+      "source": "Builds/ReviewRelease/scifi-20261204-r8/Evidence/Acceptance/acceptance-scifi-r8-final-scifia/20261204-070839-399-ScifiA/0303-signature-before-full-stroke.png",
+      "width": 1280,
+      "height": 720,
+      "largeText": false,
+      "buildAssemblySha256": "67182C4CB55803B76D5C8911C92AC62821F58A20F9F60B2DB5B70446C57F322E",
+      "sha256": "60D5A61B50DBA7E9197A37113BA39D0B3DF0A35710DE416DD56D914F3B0CCCCC"
+    },
+    {
+      "file": "12-settings-large.png",
+      "title": "设置：大字与视角控制",
+      "caption": "1920×1080 大字模式，灵敏度、Y 轴反转、视角重置说明与返回入口完整。",
+      "source": "Builds/ReviewRelease/scifi-20261204-r8/Evidence/Acceptance/acceptance-scifi-r8-final-quality/20261204-070150-218-Quality/ScifiLayout/026-1920x1080-large-settings-controls.png",
+      "width": 1920,
+      "height": 1080,
+      "largeText": true,
+      "sha256": "67975679C391F9F1C1CA79E1FF2E4B0385D5573DCA4474985AA5EA80CF2C74C8",
+      "buildAssemblySha256": "67182C4CB55803B76D5C8911C92AC62821F58A20F9F60B2DB5B70446C57F322E"
+    }
+  ],
+  "videos": [
+    {
+      "file": "scifi-movement-final.mp4",
+      "metadata": "scifi-movement-final.json",
+      "sha256": "12FD23B7CF536AD671B67C41AD020785EBE9B0E26871628F98FC2AC4CBFECC11",
+      "metadataSha256": "4BDB10BD1BDF0C145BD7ED462A8EA2B353BE9FD96FC0277A610CDC9B42A98CA5",
+      "source": "Builds/ReviewRelease/scifi-20261204-r8/Evidence/Acceptance/acceptance-scifi-r8-final-motion/20261204-070040-391-Motion/motion-frame-sequence.json",
+      "sourceSha256": "4D037312BCB45E4069F69B1D679A94E27DC7A264599FAE49758B93C0CFF11038",
+      "frames": 418,
+      "decodedFrames": 418,
+      "width": 1280,
+      "height": 720,
+      "actualCapturedSpanSeconds": 42.9925711,
+      "audio": false,
+      "buildAssemblySha256": "67182C4CB55803B76D5C8911C92AC62821F58A20F9F60B2DB5B70446C57F322E",
+      "limits": "Approximately 10 Hz actual Player frame samples replayed at their recorded timestamps. H.264 lossy encoding; no interpolation, cropping or scaling. Not native-rate, audio, or performance evidence."
+    }
+  ]
+}

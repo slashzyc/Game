@@ -35,12 +35,13 @@ internal static class AcceptanceVisuals
         folder=AcceptanceRun.RunDirectory;Need(Path.GetFullPath(folder).StartsWith(@"D:\UNITY\",StringComparison.OrdinalIgnoreCase),"Evidence must remain under D:/UNITY.");
         Directory.CreateDirectory(folder);actions.Clear();comparisons.Clear();string failure=null;var started=DateTime.UtcNow;
         var host=new GameObject("Explicit visual acceptance frame sampler");sampler=host.AddComponent<AcceptanceVisualFrameSampler>();sampler.Session=session;sampler.Folder=folder;
-        try{await Fresh();if(mode=="Quality")await Quality();else await Motion();}
+        try{await Fresh();if(mode=="Quality"){await Quality();actions.Add(new{layout=await AcceptanceScifiLayout.Run()});}else await Motion();}
         catch(Exception e){failure=e.ToString();try{await Capture("FAILED-visual-state");}catch(Exception capture){actions.Add(new{captureFailure=capture.Message});}}
         finally
         {
             sampler.CaptureMotion=false;sampler.Measure=false;
             Write("visual-frame-samples.json",sampler.Frames);Write("motion-frame-sequence.json",sampler.Images);
+            Write("motion-pose-samples.json",sampler.Poses);
             UnityEngine.Object.Destroy(host);
         }
         string result=Path.Combine(folder,"visual-result.json");
@@ -166,12 +167,28 @@ internal static class AcceptanceVisuals
             turningFrames=samples.Count(s=>s.turning),sideCollisionFrames=samples.Count(s=>s.sideCollision),leftSupportMaximum=samples.Length>0?samples.Max(s=>s.leftSupport):0,rightSupportMaximum=samples.Length>0?samples.Max(s=>s.rightSupport):0,source="QueueStateEvent on isolated acceptance keyboard; ordinary dynamic player update"});
         Need(session.player.ActualPlanarSpeed<.12f,"Released movement did not settle: "+name);
     }
+    static void ValidateSprintPose()
+    {
+        // These read-only guards catch displaced/undrawable animation, not artistic gait quality.
+        // Keep the ordinary input and the independent full-frame visual review.
+        var running=sampler.Poses.Where(p=>p.marker=="sprint-and-stop"&&p.speed>1.5f).ToArray();
+        var fullSpeed=running.Where(p=>p.speed>2.8f).ToArray();
+        var invalid=running.Where(p=>!p.posePlausible||!p.viewportVisible||!p.bodyDrawable||p.actorHidden).ToArray();
+        actions.Add(new{assertion="sprint pose and render eligibility",runningFrames=running.Length,fullSpeedFrames=fullSpeed.Length,invalidFrames=invalid.Length,
+            maximumBoneDistance=running.Length>0?running.Max(p=>p.maximumBoneDistance):0,
+            firstFailures=invalid.Take(8).ToArray(),
+            thresholds="Every end-of-frame sample above 1.5 m/s: six required bones finite and within 3 m of controller; hips 0.45..1.50 m, head 1.10..2.30 m, feet -0.15..1.20 m relative to root; head at least 0.30 m above hips. Head/hips/feet must project inside the game viewport. At least one enabled, visible, camera-layer-eligible body SkinnedMeshRenderer must intersect the game camera frustum, with bounds near the controller. At least five frames above 2.8 m/s.",
+            scope="Read-only end-of-frame humanoid world pose and actual game-camera render eligibility. Does not prove visible pixels, foot contact, natural gait or attachment quality; original screenshots still require visual review."});
+        Need(fullSpeed.Length>=5,"Sprint never supplied five full-speed pose samples above 2.8 m/s.");
+        Need(invalid.Length==0,"Sprint character pose/render guard failed in "+invalid.Length+" frames; first: "+(invalid.Length>0?invalid[0].failure:"none")+". See motion-pose-samples.json and original frames.");
+    }
     static async Task Motion()
     {
         await OpenSettings();await Display(1280,720);await Preset(2);await Resume();await Way(4,0);await Way(0,0);await Way(0,-5);await Aim(0,24);await Segment("align-before-recording",1.0,.7,Key.W);
         Directory.CreateDirectory(Path.Combine(folder,"motion-frames"));sampler.CaptureMotion=true;sampler.Measure=true;sampler.Marker="standing-baseline";await Seconds(.7,true);
         await Segment("slow-walk-and-stop",1.2,.75,Key.W);
-        await Segment("fast-walk-and-stop",1.4,.75,Key.W,Key.LeftShift);
+        await Segment("sprint-and-stop",1.4,.75,Key.W,Key.LeftShift);
+        ValidateSprintPose();
         await Segment("turn-left-90",.75,.75,Key.A);
         await Segment("turn-right-180",.9,.75,Key.D);
         await Segment("short-left",.09,.75,Key.A);
@@ -202,12 +219,75 @@ internal sealed class AcceptanceVisualFrameSampler : MonoBehaviour
     public bool Measure,CaptureMotion;
     public readonly List<Frame> Frames=new List<Frame>();
     public readonly List<object> Images=new List<object>();
+    public readonly List<Pose> Poses=new List<Pose>();
+    Animator poseAnimator;
+    Transform[] poseBones;
+    SkinnedMeshRenderer[] poseRenderers;
     long previous;
     double nextImage;
     readonly FrameTiming[] timing=new FrameTiming[1];
     public sealed class Frame
     {
         public int frame;public double realtime,milliseconds,cpuMs,gpuMs;public string marker,phase;public bool eligible,captureIo,turning,sideCollision,actorHidden;public float speed,leftSupport,rightSupport;public float[] playerPosition;
+    }
+    public sealed class Pose
+    {
+        public int frame,drawableBodyRenderers,visibleBodyRenderers;
+        public double realtime;
+        public string marker,phase,failure;
+        public float speed,maximumBoneDistance;
+        public bool posePlausible,viewportVisible,bodyDrawable,actorHidden;
+        public float[] root,hips,head,leftFoot,rightFoot,leftHand,rightHand,hipsViewport,headViewport,leftFootViewport,rightFootViewport;
+    }
+    static bool Finite(float f){return !float.IsNaN(f)&&!float.IsInfinity(f);}
+    static bool Finite(Vector3 p){return Finite(p.x)&&Finite(p.y)&&Finite(p.z);}
+    static float[] Point(Vector3 p){return new[]{p.x,p.y,p.z};}
+    static bool InViewport(Camera camera,Vector3 p)
+    {
+        return Finite(p)&&p.z>camera.nearClipPlane&&p.z<camera.farClipPlane&&p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1;
+    }
+    Pose ReadPose()
+    {
+        var motor=Session.player;var camera=Session.outputCamera;var a=motor?motor.animator:null;
+        var pose=new Pose{frame=Time.frameCount,realtime=Time.realtimeSinceStartupAsDouble,marker=Marker,phase=Session.Phase.ToString(),
+            speed=motor?motor.ActualPlanarSpeed:0,actorHidden=Session.orbit.LocalActorHidden};
+        if(!motor||!camera||!a||!a.isHuman){pose.failure="Required player, game camera or humanoid Animator missing.";return pose;}
+        if(poseAnimator!=a||poseBones==null)
+        {
+            poseAnimator=a;
+            poseBones=new[]{a.GetBoneTransform(HumanBodyBones.Hips),a.GetBoneTransform(HumanBodyBones.Head),
+                a.GetBoneTransform(HumanBodyBones.LeftFoot),a.GetBoneTransform(HumanBodyBones.RightFoot),
+                a.GetBoneTransform(HumanBodyBones.LeftHand),a.GetBoneTransform(HumanBodyBones.RightHand)};
+            poseRenderers=(motor.visual?motor.visual:motor.transform).GetComponentsInChildren<SkinnedMeshRenderer>(true);
+        }
+        if(poseBones.Any(b=>!b)){pose.failure="One of hips/head/feet/hands is absent from the humanoid skeleton.";return pose;}
+        Vector3 root=motor.transform.position;var positions=poseBones.Select(b=>b.position).ToArray();
+        pose.root=Point(root);pose.hips=Point(positions[0]);pose.head=Point(positions[1]);pose.leftFoot=Point(positions[2]);pose.rightFoot=Point(positions[3]);pose.leftHand=Point(positions[4]);pose.rightHand=Point(positions[5]);
+        bool finite=Finite(root)&&positions.All(Finite);
+        pose.maximumBoneDistance=finite?positions.Max(p=>Vector3.Distance(p,root)):float.PositiveInfinity;
+        float hips=positions[0].y-root.y,head=positions[1].y-root.y,left=positions[2].y-root.y,right=positions[3].y-root.y;
+        pose.posePlausible=finite&&pose.maximumBoneDistance<=3&&hips>=.45f&&hips<=1.5f&&head>=1.1f&&head<=2.3f&&head-hips>=.3f&&left>=-.15f&&left<=1.2f&&right>=-.15f&&right<=1.2f;
+        var viewport=positions.Take(4).Select(p=>camera.WorldToViewportPoint(p)).ToArray();
+        pose.hipsViewport=Point(viewport[0]);pose.headViewport=Point(viewport[1]);pose.leftFootViewport=Point(viewport[2]);pose.rightFootViewport=Point(viewport[3]);
+        pose.viewportVisible=viewport.All(p=>InViewport(camera,p));
+        var planes=GeometryUtility.CalculateFrustumPlanes(camera);
+        foreach(var renderer in poseRenderers)
+        {
+            if(!renderer||!renderer.enabled||!renderer.gameObject.activeInHierarchy||renderer.forceRenderingOff||!renderer.sharedMesh||renderer.sharedMaterials.Length==0
+                ||renderer.shadowCastingMode==UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly||(camera.cullingMask&(1<<renderer.gameObject.layer))==0)continue;
+            Bounds bounds=renderer.bounds;
+            // Ignore small attachment meshes; the body, not a surviving badge, must remain drawable.
+            if(!Finite(bounds.center)||!Finite(bounds.size)||bounds.size.y<.6f||bounds.size.magnitude>4||Vector3.Distance(bounds.center,root)>3)continue;
+            pose.drawableBodyRenderers++;
+            if(renderer.isVisible&&GeometryUtility.TestPlanesAABB(planes,bounds))pose.visibleBodyRenderers++;
+        }
+        pose.bodyDrawable=pose.visibleBodyRenderers>0;
+        var reasons=new List<string>();
+        if(!pose.posePlausible)reasons.Add("Humanoid pose outside the physical envelope; maximum root-to-bone distance="+pose.maximumBoneDistance.ToString("F3"));
+        if(!pose.viewportVisible)reasons.Add("Head/hips/feet do not all project inside the game viewport");
+        if(!pose.bodyDrawable)reasons.Add("No visible drawable body mesh inside the game camera frustum");
+        if(pose.actorHidden)reasons.Add("Orbit camera intentionally suppressed the actor");
+        pose.failure=string.Join("; ",reasons);return pose;
     }
     public void ResetClock(){previous=0;}
     void Update()
@@ -226,14 +306,18 @@ internal sealed class AcceptanceVisualFrameSampler : MonoBehaviour
         while(true)
         {
             yield return new WaitForEndOfFrame();
-            if(!CaptureMotion||!Session||Time.realtimeSinceStartupAsDouble<nextImage)continue;
+            if(!CaptureMotion||!Session)continue;
+            // Sample after Animator/LateUpdate and the actual game render, including frames between JPEG captures.
+            // This does not touch transforms, animation state, mesh data or the input path.
+            var pose=ReadPose();Poses.Add(pose);
+            if(Time.realtimeSinceStartupAsDouble<nextImage)continue;
             nextImage=Time.realtimeSinceStartupAsDouble+.10;int frame=Time.frameCount;double time=Time.realtimeSinceStartupAsDouble;string marker=Marker;var watch=Stopwatch.StartNew();
             AcceptanceRun.CapturePendingUntilFrame=Mathf.Max(AcceptanceRun.CapturePendingUntilFrame,frame+3);
             string path=Path.Combine(Folder,"motion-frames",Images.Count.ToString("00000")+"-f"+frame.ToString("000000")+".jpg");Texture2D texture=null;
             try
             {
                 texture=ScreenCapture.CaptureScreenshotAsTexture();File.WriteAllBytes(path,texture.EncodeToJPG(90));
-                Images.Add(new{path,frame,realtime=time,marker,width=texture.width,height=texture.height,captureEncodeWriteMilliseconds=watch.Elapsed.TotalMilliseconds,actorHidden=Session.orbit.LocalActorHidden,phase=Session.Phase.ToString(),source="actual full composited frame at WaitForEndOfFrame; no crop, rescale or diagnostic camera"});
+                Images.Add(new{path,frame,realtime=time,marker,width=texture.width,height=texture.height,captureEncodeWriteMilliseconds=watch.Elapsed.TotalMilliseconds,actorHidden=Session.orbit.LocalActorHidden,phase=Session.Phase.ToString(),pose,source="actual full composited frame at WaitForEndOfFrame; no crop, rescale or diagnostic camera"});
             }
             catch(Exception e){CaptureFailure=e.ToString();CaptureMotion=false;}
             finally{if(texture)Destroy(texture);}

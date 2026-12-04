@@ -50,3 +50,11 @@ __pycache__/
 /Tools/ChapterFlowTests/latest-results.txt
 /Tools/PortablePathsTests/latest-results.txt
 /Tools/InstallUnityDTemp.cmd
+/Tools/MissionTests/latest-results.txt
+# Superseded local previews; the final gallery is ScifiR8.
+/Docs/Media/ScifiR5/
+
+/Docs/Media/ScifiR6/
+
+# Local video encoding manifest; publish the MP4 and its evidence JSON instead.
+/Docs/Media/ScifiR8/*.ffconcat

@@ -75,10 +75,11 @@ namespace SecondPerson.EditorTools
             var tree=locomotion.motion as BlendTree;
             if(!tree)throw new InvalidOperationException("Existing Locomotion BlendTree required.");
             tree.blendType=BlendTreeType.Simple1D;tree.blendParameter="Speed";tree.useAutomaticThresholds=false;
+            var run=AssetDatabase.LoadAllAssetsAtPath("Assets/SecondPerson/Art/Animations/Run/LinZhiyuan.fbx").OfType<AnimationClip>().FirstOrDefault(c=>c.name=="Run");
             tree.children=new[]{
                 new ChildMotion{motion=idle,threshold=0,timeScale=1},
                 new ChildMotion{motion=walk,threshold=1.4f,timeScale=1},
-                new ChildMotion{motion=walk,threshold=1.8f,timeScale=1.8f/1.4f}
+                new ChildMotion{motion=run?run:walk,threshold=run?3.2f:1.8f,timeScale=run?1:1.8f/1.4f}
             };
             var turnState=states.Single(s=>s.state.name=="Turn").state;
             var turnTree=turnState.motion as BlendTree;
