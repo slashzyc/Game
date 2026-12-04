@@ -1,0 +1,125 @@
+{
+  "stage": "final",
+  "createdUtc": "2026-12-04T07:16:58.1706017Z",
+  "sourceSequence": "D:\\UNITY\\SecondPersonUnity\\Builds\\ReviewRelease\\scifi-20261204-r8\\Evidence\\Acceptance\\acceptance-scifi-r8-final-motion\\20261204-070040-391-Motion\\motion-frame-sequence.json",
+  "sourceSequenceSha256": "4D037312BCB45E4069F69B1D679A94E27DC7A264599FAE49758B93C0CFF11038",
+  "movie": "D:\\UNITY\\SecondPersonUnity\\Docs\\Media\\ScifiR8\\scifi-movement-final.mp4",
+  "movieSha256": "12FD23B7CF536AD671B67C41AD020785EBE9B0E26871628F98FC2AC4CBFECC11",
+  "originalFramesPreserved": true,
+  "frames": 418,
+  "decodedFrames": 418,
+  "width": 1280,
+  "height": 720,
+  "firstSourceRealtime": 23.995186900680274,
+  "lastSourceRealtime": 66.98775800068027,
+  "actualCapturedSpanSeconds": 42.9925711,
+  "sampledIntervalSeconds": {
+    "minimum": 0.10039050000000316,
+    "median": 0.1030342000000104,
+    "maximum": 0.13136360000000025
+  },
+  "timestampPrecisionSeconds": 0.001,
+  "verifiedMaximumTimestampErrorSeconds": 0.0006443999999987682,
+  "audio": false,
+  "source": "Actual composited Windows Player JPEG frames and their recorded realtime values.",
+  "purpose": "Watch the motion sequence at its recorded elapsed-time pace for visual review.",
+  "limits": "Approximately 10 Hz sampled frames, including capture/encoding overhead; not a native-rate video, smoothness test, audio test, or performance measurement. Each frame is held until the next recorded timestamp. No motion interpolation, rescaling, cropping or inserted frames. Final-frame tail is the image input timebase (about 1 ms), not an additional measured interval. H.264 is lossy; original JPEG evidence remains authoritative.",
+  "markers": [
+    {
+      "name": "aligned-door-return-navigation",
+      "frames": 44,
+      "firstRealtime": 62.557203500680274,
+      "lastRealtime": 66.98775800068027
+    },
+    {
+      "name": "cross-office-door",
+      "frames": 34,
+      "firstRealtime": 50.60613040068027,
+      "lastRealtime": 54.00588570068027
+    },
+    {
+      "name": "cross-office-door-aligned-view",
+      "frames": 34,
+      "firstRealtime": 59.053992100680276,
+      "lastRealtime": 62.45452230068027
+    },
+    {
+      "name": "door-aligned-view-setup",
+      "frames": 5,
+      "firstRealtime": 58.539324500680266,
+      "lastRealtime": 58.95080090068028
+    },
+    {
+      "name": "door-return-navigation",
+      "frames": 43,
+      "firstRealtime": 54.10999120068027,
+      "lastRealtime": 58.43729860068028
+    },
+    {
+      "name": "forward-and-abrupt-release",
+      "frames": 19,
+      "firstRealtime": 33.67913780068027,
+      "lastRealtime": 35.53354080068027
+    },
+    {
+      "name": "navigation-to-office-door",
+      "frames": 48,
+      "firstRealtime": 45.630777600680275,
+      "lastRealtime": 50.502887700680276
+    },
+    {
+      "name": "navigation-to-wall",
+      "frames": 69,
+      "firstRealtime": 35.63632410068027,
+      "lastRealtime": 42.64259040068027
+    },
+    {
+      "name": "push-against-solid-wall",
+      "frames": 28,
+      "firstRealtime": 42.74557350068027,
+      "lastRealtime": 45.527645800680276
+    },
+    {
+      "name": "short-left",
+      "frames": 8,
+      "firstRealtime": 32.03063750068027,
+      "lastRealtime": 32.75171630068027
+    },
+    {
+      "name": "short-right",
+      "frames": 8,
+      "firstRealtime": 32.85463340068027,
+      "lastRealtime": 33.57632210068027
+    },
+    {
+      "name": "slow-walk-and-stop",
+      "frames": 19,
+      "firstRealtime": 24.71639120068027,
+      "lastRealtime": 26.57019360068027
+    },
+    {
+      "name": "sprint-and-stop",
+      "frames": 21,
+      "firstRealtime": 26.673035100680274,
+      "lastRealtime": 28.734249600680272
+    },
+    {
+      "name": "standing-baseline",
+      "frames": 7,
+      "firstRealtime": 23.995186900680274,
+      "lastRealtime": 24.61267760068027
+    },
+    {
+      "name": "turn-left-90",
+      "frames": 15,
+      "firstRealtime": 28.83703110068027,
+      "lastRealtime": 30.279736000680273
+    },
+    {
+      "name": "turn-right-180",
+      "frames": 16,
+      "firstRealtime": 30.38219810068027,
+      "lastRealtime": 31.927563100680274
+    }
+  ]
+}

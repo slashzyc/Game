@@ -6,7 +6,12 @@ using UnityEditor.Build.Reporting;
 using UnityEngine;
 public static class BuildReviewRelease {
  public static object Run(string name){
-  if(EditorApplication.isPlayingOrWillChangePlaymode||EditorApplication.isCompiling)throw new InvalidOperationException("Stop Play and finish compilation first");
+  if(EditorApplication.isPlayingOrWillChangePlaymode||EditorApplication.isCompiling||EditorApplication.isUpdating||EditorUtility.scriptCompilationFailed)throw new InvalidOperationException("Stop Play and finish successful import/compilation first");
+  foreach(bool editor in new[]{false,true}) {
+   var sources=Directory.GetFiles("Assets/SecondPerson","*.cs",SearchOption.AllDirectories).Where(p=>p.Replace('\\','/').Contains("/Editor/")==editor).ToArray();
+   string assembly=Path.Combine("Library","ScriptAssemblies",editor?"Assembly-CSharp-Editor.dll":"Assembly-CSharp.dll");
+   if(sources.Any(p=>File.GetLastWriteTimeUtc(p)>File.GetLastWriteTimeUtc(assembly)))throw new InvalidOperationException("Newer source has not reached the compiled Editor assemblies. Refresh and finish compilation before building.");
+  }
   if(string.IsNullOrEmpty(name)||name.Any(c=>!char.IsLetterOrDigit(c)&&c!='-'&&c!='_'))throw new ArgumentException("Simple version directory required");
   string output=Path.GetFullPath(Path.Combine("Builds","ReviewRelease",name));
   if(Directory.Exists(output))throw new IOException("Preserve previous build; use fresh name");

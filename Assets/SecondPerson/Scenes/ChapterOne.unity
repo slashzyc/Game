@@ -936,6 +936,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 242.28
       objectReference: {fileID: 0}
+    - target: {fileID: 2525531195071016915, guid: 80a99da6375bcf94e9cf87086e2c683f, type: 3}
+      propertyPath: fastSpeed
+      value: 3.2
+      objectReference: {fileID: 0}
     - target: {fileID: 2869533907429005010, guid: 80a99da6375bcf94e9cf87086e2c683f, type: 3}
       propertyPath: m_Layer
       value: 8

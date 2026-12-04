@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Text;
 using UnityEngine;
@@ -80,6 +80,13 @@ namespace SecondPerson.UnityRuntime
         void Update()
         {
             if (Model == null) return;
+            UpdateMissionGuidance();
+            if (TaskOn)
+            {
+                player.Tick(Vector2.zero, orbit.yaw, false, false);
+                if (pause.WasPressedThisFrame()) Resume();
+                return;
+            }
             if (HandleCheckpointRecoveryInput()) return;
             if (chapter && chapter.workbench && chapter.workbench.IsOpen)
             { player.Tick(Vector2.zero, orbit.yaw, false, false); return; }
@@ -186,6 +193,7 @@ namespace SecondPerson.UnityRuntime
             CloseReportSilently();
             CancelContact();
             Model = new ChapterModel();
+            if (chapter) Model.RecordFieldOperation("sequence");
             ResetChapterWorkspace();
             openingComplete = false;
             openingPage = 0;
@@ -242,10 +250,11 @@ namespace SecondPerson.UnityRuntime
 
         public void Resume()
         {
+            bool fromTask = CancelFieldTask();
             CancelContact();
             inspection.Close();
             view.Hide();
-            orbit.ResetView();
+            if (!fromTask) orbit.ResetView();
             SetPhase(InputPhase.Explore);
             waitForNeutralInput = true;
             ignoreLookUntilFrame = Time.frameCount + 3;
@@ -255,6 +264,7 @@ namespace SecondPerson.UnityRuntime
         void OpenObject(Interactable item)
         {
             nearest = item;
+            if (TryOpenMissionInteraction(item)) return;
             inspection.Close();
             if (item.kind == InteractionKind.Assistant)
             { DialogueCharacter(item.stableId == "director" || item.stableId == "reviewer" ? item.stableId : "assistant"); return; }
@@ -283,7 +293,8 @@ namespace SecondPerson.UnityRuntime
                         view.Option("取出 S-17", delegate { BeginContact(item, Model.TakeSensor); });
                     break;
                 case InteractionKind.Calibration:
-                    view.Option("设置校准修正量", Calibration);
+                    if (chapter && Model.State.Calibrated) view.Option("现场复核参考零点", ReviewCalibration);
+                    else view.Option("设置校准修正量", Calibration);
                     view.Option("记录误差，保留未校准状态", delegate { Result(Model.DiscloseError()); });
                     break;
                 case InteractionKind.Socket:
@@ -326,6 +337,7 @@ namespace SecondPerson.UnityRuntime
 
         void Calibration()
         {
+            if (chapter) { StartCalibrationTask(MissionObject("calibration_station")); return; }
             SetPhase(InputPhase.Experiment);
             inspection.Close();
             view.Present("S-17  /  校准", "抵消已知偏差", "参考值  0.00    当前读数  +0.02\n\n" + ChapterCatalog.ModeGuidance(Model.State.Collaboration) + "\n\n这只是在校正仪器，不是证明材料理论。确认成功的校准消耗 1 个研究时段；重复确认不扣费。");
@@ -345,6 +357,7 @@ namespace SecondPerson.UnityRuntime
 
         void ReviewCalibration()
         {
+            if (chapter) { StartCalibrationTask(MissionObject("calibration_station"), true); return; }
             view.Present("操作复核", "正偏差与负修正", "参考输入为零，仪表却读出 +0.02。下列哪一项能够说明校正关系？\n\n完成这次复核消耗 1 个研究时段。它不代表理解完整理论。");
             view.Option("读数 + 修正量 = 参考值，所以修正量为 −0.02", delegate { Result(Model.ReviewOperation("calibration", 1)); });
             view.Option("系统建议这样做，因此无需知道关系", delegate { Result(Model.ReviewOperation("calibration", 0)); });
@@ -369,7 +382,7 @@ namespace SecondPerson.UnityRuntime
             int cost = ChapterModel.ExperimentTimeCost(range, sampling);
             int sampleCost = ChapterModel.ExperimentSampleCost(range, sampling);
             view.Present("追加验证  /  游戏内简化模型", "限定这次测量", "测试范围与采样安排共同决定证据覆盖和不确定性。相同配置与仪器状态产生相同读数。\n\n范围：" + (range == TestRange.Core ? "核心区间 292—302 K" : "扩展区间 286—308 K") + "\n采样：" + (sampling == SamplingPlan.Single ? "单次扫描" : "重复扫描（3次）") + "\n\n确认后使用 " + cost + " 个时段、" + sampleCost + " 份样本。\n目前剩余 " + Model.State.TimeSlots + " 个时段、" + Model.State.Samples + " 份样本。\n\n" + (Model.State.PowerOn ? "供电已接入。" : "尚未接入备用电源。") + (Model.State.SensorLocation == SensorPosition.Installed ? "S-17 已安装。" : "S-17 尚未安装。"));
-            view.ReplaceBody(view.body.text + "\n\n" + ExperimentGuidance());
+            view.ReplaceBody(view.body.text + "\n\n校准后的重复采样可支持本轮有限范围署名。单次扫描与已披露的偏差仍会保留，但不能替代重复验证。\n\n" + ExperimentGuidance());
             view.Option("切换测试范围", delegate { range = range == TestRange.Core ? TestRange.Extended : TestRange.Core; Experiment(); });
             view.Option("切换采样安排", delegate { sampling = sampling == SamplingPlan.Single ? SamplingPlan.Repeated : SamplingPlan.Single; Experiment(); });
             view.Option("协作方式：" + ChapterCatalog.ModeTitle(Model.State.Collaboration), delegate { Collaboration(Experiment); });
@@ -377,6 +390,7 @@ namespace SecondPerson.UnityRuntime
             string request = Guid.NewGuid().ToString("N");
             view.Option("确认配置并运行", delegate
             {
+                if (chapter) { StartMeasurementTask(range, sampling, Model.State.Collaboration, request); return; }
                 ActionResult result = Model.RunExperiment(range, sampling, Model.State.Collaboration, request);
                 if (result.Success && result.Changed) sound.Play(sound.equipment);
                 Result(result);
@@ -390,7 +404,7 @@ namespace SecondPerson.UnityRuntime
         {
             SetPhase(InputPhase.Journal);
             inspection.Close();
-            StringBuilder b = new StringBuilder("取得传感器 → 校准或披露误差 → 安装 → 供电 → 选择配置 → 追加测试\n阅读、查看记录和思考不消耗研究时段。\n\n");
+            StringBuilder b = new StringBuilder("复核手稿 → 领取工作单 → 取出传感器 → 校准与供电 → 安装采样 → 原始档案 → 报告与署名\n阅读、查看记录和思考不消耗研究时段。\n\n");
             foreach (string id in Model.State.Evidence)
             {
                 EvidenceCard card = ChapterCatalog.FindEvidence(id);
@@ -413,7 +427,7 @@ namespace SecondPerson.UnityRuntime
             CancelContact();
             inspection.Close();
             SetPhase(InputPhase.Pause);
-            view.Present("暂停", "签字之前", "WASD 移动  ·  鼠标视角  ·  Shift 快走\nE 交互  ·  Tab 日志  ·  Esc 返回或暂停\nR 或鼠标中键重置视角\n\n查看模型时在模型区域拖动旋转，滚轮缩放。");
+            view.Present("暂停", "签字之前", "WASD 移动  ·  鼠标视角  ·  Shift 奔跑\nE 交互  ·  Tab 日志  ·  Esc 返回或暂停\nR 或鼠标中键重置视角\n\n查看模型时在模型区域拖动旋转，滚轮缩放。");
             view.Option("继续", Resume);
             view.Option("保存检查点", delegate { Save(true); });
             if (CheckpointStore.Exists) view.Option("读取检查点", Load);
@@ -485,6 +499,7 @@ namespace SecondPerson.UnityRuntime
 
         void CancelContact()
         {
+            CancelFieldTask();
             if (action != null) { StopCoroutine(action); action = null; }
             if (contact) { contact.weight = 0; contact.target = null; contact.lookTarget = null; }
             if (player) player.SetPose("Locomotion");

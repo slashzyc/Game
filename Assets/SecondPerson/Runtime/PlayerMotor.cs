@@ -6,7 +6,7 @@ namespace SecondPerson.UnityRuntime
     {
         public Transform visual;
         public Animator animator;
-        public float walkSpeed=1.4f, fastSpeed=1.8f, turnSpeed=420f;
+        public float walkSpeed=1.4f, fastSpeed=3.2f, turnSpeed=420f;
         public LayerMask groundMask=1;
         [Header("Visual ground fit")]
         [Tooltip("Offsets only the visual model to compensate for CharacterController skin clearance. Collision and saved world positions are unchanged.")]
@@ -14,7 +14,7 @@ namespace SecondPerson.UnityRuntime
         [Header("Grounded locomotion")]
         public float acceleration=3.8f,deceleration=5.6f,turnSmoothTime=.12f;
         public float gravity=9.81f,terminalSpeed=25f,groundStickSpeed=2.5f;
-        public float stepLength=.6533f,fallRecoveryDistance=3f;
+        public float stepLength=.6533f,runStepLength=.96f,runAcceleration=4.8f,runDeceleration=7.2f,fallRecoveryDistance=3f;
         [Header("Planted turning")]
         public float turnInPlaceSpeed=240f,turnEnterAngle=65f,turnExitAngle=30f;
         public float turnCycleSeconds=.6f,turnMinimumTime=.26f;
@@ -30,6 +30,7 @@ namespace SecondPerson.UnityRuntime
         public bool IsGrounded {get;private set;}
         public float ActualPlanarSpeed {get;private set;}
         public float TurnRate {get;private set;}
+        public bool IsSprinting {get{return ActualPlanarSpeed>walkSpeed+.35f;}}
         public System.Action Footstep;
         void Awake()
         {
@@ -83,7 +84,9 @@ namespace SecondPerson.UnityRuntime
             float alignment=Mathf.SmoothStep(0,1,Mathf.InverseLerp(145,25,angle));
             float wantedSpeed=(fast?fastSpeed:walkSpeed)*wish.magnitude*alignment;
             Vector3 target=reversing||turningInPlace?Vector3.zero:(wish.sqrMagnitude>0?wish.normalized*wantedSpeed:Vector3.zero);
-            planarVelocity=Vector3.MoveTowards(planarVelocity,target,(target.magnitude<speed?deceleration:acceleration)*dt);
+            float brake=Mathf.Lerp(deceleration,runDeceleration,Mathf.InverseLerp(walkSpeed,fastSpeed,speed));
+            float gain=fast?runAcceleration:acceleration;
+            planarVelocity=Vector3.MoveTowards(planarVelocity,target,(target.magnitude<speed?brake:gain)*dt);
             Vector3 facing=turningInPlace?wish:(planarVelocity.magnitude>.18f?planarVelocity.normalized:wish);
             if(visual&&facing.sqrMagnitude>.001f)
             {
@@ -116,9 +119,10 @@ namespace SecondPerson.UnityRuntime
             bool moving=IsGrounded&&ActualPlanarSpeed>.10f;
             if(moving)
             {
-                if(!movingLastFrame&&stationaryTime>.15f)stepDistance=stepLength*.5f;
+                float stride=Mathf.Lerp(stepLength,runStepLength,Mathf.InverseLerp(walkSpeed,fastSpeed,ActualPlanarSpeed));
+                if(!movingLastFrame&&stationaryTime>.15f)stepDistance=stride*.5f;
                 stepDistance+=actual.magnitude*elapsed;
-                if(stepDistance>=stepLength){stepDistance%=stepLength;if(Footstep!=null)Footstep();}
+                if(stepDistance>=stride){stepDistance%=stride;if(Footstep!=null)Footstep();}
                 stationaryTime=0;
             }
             else{stationaryTime+=elapsed;if(stationaryTime>.2f)stepDistance=0;}

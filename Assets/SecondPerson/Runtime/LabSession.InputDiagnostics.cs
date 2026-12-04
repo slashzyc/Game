@@ -1,4 +1,3 @@
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -18,6 +17,10 @@ namespace SecondPerson.UnityRuntime
         static void StartInputDiagnostics()
         {
             if (!Environment.GetCommandLineArgs().Any(a => a == "-input-diagnostics")) return;
+            // The same Release build can be observed, but only with an explicit isolated
+            // local test profile. Ordinary startup creates no observer or log file.
+            if (!GamePreferences.IsIsolatedProfile || !GamePreferences.Profile.StartsWith("acceptance-", StringComparison.Ordinal) ||
+                !CheckpointStore.ActiveProfile.StartsWith("acceptance-", StringComparison.Ordinal)) return;
             try
             {
                 foreach (var session in FindObjectsByType<LabSession>(FindObjectsSortMode.None))
@@ -55,7 +58,9 @@ namespace SecondPerson.UnityRuntime
                 public string phase, nearest, updateMode;
                 public bool sessionEnabled, modelPresent, workbenchOpen, waitingForNeutral, shortcutsAllowed, lookAllowed, focused;
                 public int ignoreShortcutsUntilFrame, ignoreLookUntilFrame, keyboardId;
-                public float timeScale;
+                public float timeScale, actualSpeed;
+                public Vector3 playerPosition, cameraPosition;
+                public bool taskActive, firstPerson;
             }
             [Serializable] sealed class ActionSample { public string action; public bool enabled, pressedThisFrame, releasedThisFrame, held; public Vector2 move; }
             [Serializable] sealed class UpdateSample { public bool keysSampled; public State state; public KeyValue[] keys; public ActionSample[] actions; }
@@ -110,7 +115,9 @@ namespace SecondPerson.UnityRuntime
                 waitingForNeutral = session.waitForNeutralInput, ignoreShortcutsUntilFrame = session.ignoreUiShortcutsUntilFrame, ignoreLookUntilFrame = session.ignoreLookUntilFrame,
                 shortcutsAllowed = Time.frameCount > session.ignoreUiShortcutsUntilFrame, lookAllowed = Time.frameCount > session.ignoreLookUntilFrame,
                 nearest = session.nearest ? session.nearest.stableId : "", timeScale = Time.timeScale, focused = Application.isFocused,
-                keyboardId = Keyboard.current == null ? 0 : Keyboard.current.deviceId, updateMode = InputSystem.settings.updateMode.ToString() };
+                keyboardId = Keyboard.current == null ? 0 : Keyboard.current.deviceId, updateMode = InputSystem.settings.updateMode.ToString(),
+                playerPosition=session.player.transform.position, cameraPosition=session.outputCamera.transform.position,
+                actualSpeed=session.player.ActualPlanarSpeed,taskActive=session.TaskOn,firstPerson=session.orbit.InTaskView };
 
             void OnInputEvent(InputEventPtr evt, InputDevice device)
             {
@@ -214,4 +221,3 @@ namespace SecondPerson.UnityRuntime
         }
     }
 }
-#endif

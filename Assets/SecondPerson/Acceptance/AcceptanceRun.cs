@@ -43,7 +43,7 @@ internal sealed class AcceptanceRun : MonoBehaviour
         {
             if(Application.isEditor)throw new InvalidOperationException("Acceptance bootstrap runs only in the Windows standalone Player.");
             route=Argument(args,"-chapter-acceptance");saveProfile=Argument(args,"-save-profile");settingsProfile=Argument(args,"-settings-profile");
-            if(!new[]{"A","B","CPrepare","CFinish","Office","Quality","Motion","SettingsPrepare","SettingsFinish","SettingsVerifyOn","SettingsFault","RecoveryPrepare","RecoveryFinish"}.Contains(route))throw new ArgumentException("Unsupported acceptance route.");
+            if(!new[]{"A","B","CPrepare","CFinish","CResumeVerify","Office","Quality","Motion","SettingsPrepare","SettingsFinish","SettingsVerifyOn","SettingsFault","RecoveryPrepare","RecoveryFinish","ScifiA","ScifiB","ScifiC","ScifiOffice"}.Contains(route))throw new ArgumentException("Unsupported acceptance route.");
             ValidateProfile(saveProfile);ValidateProfile(settingsProfile);
             string root=Path.GetFullPath(PortablePaths.RootDirectory(Application.dataPath));
             if(!root.StartsWith("D:\\UNITY\\",StringComparison.OrdinalIgnoreCase))throw new InvalidOperationException("Acceptance outputs must remain below D:/UNITY.");
@@ -85,7 +85,7 @@ internal sealed class AcceptanceRun : MonoBehaviour
             defaultSettings=Path.Combine(PortablePaths.RootDirectory(Application.dataPath),"UserData","Settings","preferences.json");
             saveBefore=Hash(defaultSave);settingsBefore=Hash(defaultSettings);saveBackupBefore=Hash(defaultSave+".backup");settingsBackupBefore=Hash(defaultSettings+".backup");protectedSnapshotTaken=true;
             InstallDevices();await AcceptanceInputDriver.Run("wait","{\"frames\":30}");
-            result=route=="Quality"||route=="Motion"?await AcceptanceVisuals.Run(route):route.StartsWith("Settings",StringComparison.Ordinal)||route.StartsWith("Recovery",StringComparison.Ordinal)?await AcceptanceSettings.Run(route):await AcceptanceRoutes.Run(route);
+            result=route.StartsWith("Scifi",StringComparison.Ordinal)?await AcceptanceScifi.Run(route):route=="Quality"||route=="Motion"?await AcceptanceVisuals.Run(route):route.StartsWith("Settings",StringComparison.Ordinal)||route.StartsWith("Recovery",StringComparison.Ordinal)?await AcceptanceSettings.Run(route):await AcceptanceRoutes.Run(route);
             if(Hash(defaultSave)!=saveBefore||Hash(defaultSettings)!=settingsBefore||Hash(defaultSave+".backup")!=saveBackupBefore||Hash(defaultSettings+".backup")!=settingsBackupBefore)throw new InvalidOperationException("Default user files changed during the isolated run.");
         }
         catch(Exception e)

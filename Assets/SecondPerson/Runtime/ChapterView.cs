@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -28,6 +28,52 @@ namespace SecondPerson.UnityRuntime
         Camera interactionCamera;
         Canvas markerCanvas;
         RectTransform targetMarker;
+        SciFiHud sciFiHud;
+        bool themeApplied;
+        bool hasMission;
+
+        void Awake() { EnsureTheme(); }
+        void EnsureTheme()
+        {
+            if(themeApplied || !Application.isPlaying || !heading || !heading.font || !panelRect) return;
+            themeApplied=true;
+            UiPalette.ApplyTheme(transform);
+            if(panelBackground) { panelBackground.sprite=null; panelBackground.type=UnityEngine.UI.Image.Type.Simple; }
+            if(body) { body.color=UiPalette.Paper; body.lineSpacing=6; body.paragraphSpacing=10; }
+            if(heading) { heading.fontStyle=FontStyles.Normal; heading.color=UiPalette.Paper; }
+            if(eyebrow) { eyebrow.color=UiPalette.Accent; eyebrow.characterSpacing=2; }
+            if(branding) { branding.color=UiPalette.Muted; branding.characterSpacing=4; }
+            AddRule(panelRect,"PanelTopRule",new Vector2(0,1),Vector2.one,new Vector2(0,-2),Vector2.zero,UiPalette.Alpha(UiPalette.Accent,.8f));
+            AddRule(panelRect,"PanelLowerRule",Vector2.zero,new Vector2(1,0),Vector2.zero,new Vector2(0,1),UiPalette.Line);
+            if(inspectionRoot)
+                AddRule((RectTransform)inspectionRoot.transform,"PreviewTopRule",new Vector2(0,1),Vector2.one,new Vector2(0,-2),Vector2.zero,UiPalette.Accent);
+            if(promptRoot)
+            {
+                var r=(RectTransform)promptRoot.transform;
+                r.sizeDelta=new Vector2(600,70); r.anchoredPosition=new Vector2(0,78);
+                var bg=promptRoot.GetComponent<UnityEngine.UI.Image>(); if(bg) bg.color=UiPalette.Alpha(UiPalette.Ink,.88f);
+                AddRule(r,"InteractionRule",new Vector2(0,1),Vector2.one,new Vector2(0,-2),Vector2.zero,UiPalette.Accent);
+            }
+            sciFiHud=GetComponent<SciFiHud>(); if(!sciFiHud) sciFiHud=gameObject.AddComponent<SciFiHud>();
+            sciFiHud.Bind(this); sciFiHud.SetLargeText(largeText); sciFiHud.SetPhase(phase);
+        }
+        static void AddRule(RectTransform parent,string name,Vector2 min,Vector2 max,Vector2 low,Vector2 high,Color color)
+        {
+            if(parent.Find(name)) return;
+            var r=new GameObject(name,typeof(RectTransform),typeof(UnityEngine.UI.Image)).GetComponent<RectTransform>();
+            r.SetParent(parent,false); r.anchorMin=min; r.anchorMax=max; r.offsetMin=low; r.offsetMax=high;
+            var image=r.GetComponent<UnityEngine.UI.Image>(); image.color=color; image.raycastTarget=false;
+        }
+        public void SetMission(int index,int total,string title,string instruction,string destination,Vector3 target,Transform player,Camera worldCamera,bool hasTarget=true)
+        {
+            EnsureTheme(); hasMission=true;
+            if(sciFiHud) sciFiHud.SetMission(index,total,title,instruction,destination,target,player,worldCamera,hasTarget);
+        }
+        public void SetTaskAction(string title,string instruction,float progress,bool active)
+        {
+            EnsureTheme();
+            if(sciFiHud) sciFiHud.SetTaskAction(title,instruction,progress,active);
+        }
 
         void OnEnable() { Canvas.willRenderCanvases+=PositionTargetMarker; }
         void OnDisable() { Canvas.willRenderCanvases-=PositionTargetMarker; ClearInteractionTarget(); }
@@ -35,7 +81,9 @@ namespace SecondPerson.UnityRuntime
 
         public void SetPresentation(InputPhase value)
         {
+            EnsureTheme();
             phase=value;
+            if(sciFiHud) sciFiHud.SetPhase(value);
             if(phase!=InputPhase.Explore) ClearInteractionTarget();
             bool title=phase==InputPhase.Title;
             if(titleShade) titleShade.SetActive(title);
@@ -56,15 +104,20 @@ namespace SecondPerson.UnityRuntime
         }
         public void SetLargeText(bool value)
         {
-            largeText=value;
+            EnsureTheme(); largeText=value;
+            if(sciFiHud) sciFiHud.SetLargeText(value);
             foreach(var type in GetComponentsInChildren<UiTypeSize>(true)) type.Apply(value);
             pendingLayout=true;
         }
         public void SetResearchState(int time,int samples,int records,string objective)
         {
+            EnsureTheme();
             statTimes.text=time.ToString(); statSamples.text=samples.ToString(); statRecords.text=records.ToString();
-            hud.richText=true;
-            hud.text=(objective ?? "").Replace("S-17","<nobr>S-17</nobr>");
+            if(!hasMission)
+            {
+                hud.richText=true;
+                hud.text=(objective ?? "").Replace("S-17","<nobr>S-17</nobr>");
+            }
         }
         public void SetLocation(string value) { if(location) location.text=value; }
         public void SetPrompt(string action) { prompt.text=action ?? ""; }
@@ -75,10 +128,27 @@ namespace SecondPerson.UnityRuntime
             SetPrompt(InteractionPrompt(interactionTarget));
             if(!interactionTarget && targetMarker) targetMarker.gameObject.SetActive(false);
         }
+        public bool IsInteractionFocusNear(Vector3 point,float tolerance)
+        {
+            return phase==InputPhase.Explore && interactionTarget && interactionTarget.isActiveAndEnabled
+                && promptRoot && promptRoot.activeInHierarchy && Vector3.Distance(interactionTarget.Focus,point)<=tolerance;
+        }
         public static string InteractionPrompt(Interactable target)
         {
             if(!target) return "";
-            if(target.stableId=="handwritten_derivation") return "查看手写推导";
+            switch(target.stableId)
+            {
+                case "handwritten_derivation": return "复核第三行";
+                case "sensor_rack": return "取出 S-17";
+                case "calibration_station": return "校准传感器";
+                case "backup_power": return "接通主回路";
+                case "experiment_bench": return "操作实验台";
+                case "raw_logs": return "取出原始介质";
+                case "independent_replication": return "核对来源编号";
+                case "boundary_plot": return "标出实测区间";
+                case "review_terminal": return "核对提交版本";
+                case "signing_table": return "作出最后决定";
+            }
             if(target.kind==InteractionKind.Assistant) return "交谈 · "+target.title;
             return "查看 "+target.title;
         }
@@ -139,6 +209,7 @@ namespace SecondPerson.UnityRuntime
         }
         public void Present(string label,string title,string content)
         {
+            EnsureTheme();
             ClearInteractionTarget();
             toastUntil=0; toastRoot.SetActive(false); toast.text="";
             panel.SetActive(true); eyebrow.text=label; heading.text=title; body.text=content; prompt.text="";
@@ -184,7 +255,7 @@ namespace SecondPerson.UnityRuntime
             var r=(RectTransform)toastRoot.transform;
             bool modal=panel.activeSelf;
             r.anchorMin=r.anchorMax=r.pivot=new Vector2(.5f,modal?1:0);
-            r.anchoredPosition=new Vector2(0,modal?-20:126);
+            r.anchoredPosition=new Vector2(0,modal?-20:168);
             toast.text=message; toastUntil=Time.unscaledTime+5;
             toastRoot.SetActive(!string.IsNullOrEmpty(message)); toastGroup.alpha=1;
         }
@@ -236,11 +307,11 @@ namespace SecondPerson.UnityRuntime
             bool journal=phase==InputPhase.Journal;
             Anchor(panelRect,title?new Vector2(.065f,.105f):dialogue?new Vector2(.055f,.055f):settings?new Vector2(.28f,.08f):centered?new Vector2(.30f,.12f):journal?new Vector2(.18f,.08f):new Vector2(.52f,.075f),
                              title?new Vector2(.43f,.88f):dialogue?new Vector2(.945f,.52f):settings?new Vector2(.72f,.92f):centered?new Vector2(.70f,.88f):journal?new Vector2(.82f,.92f):new Vector2(.96f,.925f));
-            panelBackground.color=title?Color.clear:UiPalette.Panel;
+            panelBackground.color=title?UiPalette.Alpha(UiPalette.Ink,.35f):UiPalette.Alpha(UiPalette.Panel,.97f);
             branding.gameObject.SetActive(title); contextFooter.gameObject.SetActive(title);
             separator.gameObject.SetActive(!title);
-            heading.fontSize=title?104:largeText?44:40;
-            heading.characterSpacing=title?8:0;
+            heading.fontSize=title?96:largeText?44:40;
+            heading.characterSpacing=title?7:.5f;
             eyebrow.color=UiPalette.Accent;
             var choicesLayout=choices.GetComponent<VerticalLayoutGroup>(); choicesLayout.spacing=10;
             int count=0; foreach(Transform child in choices) if(child.gameObject.activeSelf) count++;
@@ -255,7 +326,7 @@ namespace SecondPerson.UnityRuntime
                 Place(branding.rectTransform,0,234,1,40); Place(bodyArea,0,288,1,110);
                 Place(choiceArea,0,436,.82f,Mathf.Min(360,count*(buttonHeight+10)+12));
                 Place(footerChoices,0,760,.82f,buttonHeight);
-                contextFooter.text="↑↓ 选择    Enter 确认";
+                contextFooter.text="↑↓ 选择    ENTER 确认    鼠标点击";
                 Fill(contextFooter,Vector2.zero,new Vector2(1,0),Vector2.zero,new Vector2(0,40));
             }
             else if(dialogue)

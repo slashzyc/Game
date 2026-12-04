@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Text;
 using TMPro;
@@ -55,6 +55,25 @@ namespace SecondPerson.UnityRuntime
         {
             largeText = value;
             foreach (UiTypeSize size in GetComponentsInChildren<UiTypeSize>(true)) size.Apply(value);
+            // Keep the responsibility caption above placed cards at the real large-font line height.
+            if(slotContents!=null && slotContents.Length>3 && slotContents[3])
+            {
+                // Settings and first open apply while the workbench hierarchy is inactive.
+                var scrollArea=slotContents[3].GetComponentInParent<ScrollRect>(true);
+                if(scrollArea)
+                {
+                    var description=scrollArea.transform.parent.Find("槽位说明");
+                    if(description)
+                    {
+                        description.GetComponent<TMP_Text>().text="提出、执行、核查与决定";
+                        var caption=(RectTransform)description;
+                        caption.anchorMin=new Vector2(.055f,value?.715f:.735f);
+                        caption.anchorMax=new Vector2(.945f,.835f);
+                        var viewport=(RectTransform)scrollArea.transform;
+                        viewport.anchorMax=new Vector2(viewport.anchorMax.x,value?.69f:.71f);
+                    }
+                }
+            }
         }
         public ReportWorkspaceState CaptureWorkspace(ChapterModel chapter)
         {
@@ -103,9 +122,10 @@ namespace SecondPerson.UnityRuntime
         int loadedRevision = -1;
         bool finishPending;
         bool buttonsBound;
+        bool themeApplied;
 
         static readonly Color NormalCard = UiPalette.Raised;
-        static readonly Color SelectedCard = new Color(.25f, .39f, .42f, 1);
+        static readonly Color SelectedCard = UiPalette.Selected;
         static readonly string[] ResponsibilityIds = { "verified_delegation", "limited_verification", "reserve", "complete_theory" };
         static readonly string[] ResponsibilityTitles = { "核查实证，披露委托", "限定验证责任与补测条件", "延后个人署名，保存材料", "声称已独立证明完整理论" };
 
@@ -117,6 +137,7 @@ namespace SecondPerson.UnityRuntime
             // model; a loaded/new game always rebuilds from its saved draft.
             bool refreshDraft = model != chapter || loadedRevision != chapter.State.ReportRevision;
             model = chapter;
+            if(!themeApplied) { UiPalette.ApplyTheme(transform); themeApplied=true; }
             BindStaticButtons();
             closed = onClosed;
             submitted = onSubmitted;
@@ -249,13 +270,13 @@ namespace SecondPerson.UnityRuntime
             dragGhost.SetParent(canvas.transform, false);
             dragGhost.anchorMin = dragGhost.anchorMax = new Vector2(.5f, .5f);
             dragGhost.sizeDelta = new Vector2(360, 88);
-            ghost.GetComponent<Image>().color = new Color(.2f, .35f, .36f, .94f);
+            ghost.GetComponent<Image>().color = UiPalette.Alpha(UiPalette.Selected,.94f);
             CanvasGroup group = ghost.GetComponent<CanvasGroup>(); group.blocksRaycasts = false; group.interactable = false;
             GameObject labelObject = new GameObject("证据名称", typeof(RectTransform), typeof(TextMeshProUGUI));
             labelObject.transform.SetParent(dragGhost, false);
             RectTransform labelRect = labelObject.GetComponent<RectTransform>();
             labelRect.anchorMin = Vector2.zero; labelRect.anchorMax = Vector2.one; labelRect.offsetMin = new Vector2(16, 8); labelRect.offsetMax = new Vector2(-16, -8);
-            TMP_Text label = labelObject.GetComponent<TMP_Text>(); label.font = font; label.fontSize = 22; label.color = new Color(.9f, .93f, .88f); label.raycastTarget = false;
+            TMP_Text label = labelObject.GetComponent<TMP_Text>(); label.font = font; label.fontSize = 22; label.color = UiPalette.Paper; label.raycastTarget = false;
             label.alignment = TextAlignmentOptions.MidlineLeft; label.richText = false;
             label.text = ChapterCatalog.FindEvidence(source.evidenceId).Title;
             MoveCardDrag(source, data);

@@ -33,6 +33,18 @@ namespace SecondPerson
 
         public ActionResult RecordOpening() { return CompleteOpening(); }
 
+        // Physical-task acknowledgements do not grant evidence, resources or outcome eligibility.
+        public ActionResult RecordFieldOperation(string id)
+        {
+            if (id != "sequence" && id != "briefing" && id != "boundary" && id != "review")
+                return Fail("未登记的现场操作。");
+            if (id == "review" && (State.ReportRevision <= 0 || State.SubmittedReportRevision != State.ReportRevision || !ValidateReport().Valid))
+                return Fail("先提交当前有效报告，再进行质询。");
+            string key = "field:" + id + (id == "review" ? ":" + State.ReportRevision : "");
+            string label = id == "sequence" ? "现场复核按工作单顺序展开。" : id == "briefing" ? "已接过S-17复验工作单，并确认陈岚的样本整理分工。" : id == "boundary" ? "已在原始范围图上标出292—302 K的实测区间。" : "已核对报告第" + State.ReportRevision + "版的范围、来源与责任。";
+            return Commit(key, "field", label, delegate { AddUnique(State.Tasks, key); });
+        }
+
         public ActionResult SetCollaboration(AiMode mode)
         {
             if (!Enum.IsDefined(typeof(AiMode), mode)) return Fail("协作方式无效。");

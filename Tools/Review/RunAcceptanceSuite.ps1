@@ -1,7 +1,7 @@
 param(
  [Parameter(Mandatory=$true)][string]$BuildRoot,
  [Parameter(Mandatory=$true)][ValidatePattern('^[A-Za-z0-9][A-Za-z0-9_-]{0,27}$')][string]$RunId,
- [string[]]$Modes=@('Quality','Office','Motion','A','B','CPrepare','CFinish','SettingsPrepare','SettingsFinish','SettingsVerifyOn','SettingsFault','RecoveryPrepare','RecoveryFinish'),
+ [string[]]$Modes=@('Motion','Quality','ScifiC','ScifiOffice','ScifiA','ScifiB','CPrepare','CResumeVerify'),
  [ValidateRange(30,7200)][int]$TimeoutSeconds=1900
 )
 $ErrorActionPreference='Stop'
@@ -9,7 +9,7 @@ $projectRoot=Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 $build=[IO.Path]::GetFullPath($BuildRoot).TrimEnd('\')
 $allowed=[IO.Path]::GetFullPath((Join-Path $projectRoot 'Builds\ReviewRelease')).TrimEnd('\')+'\'
 if(!$build.StartsWith($allowed,[StringComparison]::OrdinalIgnoreCase)){throw 'Suite build must be in this project Builds/ReviewRelease directory.'}
-$known=@('Quality','Office','Motion','A','B','CPrepare','CFinish','SettingsPrepare','SettingsFinish','SettingsVerifyOn','SettingsFault','RecoveryPrepare','RecoveryFinish')
+$known=@('ScifiOffice','ScifiA','ScifiB','ScifiC','Quality','Office','Motion','A','B','CPrepare','CFinish','CResumeVerify','SettingsPrepare','SettingsFinish','SettingsVerifyOn','SettingsFault','RecoveryPrepare','RecoveryFinish')
 if($null -eq $Modes -or $Modes.Count -eq 0){throw 'Select at least one acceptance mode.'}
 $selected=@(foreach($mode in $Modes){
  $match=@($known|Where-Object {$_ -ieq $mode})
@@ -17,7 +17,7 @@ $selected=@(foreach($mode in $Modes){
  $match[0]
 })
 if(@($selected|Group-Object|Where-Object Count -gt 1).Count -gt 0){throw 'Each mode may appear only once in a suite.'}
-$dependencies=@{CFinish='CPrepare';SettingsFinish='SettingsPrepare';SettingsVerifyOn='SettingsFinish';RecoveryFinish='RecoveryPrepare'}
+$dependencies=@{CFinish='CPrepare';CResumeVerify='CPrepare';SettingsFinish='SettingsPrepare';SettingsVerifyOn='SettingsFinish';RecoveryFinish='RecoveryPrepare'}
 $seenModes=@{}
 foreach($mode in $selected){
  if($dependencies.ContainsKey($mode) -and !$seenModes.ContainsKey($dependencies[$mode])){throw ($mode+' requires '+$dependencies[$mode]+' earlier in this suite.')}
@@ -25,7 +25,7 @@ foreach($mode in $selected){
 }
 function ProfileFor([string]$Mode) {
  $suffix=switch($Mode){
-  'CPrepare' {'c'} 'CFinish' {'c'}
+  'CPrepare' {'c'} 'CFinish' {'c'} 'CResumeVerify' {'c'}
   'SettingsPrepare' {'settings'} 'SettingsFinish' {'settings'} 'SettingsVerifyOn' {'settings'}
   'SettingsFault' {'settingsfault'}
   'RecoveryPrepare' {'recovery'} 'RecoveryFinish' {'recovery'}
@@ -96,7 +96,7 @@ try {
   $before=@(if(Test-Path -LiteralPath $profileEvidence){Get-ChildItem -LiteralPath $profileEvidence -Directory|Select-Object -ExpandProperty FullName})
   $launchArgs=@{BuildRoot=$build;Mode=$mode;Profile=$profile}
   # Preserve saved display preferences across Settings/C/Recovery restart stages.
-  if($mode -in @('Quality','Office','Motion','A','B','CPrepare','RecoveryPrepare')){$launchArgs.Width=1280;$launchArgs.Height=720}
+  if($mode -in @('ScifiOffice','ScifiA','ScifiB','ScifiC','Quality','Office','Motion','A','B','CPrepare','RecoveryPrepare')){$launchArgs.Width=1280;$launchArgs.Height=720}
   Write-Host ('['+$mode+'] starting '+$profile)
   $identityText=@(& $launcher @launchArgs)-join [Environment]::NewLine
   $identity=$identityText|ConvertFrom-Json

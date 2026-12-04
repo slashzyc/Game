@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Text;
 using UnityEngine;
 
@@ -66,19 +66,8 @@ namespace SecondPerson.UnityRuntime
         }
         string ChapterObjective()
         {
-            GameState state = Model.State;
-            if (state.Outcome != ChapterOutcome.None) return "决定已归档，可以继续查看现场与记录";
-            if (state.SubmittedReportRevision == state.ReportRevision && state.ReportRevision > 0) return "会议室：回应质询，在签字台确认责任";
-            if (state.ReportRevision > 0) return "会议室：检查并提交你整理的报告";
-            if (!state.Examined.Contains("handwritten_derivation")) return "办公室：查看留下负号疑问的手稿";
-            if (state.Experiments.Count > 0 || state.TimeSlots == 0 || state.Samples == 0)
-                return state.RawLogsPreserved ? "核对报告范围，前往会议室" : "档案室：核对来源与边界，保留原始材料";
-            if (!state.Examined.Contains("calibration_station") && !Model.HasEvidence("calibration_record")) return "控制室：查看校准记录；实验室可取 S-17";
-            if (state.SensorLocation == SensorPosition.Rack) return "实验室：取出 S-17，也可先核查档案";
-            if (!state.Calibrated && !state.ErrorDisclosed) return "控制室：校准传感器，或明确披露偏差";
-            if (state.SensorLocation == SensorPosition.Carried) return "实验室：将 S-17 安装到读出接口";
-            if (!state.PowerOn) return "控制室：接入备用电源";
-            return "选择范围和采样，或先整理证据";
+            MissionStep mission = CurrentMission;
+            return mission.Destination + "：" + mission.Title;
         }
         void UpdateConversation()
         {
@@ -121,6 +110,9 @@ namespace SecondPerson.UnityRuntime
             view.Present(name, id == "director" ? "项目仍要往前走" : id == "reviewer" ? "你准备承担哪一部分" : "验证之后", body);
             if (id == "assistant")
             {
+                if (!Model.HasEvent("field:briefing") && Model.State.Outcome == ChapterOutcome.None)
+                    view.Option("接过 S-17 复验工作单", AcceptFieldBriefing, style: ChoiceStyle.Primary);
+                view.Option("确认本轮协作方式", delegate { Collaboration(delegate { DialogueCharacter("assistant"); }); }, Model.State.Outcome == ChapterOutcome.None);
                 view.Option("把你的样本整理贡献写入记录", delegate { Result(Model.CreditAssistant()); }, Model.State.Outcome == ChapterOutcome.None);
                 view.Option("谈谈第三步推导", delegate
                 {
@@ -174,6 +166,8 @@ namespace SecondPerson.UnityRuntime
         }
         void ReviewReport()
         {
+            if (chapter && Model.HasEvent("field:sequence") && CurrentMission.Index == 12)
+            { StartReportReviewTask(MissionObject("review_terminal")); return; }
             inspection.Close(); SelectSpeaker("reviewer"); SetPhase(InputPhase.Dialogue);
             if (conversationActor)
             {
@@ -200,6 +194,7 @@ namespace SecondPerson.UnityRuntime
         }
         void ReviewExperiment()
         {
+            if (chapter) { StartMeasurementTask(TestRange.Core, SamplingPlan.Repeated, Model.State.Collaboration, Guid.NewGuid().ToString("N"), true); return; }
             SetPhase(InputPhase.Experiment);
             view.Present("操作复核", "采样与覆盖范围", "重复扫描能帮助估计测量的不确定性，但相同区间的重复不能自动覆盖全部温度。\n\n确认正确复核消耗 1 个研究时段；重复确认不重复收费。哪项说明与这次测量一致？");
             view.Option("重复采样约束已测区间的不确定性，范围外仍需补测", delegate { Result(Model.ReviewOperation("experiment", 1)); });
@@ -224,7 +219,8 @@ namespace SecondPerson.UnityRuntime
             reportOrigin = origin;
             reportReturn = Phase == InputPhase.Ending ? (Action)ShowEndingSummary : Phase == InputPhase.Journal ? OpenJournal : (Action)Resume;
             inspection.Close(); view.Hide(); SetPhase(InputPhase.Report);
-            chapter.workbench.ConfigureContext(submission && meetingOrigin, finish && meetingOrigin && origin.stableId == "signing_table");
+            int missionIndex = CurrentMission.Index;
+            chapter.workbench.ConfigureContext(submission && meetingOrigin && missionIndex >= 11, finish && meetingOrigin && origin.stableId == "signing_table" && missionIndex >= 13);
             chapter.workbench.SetLargeText(largeText);
             chapter.workbench.Open(Model, ReportClosed, ReportSubmitted);
         }
@@ -238,6 +234,8 @@ namespace SecondPerson.UnityRuntime
         }
         void FinishFromWorkbench(ChapterOutcome outcome)
         {
+            if (Model.HasEvent("field:sequence") && CurrentMission.Index < 13)
+            { chapter.workbench.ShowMessage("先完成当前行动", CurrentMission.Title + "。修改报告后需重新提交并核对当前版本。"); return; }
             if (!reportOrigin || reportOrigin.stableId != "signing_table" || !reportOrigin.AvailableFrom(player.transform, outputCamera.transform))
             { chapter.workbench.ShowMessage("需要在签字台确认", "请关闭工作台，靠近签字台后再次核对，才能作最后决定。"); return; }
             if (outcome == ChapterOutcome.Reserved)
@@ -254,9 +252,11 @@ namespace SecondPerson.UnityRuntime
             }
             Interactable table = reportOrigin;
             CloseReportSilently();
-            if (chapter) UseShot(chapter.meetingCamera, chapter.meetingLookAt, player.transform.position + new Vector3(1.5f, 1.6f, -2), table.Focus);
             nearest = table;
-            BeginContact(table, delegate { return Model.Finish(outcome); }, BeginEnding);
+            if (chapter)
+                StartFieldTask(table, FieldTaskKind.Signature, "确认署名", ChapterCatalog.ClaimTitle(Model.State.Draft.Claim) + " / " + FieldResponsibilityLabel(),
+                    delegate { return Model.Finish(outcome); }, null, 1, false, BeginEnding);
+            else BeginContact(table, delegate { return Model.Finish(outcome); }, BeginEnding);
         }
         void BeginEnding()
         {

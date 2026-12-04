@@ -17,6 +17,12 @@ namespace SecondPerson.UnityRuntime
         bool snap=true,previousCinematic,actorSuppressed;
         float shoulderSide=1,shoulderSwitchCooldown;
         Camera output;
+        bool taskView,returningFromTask;
+        float taskBlend,savedNear,savedFov,taskStartFov,returnStartFov;
+        Vector3 taskEye,taskLook,taskStartPosition,returnStartPosition;
+        Quaternion taskStartRotation,returnStartRotation;
+        public bool InTaskView {get{return taskView;}}
+        const float TaskTransitionSeconds=.36f;
         Transform rendererRoot;
         Renderer[] actorRenderers;
         ShadowCastingMode[] actorShadowModes;
@@ -36,6 +42,7 @@ namespace SecondPerson.UnityRuntime
             RenderPipelineManager.beginCameraRendering-=BeforeCamera;
             RenderPipelineManager.endCameraRendering-=AfterCamera;
             RestoreActor();LocalActorHidden=false;
+            if(taskView||returningFromTask)RestoreTaskLens();taskView=false;returningFromTask=false;
         }
         void RestoreActor()
         {
@@ -52,7 +59,7 @@ namespace SecondPerson.UnityRuntime
             Vector3 offset=camera.transform.position-player.position;
             Vector3 closest=player.position+Vector3.up*Mathf.Clamp(offset.y,.15f,1.8f);
             float distanceToBody=Vector3.Distance(camera.transform.position,closest);
-            LocalActorHidden=distanceToBody<(LocalActorHidden?bodyRestoreRadius:bodyHideRadius);
+            LocalActorHidden=taskView||returningFromTask||distanceToBody<(LocalActorHidden?bodyRestoreRadius:bodyHideRadius);
             if(!LocalActorHidden)return;
             var motor=player.GetComponent<PlayerMotor>();Transform visual=motor&&motor.visual?motor.visual:player;
             if(rendererRoot!=visual||actorRenderers==null)
@@ -72,12 +79,42 @@ namespace SecondPerson.UnityRuntime
         public void Look(Vector2 delta)
         {
             // Mouse delta is accumulated per frame already; dt would make sensitivity frame-rate dependent.
+            if(taskView||returningFromTask)return;
             float gain=sensitivity*GamePreferences.LookSensitivity;
             yaw=Mathf.Repeat(yaw+delta.x*gain,360);
             pitch=Mathf.Clamp(pitch+delta.y*gain*(GamePreferences.InvertLookY?1:-1),-18,48);
         }
         // Returning from a menu or a cinematic preserves the player's chosen view.
-        public void ResetView(){snap=true;cinematic=false;smoothVelocity=Vector3.zero;}
+        public void ResetView(){if(taskView)EndTaskView();snap=!returningFromTask;cinematic=false;smoothVelocity=Vector3.zero;}
+        // Task positions are authored relative to the player's eyes. The actor/controller
+        // never moves when opening a task, and the exploration yaw/pitch remain intact.
+        public void BeginTaskView(Vector3 eye,Vector3 look)
+        {
+            if(!output)output=Camera.main;
+            if(!taskView&&!returningFromTask&&output){savedNear=output.nearClipPlane;savedFov=output.fieldOfView;}
+            taskStartPosition=transform.position;taskStartRotation=transform.rotation;taskStartFov=output?output.fieldOfView:58;
+            taskEye=eye;taskLook=look;taskBlend=0;taskView=true;returningFromTask=false;
+            cinematic=false;previousCinematic=false;smoothVelocity=Vector3.zero;
+            if(output)output.nearClipPlane=.035f;
+        }
+        public void EndTaskView()
+        {
+            if(!taskView)return;
+            taskView=false;returningFromTask=true;taskBlend=0;
+            returnStartPosition=transform.position;returnStartRotation=transform.rotation;returnStartFov=output?output.fieldOfView:58;
+            cinematic=false;previousCinematic=false;snap=false;smoothVelocity=Vector3.zero;
+        }
+        void RestoreTaskLens(){if(output){output.nearClipPlane=savedNear;output.fieldOfView=savedFov;}}
+        void UpdateTaskView()
+        {
+            taskBlend=Mathf.Min(1,taskBlend+Time.unscaledDeltaTime/TaskTransitionSeconds);
+            float blend=Mathf.SmoothStep(0,1,taskBlend);
+            transform.position=Vector3.Lerp(taskStartPosition,taskEye,blend);
+            Vector3 facing=taskLook-taskEye;
+            if(facing.sqrMagnitude>.0001f)transform.rotation=Quaternion.Slerp(taskStartRotation,Quaternion.LookRotation(facing,Vector3.up),blend);
+            if(output)output.fieldOfView=Mathf.Lerp(taskStartFov,58,blend);
+            ResolvedDistance=Vector3.Distance(player.position+Vector3.up*1.57f,transform.position);Obstructed=false;
+        }
         public void RecenterView()
         {
             if(player)
@@ -112,6 +149,7 @@ namespace SecondPerson.UnityRuntime
         void LateUpdate()
         {
             if(!player)return;
+            if(taskView){UpdateTaskView();return;}
             if(previousCinematic!=cinematic){snap=true;smoothVelocity=Vector3.zero;previousCinematic=cinematic;}
             shoulderSwitchCooldown=Mathf.Max(0,shoulderSwitchCooldown-Time.unscaledDeltaTime);
             Vector3 pivot=player.position+Vector3.up*pivotHeight;
@@ -138,8 +176,21 @@ namespace SecondPerson.UnityRuntime
             else position=Vector3.SmoothDamp(transform.position,wanted,ref smoothVelocity,returnSmoothTime,Mathf.Infinity,Time.unscaledDeltaTime);
             bool interpolationBlocked;Vector3 safe=Resolve(pivot,position,radius,out interpolationBlocked);Obstructed|=interpolationBlocked;
             if((safe-position).sqrMagnitude>.00001f)smoothVelocity=Vector3.zero;
+            if(returningFromTask)
+            {
+                taskBlend=Mathf.Min(1,taskBlend+Time.unscaledDeltaTime/TaskTransitionSeconds);
+                float blend=Mathf.SmoothStep(0,1,taskBlend);
+                safe=Vector3.Lerp(returnStartPosition,safe,blend);
+                bool returnBlocked;safe=Resolve(pivot,safe,radius,out returnBlocked);Obstructed|=returnBlocked;
+                if(output)output.fieldOfView=Mathf.Lerp(returnStartFov,savedFov,blend);
+                if(taskBlend>=1){returningFromTask=false;RestoreTaskLens();}
+            }
             transform.position=safe;ResolvedDistance=Vector3.Distance(pivot,safe);
-            Vector3 facing=look-safe;if(facing.sqrMagnitude>.001f)transform.rotation=Quaternion.LookRotation(facing,Vector3.up);
+            Vector3 facing=look-safe;if(facing.sqrMagnitude>.001f)
+            {
+                Quaternion targetRotation=Quaternion.LookRotation(facing,Vector3.up);
+                transform.rotation=returningFromTask?Quaternion.Slerp(returnStartRotation,targetRotation,Mathf.SmoothStep(0,1,taskBlend)):targetRotation;
+            }
             snap=false;
         }
     }

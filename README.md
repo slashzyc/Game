@@ -1,8 +1,8 @@
 # 《第二人称》第一章《签字》
 
-简体中文、离线、第三人称三维叙事冒险。2041 年，林致远需要区分验证结果、理解理论与承担署名责任。第一章在研究机构的六个相连区域展开，包含主角与三名 NPC、实验和证据系统、报告工作台、三种章节结果、检查点与分支回顾。
+简体中文、离线的三维科幻叙事冒险。第三人称探索，具体任务切换第一人称操作。2041 年，林致远需要区分验证结果、理解理论与承担署名责任。第一章在研究机构的六个相连区域展开，包含主角与三名 NPC、实验和证据系统、报告工作台、三种章节结果、检查点与分支回顾。
 
-这是完整第一章的 **Unity 源工程**。本轮完成办公室与六区画面整理、转身支撑脚、人物与签字复核、镜头和交互提示、独立设置保存及备份恢复。当前发布包身份、三路线实测、截图和剩余验收边界统一记录在 [本轮最终验收](Docs/REVIEW_FINAL_ACCEPTANCE.md)；早期记录保留为历史证据。
+这是完整第一章的 **Unity 源工程**。当前改版加入科幻 HUD、沿门口和走廊更新的任务导航、13 步顺序行动、第一人称仪器操作及独立奔跑动画。任务设计见 [顺序行动说明](Docs/SCIFI_ACTION_DESIGN.md)，界面方向见 [科幻界面说明](Docs/SCIFI_UI_DIRECTION.md)。本轮结果见 [科幻行动版验收](Docs/SCIFI_FINAL_ACCEPTANCE.md)；[上一版验收](Docs/REVIEW_FINAL_ACCEPTANCE.md) 保留为历史证据。
 
 源码可从 [GitHub · slashzyc/Game](https://github.com/slashzyc/Game) 下载。无需 Unity 的玩家使用完整 Windows 试玩包；二进制、私人进度与原始测试素材不放入 Git 源码。
 
@@ -22,11 +22,11 @@
 
 ## 操作与画面
 
-WASD 移动，Shift 快走，鼠标环顾，E 互动，Tab 日志与证据，Esc 返回或暂停，R 或鼠标中键重置探索视角。菜单支持方向键、Enter 和鼠标。物件检视支持左键旋转与滚轮缩放，报告支持点击和拖拽。详见 [如何游玩](Docs/如何游玩.txt)；[路线说明](Docs/SPOILER_ROUTES.md) 含剧透。
+WASD 移动，左右 Shift 奔跑，鼠标环顾，E 互动，Tab 日志与证据，Esc 返回或暂停，R 或鼠标中键重置探索视角。具体任务中用鼠标拖动部件、A/D 调整刻度、保持 E 采样或锁紧；Esc 取消未完成操作。菜单支持方向键、Enter 和鼠标。物件检视支持左键旋转与滚轮缩放，报告支持点击和拖拽。详见 [如何游玩](Docs/如何游玩.txt)；[路线说明](Docs/SPOILER_ROUTES.md) 含剧透。
 
-场景采用现实比例的研究机构、人物与设备。新玩家默认采用 75% 清晰档，另保留 50% 点采样的低清写实与 100% 原生档；界面始终保持输出分辨率。已有玩家的明确画质选择会保留。设置分为画面、显示、视角、声音和阅读动作，支持灵敏度、Y 轴反转、窗口/无边框、数字音量及阴影持久保存。移动包含渐进起步、制动、转身、接地与台阶处理，动画和脚步声跟随实际移动。设计依据与实现范围见 [移动与视觉方向](Docs/MOVEMENT_AND_VISUAL_DIRECTION.md)。
+场景采用现实比例的近未来研究机构，六区统一陶瓷墙板、工业设备外壳、冷白照明、青蓝状态反馈与琥珀任务提示。新玩家默认采用 75% 清晰档，另保留 50% 点采样的低清写实与 100% 原生档；界面始终保持输出分辨率。已有玩家的明确画质选择会保留。设置分为画面、显示、视角、声音和阅读动作，支持灵敏度、Y 轴反转、窗口/无边框、数字音量及阴影持久保存。步行速度 1.4 米/秒，奔跑 3.2 米/秒。移动包含渐进起步、制动、转身、接地与台阶处理，步行与独立奔跑动画按实际速度混合，脚步随步幅变化。设计依据与实现范围见 [移动与视觉方向](Docs/MOVEMENT_AND_VISUAL_DIRECTION.md)。
 
-[查看本轮实际游戏画面与移动预览](Docs/Media/ReviewR4/README.md)。图片来自最终 Windows 包正常机位；移动预览是带实际时间戳的采样复核材料。
+[新版实际游戏画面与操作示例](Docs/Media/ScifiR8/README.md) 包含六区探索、第一人称任务、报告、署名和设置。所有画面来自同一 r8 Windows 包。[移动实机预览](Docs/Media/ScifiR8/scifi-movement-final.mp4) 按记录时标播放约 10 Hz 采样画面，无音轨，不用于判断原生帧率。 [上一版画面与移动预览](Docs/Media/ReviewR4/README.md) 作为历史对照保留。
 
 ## 仓库内容
 
@@ -36,7 +36,7 @@ WASD 移动，Shift 快走，鼠标环顾，E 互动，Tab 日志与证据，Esc
 | `Packages`、`ProjectSettings` | 固定包版本、Unity 项目和渲染设置 |
 | `Tools/Art/BlenderSource` | 可编辑 Blender 源文件 |
 | `Tools/Art` | 建模、导出、材质和离线审计脚本 |
-| `Tools/DomainTests`、`Tools/ChapterFlowTests`、`Tools/PortablePathsTests` | 独立逻辑、报告工作区与保存路径测试 |
+| `Tools/DomainTests`、`Tools/ChapterFlowTests`、`Tools/MissionTests`、`Tools/PortablePathsTests` | 独立逻辑、报告工作区、顺序任务与保存路径测试 |
 | `Tools/Chapter`、`Tools/Locomotion`、`Tools/Recording`、`Tools/Native` | 实机路线、移动、录像和原生输入验证工具 |
 | `Assets/SecondPerson/Acceptance`、`Tools/Review` | 隔离存档的 Windows 引擎输入验收、三路线、真实进程重启、画质与移动证据；普通启动不启用 |
 | `Docs` | 玩法、改编说明、资产来源、视觉与验证记录 |
@@ -47,7 +47,7 @@ WASD 移动，Shift 快走，鼠标环顾，E 互动，Tab 日志与证据，Esc
 
 ## 原有 D 盘工作区
 
-本机工程仍在 `D:\UNITY\SecondPersonUnity`。双击 `D:\UNITY\打开第二人称.cmd` 编辑工程；完成 Windows 构建后，用 `D:\UNITY\游玩第二人称.cmd` 或工程根目录的 `Play-Chapter.ps1 -Windowed` 启动游戏。两个外层 CMD 属于本机入口，不是克隆仓库的必需文件。本机最新r4通过 `Builds/active-player.json` 选取已核验的独立版本目录，旧 `Builds/Windows` 因仍有旧窗口占用而保留；该本机选择文件不随Git提交。
+本机工程仍在 `D:\UNITY\SecondPersonUnity`。双击 `D:\UNITY\打开第二人称.cmd` 编辑工程；完成 Windows 构建后，用 `D:\UNITY\游玩第二人称.cmd` 或工程根目录的 `Play-Chapter.ps1 -Windowed` 启动游戏。两个外层 CMD 属于本机入口，不是克隆仓库的必需文件。本机入口通过 `Builds/active-player.json` 选取已核验的独立版本目录；旧版本目录继续保留，该本机选择文件不随 Git 提交。
 
 工程内 `Open-Project.ps1` 默认使用本机 D 盘的 Unity 安装。其他安装位置可传入 `-EditorPath` 指向 Unity.exe；首次打开也可直接使用 Unity Hub。项目启动器把临时文件、日志和包缓存放在工程所在 D 盘工作区，游戏检查点在工程或 EXE 旁的 `UserData/Saves`。已有用户存档的保护与恢复只在本机执行，不上传私存。
 
